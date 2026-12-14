@@ -15,6 +15,8 @@ A munkamenethez kizárólag [Matt Pocock eredeti Engineering és kapcsolódó sk
 
 Indítsd a `/setup-matt-pocock-skills` lépéssel. A WEL-17 már körülhatárolt ügy, ezért a választható `/wayfinder` után vagy közvetlenül használd a `/grill-with-docs` skillt.
 
+A [grill-with-docs](skillek/README.md#mit-ad-hozzá-a-grill-with-docs) segít különválasztani a vásárló megbízását és az azt továbbító kéréseket. A válaszaidat az ügynök összeveti a kóddal, és jelzi, ha eltérést talál. A tisztázott fogalmakat a projekt szótárában rögzíti, hogy a következő munkamenetben is egyértelmű legyen, mit számolunk.
+
 A vásárló lassú hálózaton ismét megnyomja a rendelés gombot. A szerver kétszer kapja ugyanazt a kérést. Olvasd el a [megbízást](ticket.md), majd rajzold fel az események sorrendjét. A számláló minden tényleges tárolási műveletnél nő. Két azonos visszaadott érték önmagában még nem bizonyítja, hogy csak egyszer tároltál.
 
 > Kódolás előtt kérdezz rá egyenként az azonosító hatókörére, az ismétlésre, a párhuzamosságra és az átmeneti hibára. A választ csak a megbízásban keresd, a többit nyitott kérdésként add vissza.
