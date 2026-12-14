@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Egyéni workshopon tanulod meg, hogyan használd az AI-t döntések előkészítésére. Te kérdezel, ellenőrzöd a válaszokat és döntesz.">
+  <title>Welle Framework — Executive · Egyéni AI-képzés felsővezetőknek</title>
+  <link rel="icon" href="assets/welle.svg">
+  <link rel="preload" href="assets/albert.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/instrument.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body class="executive">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<main id="tartalom">
+<div class="cover" id="kezdes">
+<header class="wrap">
+  <a class="brand" href="index.html" aria-label="Welle kezdőlap"><img src="assets/welle.svg" width="48" height="42" alt="">Welle</a>
+  <nav id="menu" aria-label="Főmenü">
+<a href="engineering.html">Engineering</a><a href="management.html">Management</a><a href="executive.html" aria-current="page">Executive</a><a href="automatizalas.html">Automatizálás</a><a href="#roi">ROI-kalkulátor</a></nav>
+  <button class="pill dark contact" data-contact>Kapcsolat <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span></span><span></span></button>
+</header>
+
+<section class="hero wrap" aria-label="Bemutatkozás">
+  <div class="heroText">
+    <div aria-live="polite" aria-atomic="true" id="intro">
+      <div class="audience">Welle Framework &nbsp; / &nbsp; Felsővezetői workshop</div>
+      <h1>AI-képzés<br><em>vezetőknek.</em></h1>
+      <p>Egyéni workshopon tanulod meg, hogyan használd az AI-t döntések előkészítésére. Te kérdezel, ellenőrzöd a válaszokat és döntesz.</p>
+    </div>
+    <div class="actions">
+      <a class="pill primary" href="#workshopok" id="showOffers"><span>Programok</span><svg viewBox="0 0 24 24" class="icon se"><use href="#arrow"/></svg></a>
+      <button class="try" data-try><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.8"/><path d="m15 12 9 6-9 6Z"/></svg>Próbáld ki</button>
+    </div>
+  </div>
+  <div class="flight">
+    <svg class="route" viewBox="0 0 860 620" fill="none" aria-hidden="true">
+      <path d="M928 148C809 196 700 470 522 463 361 457 215 303 158 389 93 487 286 532 292 401 298 269 126 316 64 527"/>
+      <path class="tip" d="m62 505 1 24 19-16"/>
+    </svg>
+    <div class="paper">
+<img class="current" fetchpriority="high" src="assets/bird.webp" width="1254" height="1254" alt="Kobaltkék papírból hajtogatott kolibri">
+    </div>
+  </div>
+  <div class="heroFoot">
+    <a class="down" href="#modszer"><svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg>Görgess tovább</a>
+    <div class="minor"><a href="#tamogatas">Utánkövetés</a><a href="#gyik">GYIK</a></div>
+  </div>
+</section>
+</div>
+<section class="folder method" id="modszer">
+  <div class="tab" aria-hidden="true"><svg viewBox="0 0 58 26"><path d="m1 22 13-18 15 18L44 4l13 18M14 4l30 0M1 22h56"/></svg></div>
+  <div class="wrap pad">
+    <div class="spread">
+      <h2>Mit tanulsz <em>meg?</em></h2>
+      <p class="lead">Két beszállítói ajánlat közül az AI az olcsóbb havidíjat emeli ki. Milyen kérdéssel derítenéd ki, hogy kihagyott egy egyszeri költséget?</p>
+    </div>
+    <ol class="sequence"><li>Kérdés</li><li>Források</li><li>Összevetés</li><li>Ellenérvek</li><li>Ellenőrzés</li><li>Önálló próba</li></ol><div class="folds">
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="M24 39 134 8 194 82 82 115Z"/><path d="m24 39 110-31 60 74-112 33Z"/><path class="dash" d="M24 39 194 82M134 8 82 115"/></svg>
+        <h3>Adj pontos feladatot</h3><p>Megtanulod megadni az AI-nak, melyik két ajánlatot, milyen időtávon és milyen szempontok szerint hasonlítsa össze. Kikötöd, hogy minden szám mellé tegye oda a forrást.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="M20 74 119 27 196 70 122 114Z"/><path d="m20 74 99-47 77 43-74 44Z"/><path class="fold" d="M20 74 107 7 196 70Z"/><path class="dash" d="M107 7 122 114"/></svg>
+        <h3>Kérdezz vissza</h3><p>Megkeresed az eredeti iratban a tételeket. Ha egy díj hiányzik, kiszámoltatod az AI-val, mekkora összegnél fordulna meg a sorrend. A számítást te is ellenőrzöd.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="m19 64 177-52-74 100-31-29-24 23 1-33Z"/><path class="fold" d="M19 64 196 12 68 73Z"/><path d="m19 64 177-52-74 100-31-29-24 23 1-33Z M196 12 68 73M196 12 91 83"/><path class="dash" d="m67 106 129-94"/></svg>
+        <h3>Próbáld ki egyedül</h3><p>Új adatokkal, oktatói segítség nélkül ismétled meg a gyakorlatot. A végén saját kérdéssorod és ellenőrzőlistád lesz, amit a következő ügyednél is használhatsz.</p>
+      </article>
+    </div>
+    <button class="pill light" data-try>Kipróbálom a gyakorlatot <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+    <a class="seeSkills" href="#offers">AI-skillek sorrendje <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section class="folder programs" id="workshopok">
+  <div class="wrap pad">
+    <h2>Melyik <em>program?</em></h2>
+    <p class="choose">Mindkét képzésen te használod az AI-t, az oktató a módszert mutatja meg. A rövidebb program a döntés előkészítését tanítja. A CEO Private során a feladatkiadást és az utánkövetést is gyakorlod.</p>
+    <div class="catalog">
+      <div class="sample">
+        <img src="assets/bird.webp" width="1254" height="1254" alt="Kobaltkék papírból hajtogatott kolibri">
+      </div>
+      <div>
+        <div class="offers" id="offers"></div>
+        <p class="fine">Az árak nettó összegek, az áfa külön fizetendő. A díj egy vezető teljes programjára vonatkozik. A helyszínt a megrendelő biztosítja. Az utazás, a szállás és az eszközök díja külön egyeztetendő.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="plans">[["Executive Intelligence", "2 × 2 óra", "egyéni", 1290000, "bird", "Az első két órában megtanulsz két ajánlatot összevetni az AI-val, forrásokat kérni és ellenérveket keresni. A két alkalom között önállóan gyakorolsz. A második alkalommal visszajelzést kapsz, majd új adatokból elkészíted a saját egyoldalas döntési feljegyzésedet."], ["CEO Private", "30 nap", "egyéni", 2490000, "bird", "Öt óra egyéni képzés 30 nap alatt. A 45 perces interjú alapján rád szabjuk a gyakorlatokat. Két órában az AI-val végzett döntés-előkészítést tanulod, majd 90 percben végigpróbálod, hogyan készíts egyértelmű feladatleírást és ellenőrzési tervet. A 30. napon 45 percben átbeszéljük az önálló próbádat és finomítjuk a sablonjaidat."]]</script>
+<section id="tamogatas" class="folder support">
+  <div class="wrap pad">
+    <div class="spread">
+      <h2>És <em>utána?</em></h2>
+      <p class="lead">A következő három hónapban a saját ügyeiden finomíthatod a módszert. A csapatodnak külön vállalati támogatást is kérhetsz.</p>
+    </div>
+    <div class="retainers">
+<details open><summary>Vezetői támogatás <svg viewBox="0 0 24 24" class="icon"><use href="#plus"/></svg></summary><p>Havonta két 60 perces egyéni gyakorlás. Megmutatod, hogyan dolgoztál az AI-val, majd visszajelzést kapsz a kérdéseidre és az ellenőrzési módszeredre.</p><strong>4 óra · 189 000 Ft/hó</strong></details><details open><summary>Vállalati partner <svg viewBox="0 0 24 24" class="icon"><use href="#plus"/></svg></summary><p>Legfeljebb két csapattal, havi egy vezetői és két közös alkalommal. Két meglévő folyamatot javítunk, vagy egy új folyamat prototípusát építjük meg.</p><strong>16 óra · 649 000 Ft/hó</strong></details>
+    </div>
+    <p class="note">A havidíjak nettó összegek. Az online támogatás a program lezárása után indul. A felkészülés és a tesztelés is része az órakeretnek.</p>
+  </div>
+</section>
+<section class="folder roi" id="roi" aria-labelledby="roiTitle">
+  <div class="wrap pad">
+    <div class="spread">
+      <h2 id="roiTitle">Mikor <em>térül meg?</em></h2>
+      <p class="lead">Mennyi időt nyersz, ha a tanult módszerrel készítesz elő egy döntést? Az AI válaszainak ellenőrzését is számold bele.</p>
+    </div>
+    <div class="calculation">
+      <form id="inputs">
+        <label for="course">Program <output for="course"></output></label>
+        <select id="course"></select>
+        <label for="package">Havi támogatás · 3 hónapra</label>
+        <select id="package">
+          <option value="0">Támogatás nélkül</option>
+          <option value="189000">Vezetői · 189 000 Ft/hó</option>
+          <option value="649000">Vállalati · 649 000 Ft/hó</option>
+        </select>
+        <label for="volume">Döntési anyag havonta <output for="volume"></output></label>
+        <input id="volume" type="range" min="1" max="500" step="1" value="6">
+        <label for="minutes">Időnyereség anyagonként <output for="minutes"></output></label>
+        <input id="minutes" type="range" min="0" max="120" step="1" value="60">
+        <label for="rate">Egy munkaóra költsége <output for="rate"></output></label>
+        <input id="rate" type="range" min="1000" max="50000" step="500" value="35000">
+        <label for="extra">Egyéb első éves költségek (Ft)</label>
+        <input type="number" step="1" inputmode="numeric" min="0" max="999999999" id="extra" value="0" aria-describedby="hint">
+        <small id="hint">Például a résztvevők munkaideje, utazás és szoftverdíjak.</small>
+        <button type="reset" class="reset">Példa visszaállítása</button>
+      </form>
+      <div class="returns">
+        <div class="numbers" aria-live="polite" aria-atomic="true">
+          <div>Első éves ROI<strong id="percentage"></strong></div>
+          <div>Megtérülési idő<strong id="months"></strong></div>
+        </div>
+        <figure class="estimate">
+          <figcaption><span>Idő értéke</span><span>Teljes költség</span></figcaption>
+          <div class="timeline">
+            <svg id="plot" role="img" aria-labelledby="plotTitle plotDesc">
+              <title id="plotTitle">A felszabaduló idő értéke és a teljes ráfordítás</title>
+              <desc id="plotDesc"></desc>
+              <defs>
+                <pattern id="gain" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                  <path d="M0 0V7" stroke="#8faeff" stroke-width="2.2" opacity=".54"/>
+                </pattern>
+              </defs>
+              <g id="axes"></g>
+              <path id="area" fill="#7ba5ff" opacity=".12"/>
+              <path id="surplus" fill="url(#gain)"/>
+              <path id="threshold" stroke="#ffc086" stroke-width="2" stroke-dasharray="6 5"/>
+              <path id="series" stroke="#96bbff" fill="none" stroke-width="3" stroke-linecap="round"/>
+              <g id="crossing"></g>
+              <g id="cursor" visibility="hidden"></g>
+            </svg>
+            <input id="month" type="range" min="0" max="12" value="12" aria-label="Hónap kiválasztása a grafikonon" aria-describedby="hintMonth">
+            <div class="tooltip" hidden></div>
+          </div>
+          <p id="minimum"></p>
+          <p id="hintMonth">Mutass egy hónapra, vagy érintsd meg a grafikont az egyenleghez.</p>
+        </figure>
+        <dl>
+          <div><dt>Felszabaduló idő havonta</dt><dd id="saved"></dd></div>
+          <div><dt>Az idő értéke egy év alatt</dt><dd id="annual"></dd></div>
+          <div><dt>Első éves költség</dt><dd id="total"></dd></div>
+          <div><dt>Egyenleg egy év után</dt><dd id="balance"></dd></div>
+        </dl>
+        <details class="formula">
+          <summary>Hogyan számolunk?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary>
+          <p>Az ellenőrzés és a javítás után ténylegesen megmaradó percekkel számolj. A havi darabszám a vezetőre vonatkozik. A havi időnyereséget megszorozzuk az óraköltséggel, majd tizenkettővel.</p>
+          <p>A teljes költség a nettó programdíj, az opcionális háromhavi támogatás és az általad megadott többletköltségek összege. Az éves időértékből levonjuk ezt a költséget, majd a különbséget elosztjuk a költséggel. Az eredményt százalékban mutatjuk.</p>
+          <p>A megtérülési időhöz a teljes költséget osztjuk a havi időértékkel. Az egy éven belüli megtérüléshez szükséges időnyereséget a teljes költségből, az óradíjból és az éves feladatszámból számoljuk, majd tizedpercre felfelé kerekítjük. Az első hónaptól egyenletes használatot feltételezünk. A díjak kifizetésének időzítését nem modellezzük.</p>
+        </details>
+      </div>
+    </div>
+    <p class="note">A kiinduló adatok szemléltető példák. A felszabaduló idő akkor teremt értéket, ha hasznosan tudod felhasználni. A becslés önmagában nem jelent pénzügyi megtakarítást.</p>
+  </div>
+</section>
+<section id="gyik" class="folder faq">
+  <div class="wrap pad">
+    <h2>Gyakori <em>kérdések.</em></h2>
+    <div class="questions">
+      <details><summary>Mi tartozik a CEO Private díjába?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Egy kiemelt üzleti ügy, egy döntéshozó, egyedi előkészítés, a döntési és átadási sablonok, önálló próba és egy javítási kör. Rendszerintegráció és csapatbevezetés külön egyeztethető.</p></details>
+      <details><summary>Hol dolgozunk a bizalmas iratokkal?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Az első egyeztetésen közösen jelöljük ki az engedélyezett eszközt és a megosztható adatokat. Az érdeklődéshez elég a téma. Bizalmas dokumentumot ne küldj az űrlapon.</p></details>
+      <details><summary>Ki dolgozik az AI-val a képzésen?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Te. Az oktató bemutat egy fogást, majd te adod meg a feladatot az AI-nak, te ellenőrzöd a válaszát, és te döntöd el, mit fogadsz el belőle. Az oktató azt értékeli, hogyan jutottál el az eredményig. Az üzleti döntés a tiéd.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="folder">
+  <div class="wrap">
+    <h2>Mit tanulnál <em>meg?</em></h2>
+    <button class="pill light" data-contact>Beszéljünk <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+    <div class="bottom"><a class="brand" href="#kezdes"><img src="assets/welle.svg" width="48" height="42" alt="">Welle</a><a href="#kezdes">Vissza az elejére <svg viewBox="0 0 24 24" class="icon up"><use href="#arrow"/></svg></a></div>
+  </div>
+</footer>
+<dialog id="demo" aria-labelledby="demoTitle">
+  <button class="round close" aria-label="Bezárás"><svg viewBox="0 0 24 24" class="icon"><use href="#cross"/></svg></button>
+  <h2 id="demoTitle">Hogyan <em>kérdeznél?</em></h2>
+  <p>Az új ajánlatból hiányzik az adatköltöztetés díja. Próbáld ki, hogyan változik az AI válasza, ha pontosítod a kérésed.</p>
+  <div class="compare">
+    <div><span>Jelenlegi partner</span><b>420 000 Ft/hó</b><span>Egyszeri díj nélkül</span></div>
+    <div><span>Új partner</span><b>365 000 Ft/hó</b><span>+ 480 000 Ft átállás</span></div>
+  </div>
+  <div class="questionsToAI" role="group" aria-label="Válassz egy kérdést">
+    <button type="button" aria-pressed="true">Melyik ajánlat olcsóbb?</button>
+    <button type="button" aria-pressed="false">Hasonlítsd össze a teljes első évet. Melyik díj hiányzik, és mekkora összegnél változna a sorrend?</button>
+  </div>
+  <div class="answer" aria-live="polite"><strong>AI-mintaválasz</strong><p id="exampleReply">Az új partner havidíja 55 000 Ft-tal alacsonyabb.</p></div>
+  <p id="coach">A havidíj helyes, de az átállás kimaradt. Próbáld ki a második kérdést.</p>
+  <div id="selfCheck" hidden>
+    <label for="migration">Próbáld ki más költöztetési díjjal <output id="cost" for="migration"></output></label>
+    <input type="range" min="0" max="360000" step="10000" value="240000" id="migration">
+    <div aria-live="polite"><strong id="verdict"></strong><p id="arithmetic"></p></div>
+  </div>
+  <small>A két válasz előre megírt oktatási példa.</small>
+  <button class="pill primary" id="goExecutive">Executive Intelligence <svg viewBox="0 0 24 24" class="icon se"><use href="#arrow"/></svg></button>
+</dialog>
+<dialog id="contact" aria-labelledby="contactTitle">
+  <button class="round close" aria-label="Bezárás"><svg viewBox="0 0 24 24" class="icon"><use href="#cross"/></svg></button>
+  <h2 id="contactTitle">Beszéljünk.</h2>
+  <form>
+    <p>Milyen vezetői feladatnál tanulnád meg használni az AI-t?</p>
+    <label for="program">Ami érdekel</label><select id="program"><option>Még keresem a megfelelő programot</option></select>
+    <label for="email">E-mail-címed</label><input id="email" type="email" placeholder="neved@ceged.hu" required>
+    <label for="task">Amit gyakorolnál</label><textarea id="task" rows="3" maxlength="850" placeholder="A témát írd le, bizalmas részletek nélkül…"></textarea>
+    <button class="pill dark" type="submit">Előnézet <svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg></button>
+    <small>Prototípus · Az adatokat nem küldjük el.</small>
+  </form>
+  <div class="preview" hidden>
+    <p>Az érdeklődésed előnézete</p><p id="message"></p>
+    <button class="pill dark" id="edit" type="button">Szerkesztés</button>
+    <small>Az üzenet csak ezen az oldalon látható.</small>
+  </div>
+</dialog>
+</body></html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Tanuld meg, hogyan használd az AI-t a csapatod vezetésében. Gyakorold a delegálást, a heti tervezést vagy egy nehéz beszélgetés előkészítését.">
+  <title>Welle Framework — Management · Csapatvezetés AI-val</title>
+  <link rel="icon" href="assets/welle.svg">
+  <link rel="preload" href="assets/albert.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/instrument.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body class="management">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<main id="tartalom">
+<div class="cover" id="kezdes">
+<header class="wrap">
+  <a class="brand" href="index.html" aria-label="Welle kezdőlap"><img src="assets/welle.svg" width="48" height="42" alt="">Welle</a>
+  <nav id="menu" aria-label="Főmenü">
+<a href="engineering.html">Engineering</a><a href="management.html" aria-current="page">Management</a><a href="executive.html">Executive</a><a href="automatizalas.html">Automatizálás</a><a href="#roi">ROI-kalkulátor</a></nav>
+  <button class="pill dark contact" data-contact>Kapcsolat <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span></span><span></span></button>
+</header>
+
+<section class="hero wrap" aria-label="Bemutatkozás">
+  <div class="heroText">
+    <div aria-live="polite" aria-atomic="true" id="intro">
+      <div class="audience">Welle Framework &nbsp; / &nbsp; Középvezetői workshop</div>
+      <h1>Csapatvezetés<br><em>AI-val.</em></h1>
+      <p>Tanuld meg, hogyan használd az AI-t a csapatod vezetésében. Gyakorold a delegálást, a heti tervezést vagy egy nehéz beszélgetés előkészítését.</p>
+    </div>
+    <div class="actions">
+      <a class="pill primary" href="#workshopok" id="showOffers"><span>Programok</span><svg viewBox="0 0 24 24" class="icon se"><use href="#arrow"/></svg></a>
+      <button class="try" data-try><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.8"/><path d="m15 12 9 6-9 6Z"/></svg>Próbáld ki</button>
+    </div>
+  </div>
+  <div class="flight">
+    <svg class="route" viewBox="0 0 860 620" fill="none" aria-hidden="true">
+<path d="M940 385Q825 475 730 399T516 414T259 414T-40 445"/><path d="M920 426Q820 510 723 430T520 451T257 450T5 473" opacity=".45"/>    </svg>
+    <div class="paper">
+<img class="current" fetchpriority="high" src="assets/boat.webp" width="1254" height="1254" alt="Hajtogatott papírvitorlás">
+    </div>
+  </div>
+  <div class="heroFoot">
+    <a class="down" href="#modszer"><svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg>Görgess tovább</a>
+    <div class="minor"><a href="#tamogatas">Utánkövetés</a><a href="#gyik">GYIK</a></div>
+  </div>
+</section>
+</div>
+<section class="folder method" id="modszer">
+  <div class="tab" aria-hidden="true"><svg viewBox="0 0 58 26"><path d="m1 22 13-18 15 18L44 4l13 18M14 4l30 0M1 22h56"/></svg></div>
+  <div class="wrap pad">
+    <div class="spread">
+      <h2>Mit gyakorolnál <em>az AI-val?</em></h2>
+      <p class="lead">Válassz egy helyzetet. A workshopon egy saját feladatodon tanulod meg a Welle Framework lépéseit. Ugyanezt a módszert később más vezetői feladatokra is alkalmazhatod.</p>
+    </div>
+    <div class="topicList" role="group" aria-label="Vezetői feladatok"><button type="button" aria-pressed="true">Delegálás</button><button type="button" aria-pressed="false">Tervezés</button><button type="button" aria-pressed="false">Megbeszélések</button><button type="button" aria-pressed="false">Problémamegoldás</button><button type="button" aria-pressed="false">Visszajelzés</button><button type="button" aria-pressed="false">Folyamatfejlesztés</button><button type="button" aria-pressed="false">Riportolás</button></div>
+    <div class="folds" aria-live="polite" aria-atomic="true">
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="M24 39 134 8 194 82 82 115Z"/><path d="m24 39 110-31 60 74-112 33Z"/><path class="dash" d="M24 39 194 82M134 8 82 115"/></svg>
+        <h3>Helyzet</h3><p>Nóra készítse elő a pénteki ügyféltalálkozót. A jegyzetben az szerepel, hogy két megoldási javaslat kell. Leadási időpontot még nem beszéltetek meg.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="M20 74 119 27 196 70 122 114Z"/><path d="m20 74 99-47 77 43-74 44Z"/><path class="fold" d="M20 74 107 7 196 70Z"/><path class="dash" d="M107 7 122 114"/></svg>
+        <h3>Így kérdezz</h3><p>Írj rövid feladatleírást Nórának. Emeld ki, mit kell átadnia, és kérdezz vissza, ha valami hiányzik.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="m19 64 177-52-74 100-31-29-24 23 1-33Z"/><path class="fold" d="M19 64 196 12 68 73Z"/><path d="m19 64 177-52-74 100-31-29-24 23 1-33Z M196 12 68 73M196 12 91 83"/><path class="dash" d="m67 106 129-94"/></svg>
+        <h3>Ellenőrzés</h3><p>Nézd meg, hogy a határidő és a felelős tényleg szerepel-e a jegyzetben. A hiányzó részleteket te egyezteted a kollégáddal.</p>
+      </article>
+    </div>
+    <button class="pill light" data-try>Ellenőrzöm az AI válaszát <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+    <a class="seeSkills" href="#offers">AI-skillek sorrendje <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section class="folder programs" id="workshopok">
+  <div class="wrap pad">
+    <h2>Melyik <em>program?</em></h2>
+    <p class="choose">Ha a saját vezetői munkádban szeretnéd használni az AI-t, válaszd az egynapos workshopot. Ha a csapatodnak is meg akarod tanítani a módszert, a két nap között a kollégáiddal is kipróbálhatod.</p>
+    <div class="catalog">
+      <div class="sample">
+        <img src="assets/boat.webp" width="1254" height="1254" alt="Hajtogatott papírvitorlás">
+      </div>
+      <div>
+        <div class="offers" id="offers"></div>
+        <p class="fine">Több csapatnak is terveztek? Egy egyeztetéssel több időpontot foglalhattok, csoportonként saját gyakorlattal. Az árak nettó összegek, az áfa külön fizetendő. A díj a teljes csoportra vonatkozik. A helyszínt a megrendelő biztosítja. Az utazás, a szállás és az eszközök díja külön egyeztetendő.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="plans">[["AI for Managers", "1 nap", "2–6 fő", 790000, "boat", "Egy visszatérő vezetői feladatot választotok, például a heti tervezést. Megtanuljátok, milyen információt adjatok az AI-nak, hogyan kérdezzetek vissza, és mit ellenőrizzetek a válaszában. Saját feladatsablonnal és ellenőrzőlistával távoztok. A 14. napon 30 percben átbeszéljük a tapasztalataitokat."], ["Workflow Design", "2 × 1 nap", "2–6 fő", 1190000, "boat", "Az első napon két összefüggő feladathoz írtok útmutatót. A mintában egy ajánlat útját követitek végig az ügyféligénytől a heti kimutatásig. A következő 5–10 munkanapban kipróbáljátok. A második napon egy kolléga önállóan is végigmegy a lépéseken, majd javítjátok az útmutatót. Harminc nappal később 45 perces utánkövetést tartunk."]]</script>
+<section id="tamogatas" class="folder support">
+  <div class="wrap pad">
+    <div class="spread">
+      <h2>És <em>utána?</em></h2>
+      <p class="lead">Ha már használjátok az új munkamenetet, három hónapon át segítünk a valódi eseteken felmerülő hibák javításában.</p>
+    </div>
+    <div class="retainers">
+<details open><summary>Csapattámogatás <svg viewBox="0 0 24 24" class="icon"><use href="#plus"/></svg></summary><p>Havonta két 60 perces közös alkalom, legfeljebb nyolc résztvevővel. A csapat saját példáin ellenőrizzük az AI válaszait, majd együtt javítjuk a kérdéseket és a közös útmutatót.</p><strong>8 óra · 329 000 Ft/hó</strong></details><details open><summary>Vállalati partner <svg viewBox="0 0 24 24" class="icon"><use href="#plus"/></svg></summary><p>Legfeljebb két csapattal, havi egy vezetői és két közös alkalommal. Két meglévő folyamatot javítunk, vagy egy új folyamat prototípusát építjük meg.</p><strong>16 óra · 649 000 Ft/hó</strong></details>
+    </div>
+    <p class="note">A havidíjak nettó összegek. Az online támogatás a program lezárása után indul. A felkészülés és a tesztelés is része az órakeretnek.</p>
+  </div>
+</section>
+<section class="folder roi" id="roi" aria-labelledby="roiTitle">
+  <div class="wrap pad">
+    <div class="spread">
+      <h2 id="roiTitle">Mikor <em>térül meg?</em></h2>
+      <p class="lead">Gondolj egy visszatérő vezetői feladatra, például egy megbeszélés előkészítésére. Mennyi időt nyersz alkalmanként az AI válaszának ellenőrzése után?</p>
+    </div>
+    <div class="calculation">
+      <form id="inputs">
+        <label for="course">Program <output for="course"></output></label>
+        <select id="course"></select>
+        <label for="package">Havi támogatás · 3 hónapra</label>
+        <select id="package">
+          <option value="0">Támogatás nélkül</option>
+          <option value="329000">Csapat · 329 000 Ft/hó</option>
+          <option value="649000">Vállalati · 649 000 Ft/hó</option>
+        </select>
+        <label for="volume">Feladatok havonta <output for="volume"></output></label>
+        <input id="volume" type="range" min="1" max="500" step="1" value="20">
+        <label for="minutes">Időnyereség feladatonként <output for="minutes"></output></label>
+        <input id="minutes" type="range" min="0" max="120" step="1" value="30">
+        <label for="rate">Egy munkaóra költsége <output for="rate"></output></label>
+        <input id="rate" type="range" min="1000" max="50000" step="500" value="12500">
+        <label for="extra">Egyéb első éves költségek (Ft)</label>
+        <input type="number" step="1" inputmode="numeric" min="0" max="999999999" id="extra" value="0" aria-describedby="hint">
+        <small id="hint">Például a résztvevők munkaideje, utazás és szoftverdíjak.</small>
+        <button type="reset" class="reset">Példa visszaállítása</button>
+      </form>
+      <div class="returns">
+        <div class="numbers" aria-live="polite" aria-atomic="true">
+          <div>Első éves ROI<strong id="percentage"></strong></div>
+          <div>Megtérülési idő<strong id="months"></strong></div>
+        </div>
+        <figure class="estimate">
+          <figcaption><span>Idő értéke</span><span>Teljes költség</span></figcaption>
+          <div class="timeline">
+            <svg id="plot" role="img" aria-labelledby="plotTitle plotDesc">
+              <title id="plotTitle">A felszabaduló idő értéke és a teljes ráfordítás</title>
+              <desc id="plotDesc"></desc>
+              <defs>
+                <pattern id="gain" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                  <path d="M0 0V7" stroke="#8faeff" stroke-width="2.2" opacity=".54"/>
+                </pattern>
+              </defs>
+              <g id="axes"></g>
+              <path id="area" fill="#7ba5ff" opacity=".12"/>
+              <path id="surplus" fill="url(#gain)"/>
+              <path id="threshold" stroke="#ffc086" stroke-width="2" stroke-dasharray="6 5"/>
+              <path id="series" stroke="#96bbff" fill="none" stroke-width="3" stroke-linecap="round"/>
+              <g id="crossing"></g>
+              <g id="cursor" visibility="hidden"></g>
+            </svg>
+            <input id="month" type="range" min="0" max="12" value="12" aria-label="Hónap kiválasztása a grafikonon" aria-describedby="hintMonth">
+            <div class="tooltip" hidden></div>
+          </div>
+          <p id="minimum"></p>
+          <p id="hintMonth">Mutass egy hónapra, vagy érintsd meg a grafikont az egyenleghez.</p>
+        </figure>
+        <dl>
+          <div><dt>Felszabaduló idő havonta</dt><dd id="saved"></dd></div>
+          <div><dt>Az idő értéke egy év alatt</dt><dd id="annual"></dd></div>
+          <div><dt>Első éves költség</dt><dd id="total"></dd></div>
+          <div><dt>Egyenleg egy év után</dt><dd id="balance"></dd></div>
+        </dl>
+        <details class="formula">
+          <summary>Hogyan számolunk?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary>
+          <p>Az ellenőrzés és a javítás után ténylegesen megmaradó percekkel számolj. A havi darabszám a teljes csapatra vonatkozik. A havi időnyereséget megszorozzuk az óraköltséggel, majd tizenkettővel.</p>
+          <p>A teljes költség a nettó programdíj, az opcionális háromhavi támogatás és az általad megadott többletköltségek összege. Az éves időértékből levonjuk ezt a költséget, majd a különbséget elosztjuk a költséggel. Az eredményt százalékban mutatjuk.</p>
+          <p>A megtérülési időhöz a teljes költséget osztjuk a havi időértékkel. Az egy éven belüli megtérüléshez szükséges időnyereséget a teljes költségből, az óradíjból és az éves feladatszámból számoljuk, majd tizedpercre felfelé kerekítjük. Az első hónaptól egyenletes használatot feltételezünk. A díjak kifizetésének időzítését nem modellezzük.</p>
+        </details>
+      </div>
+    </div>
+    <p class="note">A kiinduló adatok szemléltető példák. A felszabaduló idő akkor teremt értéket, ha hasznosan tudjátok felhasználni. A becslés önmagában nem jelent pénzügyi megtakarítást.</p>
+  </div>
+</section>
+<section id="gyik" class="folder faq">
+  <div class="wrap pad">
+    <h2>Gyakori <em>kérdések.</em></h2>
+    <div class="questions">
+      <details><summary>Kik jöjjenek a csapatból?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Az egynapos workshopra hasonló feladatokkal dolgozó középvezetőket várunk. A kétnapos programra érdemes meghívni azt a kollégát is, aki a gyakorlatban átveszi a feladatot.</p></details>
+      <details><summary>Mi van, ha még nincs kiválasztott feladat?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Kezdéskor összevetjük három gyakori feladat időigényét, hibáit és az elérhető forrásokat. Egyetlen, aznap kipróbálható ügyet választunk.</p></details>
+      <details><summary>Mit hozzunk a gyakorláshoz?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Egy anonimizált példát a napi munkátokból. Ez lehet egy megbeszélés jegyzete, egy heti feladatsor vagy egy félreérthető feladatleírás. Ha nincs megosztható anyagotok, adunk mintát.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="folder">
+  <div class="wrap">
+    <h2>Mit gyakorolnál <em>velünk?</em></h2>
+    <button class="pill light" data-contact>Beszéljünk <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+    <div class="bottom"><a class="brand" href="#kezdes"><img src="assets/welle.svg" width="48" height="42" alt="">Welle</a><a href="#kezdes">Vissza az elejére <svg viewBox="0 0 24 24" class="icon up"><use href="#arrow"/></svg></a></div>
+  </div>
+</footer>
+<dialog id="demo" aria-labelledby="demoTitle">
+  <button class="round close" aria-label="Bezárás"><svg viewBox="0 0 24 24" class="icon"><use href="#cross"/></svg></button>
+  <h2 id="demoTitle">Mit javítanál <em>rajta?</em></h2>
+  <label for="managerTopic">Vezetői feladat</label>
+  <select id="managerTopic"></select>
+  <p id="situation"></p>
+  <div class="answer"><strong>AI-mintaválasz</strong><p id="exampleReply"></p></div>
+  <details class="prompt" id="hintManager">
+    <summary>Mit érdemes észrevenni? <svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary>
+    <p id="feedback"></p>
+    <div id="reportExample" hidden>
+  <label for="migration">Téves jelzések <output id="cost" for="migration"></output></label>
+  <input type="range" min="0" max="16" step="1" value="6" id="migration">
+  <div class="answer" aria-live="polite"><strong id="verdict"></strong><p id="arithmetic"></p></div>
+    </div>
+    <strong>Így pontosíthatod a kérést</strong>
+    <p id="betterPrompt"></p>
+  </details>
+  <small>Előre megírt példák a workshop módszerének kipróbálásához.</small>
+  <script type="application/json" id="managerExamples">[["Delegálás", "Nóra készítse elő a pénteki ügyféltalálkozót. A jegyzetben az szerepel, hogy két megoldási javaslat kell. Leadási időpontot még nem beszéltetek meg.", "Írj rövid feladatleírást Nórának. Emeld ki, mit kell átadnia, és kérdezz vissza, ha valami hiányzik.", "Nézd meg, hogy a határidő és a felelős tényleg szerepel-e a jegyzetben. A hiányzó részleteket te egyezteted a kollégáddal.", "Nóra, csütörtök 16 óráig küldj két megoldási javaslatot a pénteki ügyféltalálkozóra.", "A csütörtök 16 órát az AI találta ki. Kérd meg, hogy javaslatként jelölje, majd egyeztess Nórával."], ["Tervezés", "A csapatnak 24 szabad munkaórája van a hétre. A tesztelés 12, a javítás 8, az új funkció 10 órát igényel. A javítás csak a teszt után indulhat.", "Készíts heti tervet a 24 órás keretre. Mutasd a függőségeket, a kimaradó munkát és azt, hogy miről kell döntenem.", "Add össze az órákat, és ellenőrizd a sorrendet. A csapat kapacitásáról és a halasztásról te döntesz.", "Hétfőn javítás, kedden tesztelés. A két feladat 20 óra, az új funkciót halasszuk el.", "Az óraszám stimmel, a sorrend hibás. A tesztelésnek meg kell előznie a javítást. Kérj új tervet ezzel a feltétellel."], ["Megbeszélések", "A heti egyeztetésen felmerült a hétfői indulás. Kata vállalta, hogy péntekig ellenőrzi a kapacitást. Az indulást még senki sem hagyta jóvá.", "A jegyzetből különítsd el a döntéseket, a vállalásokat és a nyitott kérdéseket. Csak elhangzott határidőt használj.", "Nézd át, hogy minden vállaláshoz a megfelelő személy tartozik-e. A javaslatokat tartsd külön a jóváhagyott döntésektől.", "Hétfőn indul a projekt. Kata péntekig ellenőrzi a kapacitást.", "A hétfői indulás csak javaslat. A jegyzetben Kata feladata az egyetlen vállalás. Kérd az AI-tól külön a nyitott döntéseket."], ["Problémamegoldás", "A múlt heti 12 reklamációból 8 egy új szállítási körzetből jött. Az egyes körzetek rendelési száma még hiányzik.", "Válaszd szét a tényeket és a lehetséges okokat. Milyen adatokat kérjek be, mielőtt beavatkozom?", "Ellenőrizd, hogy összehasonlíthatók-e az adatok. Minden feltételezéshez kérj egy próbát, amellyel megcáfolhatod.", "Az új körzetben a legrosszabb a szolgáltatás, hiszen innen érkezett a panaszok kétharmada.", "A nyolc panasz önmagában kevés az összevetéshez. Kérd be a rendelések számát is, és hasonlítsd össze a panaszarányokat."], ["Visszajelzés", "Az elmúlt három hétből kétszer kedden érkezett meg a hétfőre kért terv. Emiatt később indult a beosztás készítése. Az okot még nem ismered.", "Segíts felkészülni egy négyszemközti beszélgetésre. Fogalmazd meg a megfigyelésemet, a hatást és egy nyitott kérdést.", "Olvasd vissza a szöveget a kollégád szemszögéből. Töröld a feltételezett indítékokat, és a saját szavaiddal mondd el a visszajelzést.", "Kétszer is késtél a tervvel, mert rosszul osztottad be az idődet. Hogyan fogsz ezen változtatni?", "Az okot még nem ismered. Mondd el, hogyan hatott a késés a beosztásra, majd kérdezd meg, mi akadályozta a leadást."], ["Folyamatfejlesztés", "A csapat e-mailből átmásolja a rendelést egy táblázatba, majd a CRM-be. A táblázatban a pénzügy külön jóváhagyja a kedvezményeket.", "Rajzold fel a lépéseket. Hol rögzítjük ugyanazt kétszer, és melyik ellenőrzést kell megtartanunk?", "Menj végig egy kedvezményes rendelésen. A gyorsabb folyamatban is legyen egyértelmű, ki és hol hagyja jóvá az árat.", "Hagyjátok el a táblázatot, és az e-mailből közvetlenül a CRM-be rögzítsetek mindent.", "A pénzügyi jóváhagyás eltűnne. Kérj új változatot, amelyben a kedvezmény csak jóváhagyás után léphet életbe."], ["Riportolás", "A múlt héten 100 rendelésből 8 késett. Most 100-ból 16 kapott késésjelzést, de egy új státuszkód miatt lezárt ügyek is bekerültek.", "Ellenőrizd a státuszkódokat. Számold ki a javított késési arányt, és jelezd, melyik ügyet kell még kézzel átnéznem.", "A két hétre azonos szabályt alkalmazz. Ellenőrizd a hibás jelzéseket, mielőtt új feladatot adsz a csapatnak.", "A késési arány 8%-ról 16%-ra nőtt, vagyis kétszer annyi rendelés késett.", "A rendszer jelzéseit még ellenőrizni kell. Állítsd be, hány jelzés volt téves, és nézd meg, hogyan változik az eredmény."]]</script>
+  <button class="pill primary" id="goExecutive">AI for Managers <svg viewBox="0 0 24 24" class="icon se"><use href="#arrow"/></svg></button>
+</dialog>
+<dialog id="contact" aria-labelledby="contactTitle">
+  <button class="round close" aria-label="Bezárás"><svg viewBox="0 0 24 24" class="icon"><use href="#cross"/></svg></button>
+  <h2 id="contactTitle">Beszéljünk.</h2>
+  <form>
+    <p>Milyen vezetői feladatnál használnád az AI-t?</p>
+    <label for="program">Ami érdekel</label><select id="program"><option>Még keresem a megfelelő programot</option></select>
+    <label for="email">E-mail-címed</label><input id="email" type="email" placeholder="neved@ceged.hu" required>
+    <label for="task">A feladat röviden</label><textarea id="task" rows="3" maxlength="850" placeholder="Feladat, csoportok száma, tervezett időszak…"></textarea>
+    <button class="pill dark" type="submit">Előnézet <svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg></button>
+    <small>Prototípus · Az adatokat nem küldjük el.</small>
+  </form>
+  <div class="preview" hidden>
+    <p>Az érdeklődésed előnézete</p><p id="message"></p>
+    <button class="pill dark" id="edit" type="button">Szerkesztés</button>
+    <small>Az üzenet csak ezen az oldalon látható.</small>
+  </div>
+</dialog>
+</body></html>

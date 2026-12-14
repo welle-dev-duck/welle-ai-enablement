@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Vezesd végig az AI-t a fejlesztési feladaton az első kérdéstől a kódellenőrzésig. Hat magyar lecke, saját tempóban, nettó 30 000 Ft/fő.">
+  <title>Welle Framework — Engineering · AI fejlesztőcsapatoknak</title>
+  <link rel="icon" href="assets/welle.svg">
+  <link rel="preload" href="assets/albert.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/instrument.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body class="engineering">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<main id="tartalom">
+<div class="cover" id="kezdes">
+<header class="wrap">
+  <a class="brand" href="index.html" aria-label="Welle kezdőlap"><img src="assets/welle.svg" width="48" height="42" alt="">Welle</a>
+  <nav id="menu" aria-label="Főmenü">
+<a href="engineering.html" aria-current="page">Engineering</a><a href="management.html">Management</a><a href="executive.html">Executive</a><a href="automatizalas.html">Automatizálás</a><a href="#roi">ROI-kalkulátor</a></nav>
+  <button class="pill dark contact" data-contact>Kapcsolat <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span></span><span></span></button>
+</header>
+
+<section class="hero wrap" aria-label="Bemutatkozás">
+  <div class="heroText">
+    <div aria-live="polite" aria-atomic="true" id="intro">
+      <div class="audience">Welle Framework &nbsp; / &nbsp; Fejlesztőcsapatoknak</div>
+      <h1>Ticketből<br><em>kész kód.</em></h1>
+      <p>Vezesd végig az AI-t a fejlesztési feladaton az első kérdéstől a kódellenőrzésig. Hat magyar lecke, saját tempóban, nettó 30 000 Ft/fő.</p>
+    </div>
+    <div class="actions">
+      <a class="pill primary" href="#workshopok" id="showOffers"><span>Kurzus</span><svg viewBox="0 0 24 24" class="icon se"><use href="#arrow"/></svg></a>
+      <a class="try" href="#tananyag">Tanmenet <svg viewBox="0 0 24 24" class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="flight">
+    <svg class="route" viewBox="0 0 860 620" fill="none" aria-hidden="true">
+<path d="M40 536H194Q218 536 218 512V440Q218 413 245 413H520Q555 413 555 378V222Q555 193 584 193H954"/><circle cx="40" cy="536" r="7"/><circle cx="555" cy="292" r="7"/>    </svg>
+    <div class="paper">
+<img class="current" fetchpriority="high" src="assets/plane.webp" width="1254" height="1254" alt="Kék papírrepülő">
+    </div>
+  </div>
+  <div class="heroFoot">
+    <a class="down" href="#modszer"><svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg>Görgess tovább</a>
+    <div class="minor"><a href="#tananyag">Tananyag</a><a href="#gyik">GYIK</a></div>
+  </div>
+</section>
+</div>
+<section class="folder method" id="modszer">
+  <div class="tab" aria-hidden="true"><svg viewBox="0 0 58 26"><path d="m1 22 13-18 15 18L44 4l13 18M14 4l30 0M1 22h56"/></svg></div>
+  <div class="wrap pad">
+    <div class="spread">
+      <h2>Így épül fel <em>a kurzus.</em></h2>
+      <p class="lead">A Welle Framework minden lépésénél eldöntöd, mit bízhatsz az AI-ra, és milyen eredményt fogadsz el. A következő feladatnál már önállóan használhatod a módszert.</p>
+    </div>
+    <ol class="sequence"><li>Pontosítás</li><li>Specifikáció</li><li>Feladatbontás</li><li>Teszt</li><li>Kód</li><li>Review</li></ol><div class="folds">
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="M24 39 134 8 194 82 82 115Z"/><path d="m24 39 110-31 60 74-112 33Z"/><path class="dash" d="M24 39 194 82M134 8 82 115"/></svg>
+        <h3>Közös nyelv</h3><p>Egy rövid feladatleírásból indulsz. Az AI kérdései segítenek tisztázni, mi számít késznek, és milyen feltételeket kell még egyeztetned.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="M20 74 119 27 196 70 122 114Z"/><path d="m20 74 99-47 77 43-74 44Z"/><path class="fold" d="M20 74 107 7 196 70Z"/><path class="dash" d="M107 7 122 114"/></svg>
+        <h3>Kis lépések</h3><p>A követelményekből ellenőrizhető fejlesztési feladatokat készítesz. Minden lépéshez megadod, melyik teszt igazolja a működést.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 220 124" aria-hidden="true"><path class="pale" d="m19 64 177-52-74 100-31-29-24 23 1-33Z"/><path class="fold" d="M19 64 196 12 68 73Z"/><path d="m19 64 177-52-74 100-31-29-24 23 1-33Z M196 12 68 73M196 12 91 83"/><path class="dash" d="m67 106 129-94"/></svg>
+        <h3>Önálló review</h3><p>Az eredeti követelményekhez méred a kódot. A végén te döntesz arról, hogy a módosítás készen áll-e az átadásra.</p>
+      </article>
+    </div>
+    <a class="pill light" href="#tananyag">Megnézem a leckéket <svg viewBox="0 0 24 24" class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="seeSkills" href="#offers">AI-skillek sorrendje <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section class="folder programs" id="workshopok">
+  <div class="wrap pad">
+    <h2>Saját <em>tempóban.</em></h2>
+    <p class="choose">A Welle Engineering rövid, magyar nyelvű leckékkel és helyben futtatható Node.js-projekttel vezet végig a fejlesztés lépésein.</p>
+    <div class="catalog">
+      <div class="sample">
+        <img src="assets/plane.webp" width="1254" height="1254" alt="Kék papírrepülő">
+      </div>
+      <div>
+        <div class="offers" id="offers"></div>
+        <p class="fine">Egyszeri nettó díj személyenként, az áfa külön fizetendő. A tananyag önálló gyakorlásra készült. AI-eszköz előfizetése külön szükséges lehet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="plans">[["Welle Engineering", "Online kurzus", "1 fő", 30000, "plane", "A hat magyar leckéhez gyakorlóprojekt, futtatható tesztek, mintamegoldás és önálló vizsga jár. A nyílt forrású skilleket és magyar használati útmutatójukat külön is letöltheted."]]</script>
+<section id="tananyag" class="folder support">
+  <div class="wrap pad">
+    <div class="spread"><h2>Hat <em>lecke.</em></h2><p class="lead">Minden lecke egy kézzelfogható eredménnyel zárul. A teljes írott tananyagot körülbelül négy óra alatt dolgozhatod fel.</p></div>
+    <div class="lessons"><details><summary><span class="lessonNo">01</span><span>A feladat tisztázása</span><small>25 perc</small><svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Beállítod a munkakörnyezetet, és rögzíted a feladat határait. Eldöntöd, mely kérdésekre kell választ kapnod, mielőtt az ügynök dolgozni kezd.</p></details><details><summary><span class="lessonNo">02</span><span>Specifikáció</span><small>35 perc</small><svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Leírod az elvárt működést, az elfogadási feltételeket és a kivételeket. A specifikációból egy kolléga is képes lesz tesztet írni.</p></details><details><summary><span class="lessonNo">03</span><span>Feladatbontás</span><small>25 perc</small><svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>A specifikációt rövid, önállóan ellenőrizhető feladatokra bontod, és sorrendet rendelsz hozzájuk.</p></details><details><summary><span class="lessonNo">04</span><span>Megvalósítás tesztekkel</span><small>65 perc</small><svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Az ügynökkel kis lépésekben haladsz. Minden módosítás után megnézed, pontosan mi változott, és mit bizonyít a teszt eredménye.</p></details><details><summary><span class="lessonNo">05</span><span>Független kódellenőrzés</span><small>35 perc</small><svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Új beszélgetésben összeveted a módosítást az elfogadási feltételekkel. Megtanulod ellenőrizni az AI kifogásait.</p></details><details><summary><span class="lessonNo">06</span><span>Önálló vizsga</span><small>45 perc</small><svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Új feltételt kapsz. Saját ellenőrző tesztet írsz, majd röviden megindokolod a megoldásodat és megnevezed a fennmaradó kockázatot.</p></details></div>
+    <a class="pill dark" download="Engineering-skills.zip" href="assets/Engineering-skills.zip">Skillek letöltése ingyen ↓</a>
+  </div>
+</section>
+<section class="folder roi" id="roi" aria-labelledby="roiTitle">
+  <div class="wrap pad">
+    <div class="spread">
+      <h2 id="roiTitle">Mikor <em>térül meg?</em></h2>
+      <p class="lead">Hány percet nyertek egy kódmódosításon a teszteléssel és az ellenőrzéssel együtt?</p>
+    </div>
+    <div class="calculation">
+      <form id="inputs">
+        <label for="course">Program <output for="course"></output></label>
+        <select id="course"></select>
+        <input id="package" type="hidden" value="0">
+        <label for="seats">Résztvevők <output for="seats"></output></label>
+        <input id="seats" type="range" min="1" max="100" step="1" value="1">
+
+
+        <label for="volume">PR havonta, összesen <output for="volume"></output></label>
+        <input id="volume" type="range" min="1" max="500" step="1" value="8">
+        <label for="minutes">PR-onkénti időnyereség <output for="minutes"></output></label>
+        <input id="minutes" type="range" min="0" max="120" step="1" value="10">
+        <label for="rate">Egy munkaóra költsége <output for="rate"></output></label>
+        <input id="rate" type="range" min="1000" max="50000" step="500" value="16000">
+        <label for="extra">Egyéb első éves költségek (Ft)</label>
+        <input type="number" step="1" inputmode="numeric" min="0" max="999999999" id="extra" value="0" aria-describedby="hint">
+        <small id="hint">Például a résztvevők munkaideje, utazás és szoftverdíjak.</small>
+        <button type="reset" class="reset">Példa visszaállítása</button>
+      </form>
+      <div class="returns">
+        <div class="numbers" aria-live="polite" aria-atomic="true">
+          <div>Első éves ROI<strong id="percentage"></strong></div>
+          <div>Megtérülési idő<strong id="months"></strong></div>
+        </div>
+        <figure class="estimate">
+          <figcaption><span>Idő értéke</span><span>Teljes költség</span></figcaption>
+          <div class="timeline">
+            <svg id="plot" role="img" aria-labelledby="plotTitle plotDesc">
+              <title id="plotTitle">A felszabaduló idő értéke és a teljes ráfordítás</title>
+              <desc id="plotDesc"></desc>
+              <defs>
+                <pattern id="gain" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                  <path d="M0 0V7" stroke="#8faeff" stroke-width="2.2" opacity=".54"/>
+                </pattern>
+              </defs>
+              <g id="axes"></g>
+              <path id="area" fill="#7ba5ff" opacity=".12"/>
+              <path id="surplus" fill="url(#gain)"/>
+              <path id="threshold" stroke="#ffc086" stroke-width="2" stroke-dasharray="6 5"/>
+              <path id="series" stroke="#96bbff" fill="none" stroke-width="3" stroke-linecap="round"/>
+              <g id="crossing"></g>
+              <g id="cursor" visibility="hidden"></g>
+            </svg>
+            <input id="month" type="range" min="0" max="12" value="12" aria-label="Hónap kiválasztása a grafikonon" aria-describedby="hintMonth">
+            <div class="tooltip" hidden></div>
+          </div>
+          <p id="minimum"></p>
+          <p id="hintMonth">Mutass egy hónapra, vagy érintsd meg a grafikont az egyenleghez.</p>
+        </figure>
+        <dl>
+          <div><dt>Felszabaduló idő havonta</dt><dd id="saved"></dd></div>
+          <div><dt>Az idő értéke egy év alatt</dt><dd id="annual"></dd></div>
+          <div><dt>Első éves költség</dt><dd id="total"></dd></div>
+          <div><dt>Egyenleg egy év után</dt><dd id="balance"></dd></div>
+        </dl>
+        <details class="formula">
+          <summary>Hogyan számolunk?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary>
+          <p>Az ellenőrzés és a javítás után ténylegesen megmaradó percekkel számolj. A havi darabszám a teljes csapatra vonatkozik. A havi időnyereséget megszorozzuk az óraköltséggel, majd tizenkettővel.</p>
+          <p>A nettó kurzusdíj a létszám és a 30 000 Ft-os fejenkénti ár szorzata. A skillekért külön díjat nem számítunk fel. Ehhez adjuk az egyéb költségeket. A darabszám az összes résztvevő együttes havi munkájára vonatkozik. Az éves időértékből levonjuk ezt a költséget, majd a különbséget elosztjuk a költséggel. Az eredményt százalékban mutatjuk.</p>
+          <p>A megtérülési időhöz a teljes költséget osztjuk a havi időértékkel. Az egy éven belüli megtérüléshez szükséges időnyereséget a teljes költségből, az óradíjból és az éves feladatszámból számoljuk, majd tizedpercre felfelé kerekítjük. Az első hónaptól egyenletes használatot feltételezünk. A díjak kifizetésének időzítését nem modellezzük.</p>
+        </details>
+      </div>
+    </div>
+    <p class="note">A kiinduló adatok szemléltető példák. A felszabaduló idő akkor teremt értéket, ha hasznosan tudjátok felhasználni. A becslés önmagában nem jelent pénzügyi megtakarítást.</p>
+  </div>
+</section>
+<section id="gyik" class="folder faq">
+  <div class="wrap pad">
+    <h2>Gyakori <em>kérdések.</em></h2>
+    <div class="questions">
+<details><summary>Mire van szükségem?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Alapvető JavaScript-ismeretre, szerkesztőre és Node.js-re. Az AI-val végzett gyakorlatokhoz használd a saját fejlesztői eszközödet.</p></details>
+<details><summary>Mit tartalmaz a 30 000 Ft-os díj?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>A hat magyar leckét, a gyakorlóprojektet, az ellenőrző teszteket, a mintamegoldást és a vizsgafeladatot. A nyílt forrású skillek ingyenesek.</p></details>
+<details><summary>Használhatom a skilleket saját projektben?<svg class="icon" viewBox="0 0 24 24"><use href="#plus"/></svg></summary><p>Igen. A letöltésben megtalálod az eredeti fájlokat, a felhasználási feltételeket és a magyar útmutatót.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="folder">
+  <div class="wrap">
+    <h2>Mit oldanál <em>meg?</em></h2>
+    <button class="pill light" data-contact>Beszéljünk <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+    <div class="bottom"><a class="brand" href="#kezdes"><img src="assets/welle.svg" width="48" height="42" alt="">Welle</a><a href="#kezdes">Vissza az elejére <svg viewBox="0 0 24 24" class="icon up"><use href="#arrow"/></svg></a></div>
+  </div>
+</footer>
+<dialog id="contact" aria-labelledby="contactTitle">
+  <button class="round close" aria-label="Bezárás"><svg viewBox="0 0 24 24" class="icon"><use href="#cross"/></svg></button>
+  <h2 id="contactTitle">Beszéljünk.</h2>
+  <form>
+    <p>Hány fővel tervezel?</p>
+    <label for="program">Ami érdekel</label><select id="program"><option>Még keresem a megfelelő programot</option></select>
+    <label for="email">E-mail-címed</label><input id="email" type="email" placeholder="neved@ceged.hu" required>
+    <label for="task">A feladat röviden</label><textarea id="task" rows="3" maxlength="850" placeholder="Például egy hibajegyből túl sok review-kör lesz…"></textarea>
+    <button class="pill dark" type="submit">Előnézet <svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg></button>
+    <small>Prototípus · Az adatokat nem küldjük el.</small>
+  </form>
+  <div class="preview" hidden>
+    <p>Az érdeklődésed előnézete</p><p id="message"></p>
+    <button class="pill dark" id="edit" type="button">Szerkesztés</button>
+    <small>Az üzenet csak ezen az oldalon látható.</small>
+  </div>
+</dialog>
+</body></html>

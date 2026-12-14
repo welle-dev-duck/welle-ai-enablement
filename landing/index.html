@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Tanuld meg a Welle Framework lépéseit online vagy egy vezetői workshopon. Ha a kivitelezést is ránk bíznád, automatizáljuk a folyamatot.">
+  <title>Welle Framework — AI a napi munkában</title>
+  <link rel="icon" href="assets/welle.svg">
+  <link rel="preload" href="assets/albert.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/instrument.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body class="home">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<main id="tartalom">
+<div class="cover" id="kezdes">
+<header class="wrap">
+  <a class="brand" href="index.html" aria-label="Welle kezdőlap"><img src="assets/welle.svg" width="48" height="42" alt="">Welle</a>
+  <nav id="menu" aria-label="Főmenü">
+<a href="engineering.html">Engineering</a><a href="management.html">Management</a><a href="executive.html">Executive</a><a href="automatizalas.html">Automatizálás</a><a href="#tamogatas">Havi támogatás</a></nav>
+  <button class="pill dark contact" data-contact>Kapcsolat <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span></span><span></span></button>
+</header>
+
+<section class="hero wrap" aria-label="Bemutatkozás" aria-roledescription="képgaléria">
+  <div class="heroText">
+    <div aria-live="polite" aria-atomic="true" id="intro">
+      <div class="audience">Welle Framework</div><h1>AI a napi<br><em>munkában.</em></h1>
+      <p>Tanuld meg a Welle Framework lépéseit online vagy egy vezetői workshopon. Ha a kivitelezést is ránk bíznád, automatizáljuk a folyamatot.</p>
+    </div>
+    <div class="actions">
+      <a class="pill primary" href="#workshopok" id="showOffers"><span>Programok</span><svg viewBox="0 0 24 24" class="icon se"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="flight">
+    <svg class="route" viewBox="0 0 860 620" fill="none" aria-hidden="true">
+      <path d="M928 148C809 196 700 470 522 463 361 457 215 303 158 389 93 487 286 532 292 401 298 269 126 316 64 527"/>
+      <path class="tip" d="m62 505 1 24 19-16"/>
+    </svg>
+    <div class="paper">
+<img class="current" src="assets/bird.webp" width="1254" height="1254" alt="Kobaltkék papírból hajtogatott kolibri"><img aria-hidden="true" src="assets/plane.webp" width="1254" height="1254" alt="Kék papírrepülő"><img aria-hidden="true" src="assets/boat.webp" width="1254" height="1254" alt="Hajtogatott papírvitorlás"><img aria-hidden="true" src="assets/bird.webp" width="1254" height="1254" alt="Kobaltkék papírkolibri"><img aria-hidden="true" src="assets/fox.webp" width="1254" height="1254" alt="Hajtogatott papírróka">
+    </div>
+  </div>
+  <div class="heroFoot">
+    <a class="down" href="#workshopok"><svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg>Görgess tovább</a>
+    <div class="controls" role="group" aria-label="Bemutatkozó oldalak">
+      <button aria-label="Előző kép" class="round back" data-turn="-1"><svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg></button>
+      <div id="steps"></div>
+      <button aria-label="Következő kép" class="round" data-turn="1"><svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+</div>
+<section class="folder method" id="workshopok">
+  <div class="tab" aria-hidden="true"><svg viewBox="0 0 58 26"><path d="m1 22 13-18 15 18L44 4l13 18M14 4l30 0M1 22h56"/></svg></div>
+  <div class="wrap pad">
+<h2>Miben <em>segítsünk?</em></h2><div class="paths"><a href="engineering.html"><strong>Engineering</strong><span>Vezesd végig az AI-t a fejlesztési feladaton az első kérdéstől a kódellenőrzésig. Hat magyar lecke, saját tempóban, nettó 30 000 Ft/fő.</span><svg viewBox="0 0 24 24" class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a><a href="management.html"><strong>Management</strong><span>Tanuld meg, hogyan használd az AI-t a csapatod vezetésében. Gyakorold a delegálást, a heti tervezést vagy egy nehéz beszélgetés előkészítését.</span><svg viewBox="0 0 24 24" class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a><a href="executive.html"><strong>Executive</strong><span>Egyéni workshopon tanulod meg, hogyan használd az AI-t döntések előkészítésére. Te kérdezel, ellenőrzöd a válaszokat és döntesz.</span><svg viewBox="0 0 24 24" class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a><a href="automatizalas.html"><strong>Automatizálás</strong><span>Hozz egy visszatérő feladatot, vagy keressük meg együtt, hol megy el a legtöbb idő. Ketten építjük meg és adjuk át a működő automatizálást.</span><svg viewBox="0 0 24 24" class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
+<section id="tamogatas" class="folder support">
+  <div class="wrap pad">
+    <div class="spread">
+      <h2>Havi <em>támogatás.</em></h2>
+      <p class="lead">A workshop vagy az automatizálás után három hónapon át dolgozunk veletek. A saját eseteiteken javítjuk a már használt folyamatot.</p>
+    </div>
+    <div class="retainers">
+<details open><summary>Vezetői támogatás <svg viewBox="0 0 24 24" class="icon"><use href="#plus"/></svg></summary><p>Havonta két 60 perces egyéni gyakorlás. Megmutatod, hogyan dolgoztál az AI-val, majd visszajelzést kapsz a kérdéseidre és az ellenőrzési módszeredre.</p><strong>4 óra · 189 000 Ft/hó</strong></details>
+<details open><summary>Csapattámogatás <svg viewBox="0 0 24 24" class="icon"><use href="#plus"/></svg></summary><p>Havonta két 60 perces közös alkalom, legfeljebb nyolc résztvevővel. Egy folyamat kivételeit vizsgáljuk meg, majd a csapattal együtt kipróbáljuk a javítást.</p><strong>8 óra · 329 000 Ft/hó</strong></details><details open><summary>Vállalati partner <svg viewBox="0 0 24 24" class="icon"><use href="#plus"/></svg></summary><p>Legfeljebb két csapattal, havi egy vezetői és két közös alkalommal. Két meglévő folyamatot javítunk, vagy egy új folyamat prototípusát építjük meg.</p><strong>16 óra · 649 000 Ft/hó</strong></details>
+    </div>
+    <p class="note">A havidíjak nettó összegek. Az online támogatás a program lezárása után indul. A felkészülés és a tesztelés is része az órakeretnek.</p>
+  </div>
+</section>
+<script type="application/json" id="slides">[["AI a napi", "munkában.", "Tanuld meg a Welle Framework lépéseit online vagy egy vezetői workshopon. Ha a kivitelezést is ránk bíznád, automatizáljuk a folyamatot.", "Programok", "#workshopok"], ["Ticketből", "kész kód.", "Vezesd végig az AI-t a fejlesztési feladaton az első kérdéstől a kódellenőrzésig. Hat magyar lecke, saját tempóban, nettó 30 000 Ft/fő.", "Engineering", "engineering.html"], ["Csapatvezetés", "AI-val.", "Tanuld meg, hogyan használd az AI-t a csapatod vezetésében. Gyakorold a delegálást, a heti tervezést vagy egy nehéz beszélgetés előkészítését.", "Management", "management.html"], ["AI-képzés", "vezetőknek.", "Egyéni workshopon tanulod meg, hogyan használd az AI-t döntések előkészítésére. Te kérdezel, ellenőrzöd a válaszokat és döntesz.", "Executive", "executive.html"],["Kevesebb", "kézi munka.", "Hozz egy visszatérő feladatot, vagy keressük meg együtt, hol megy el a legtöbb idő. Ketten építjük meg és adjuk át a működő automatizálást.", "Automatizálás", "automatizalas.html"]]</script><script type="application/json" id="plans">[["Engineering"], ["Management"], ["Executive"],["Automatizálás"]]</script></main><footer class="folder">
+  <div class="wrap">
+    <h2>Mit oldanál <em>meg?</em></h2>
+    <button class="pill light" data-contact>Beszéljünk <svg viewBox="0 0 24 24" class="icon ne"><use href="#arrow"/></svg></button>
+    <div class="bottom"><a class="brand" href="#kezdes"><img src="assets/welle.svg" width="48" height="42" alt="">Welle</a><a href="#kezdes">Vissza az elejére <svg viewBox="0 0 24 24" class="icon up"><use href="#arrow"/></svg></a></div>
+  </div>
+</footer>
+<dialog id="contact" aria-labelledby="contactTitle">
+  <button class="round close" aria-label="Bezárás"><svg viewBox="0 0 24 24" class="icon"><use href="#cross"/></svg></button>
+  <h2 id="contactTitle">Beszéljünk.</h2>
+  <form>
+    <p>Melyik terület érdekel?</p>
+    <label for="program">Ami érdekel</label><select id="program"><option>Még keresem a megfelelő programot</option></select>
+    <label for="email">E-mail-címed</label><input id="email" type="email" placeholder="neved@ceged.hu" required>
+    <label for="task">A feladat röviden</label><textarea id="task" rows="3" maxlength="850" placeholder="Például heti jelentést készítünk több forrásból…"></textarea>
+    <button class="pill dark" type="submit">Előnézet <svg viewBox="0 0 24 24" class="icon"><use href="#arrow"/></svg></button>
+    <small>Prototípus · Az adatokat nem küldjük el.</small>
+  </form>
+  <div class="preview" hidden>
+    <p>Az érdeklődésed előnézete</p><p id="message"></p>
+    <button class="pill dark" id="edit" type="button">Szerkesztés</button>
+    <small>Az üzenet csak ezen az oldalon látható.</small>
+  </div>
+</dialog>
+</body></html>
