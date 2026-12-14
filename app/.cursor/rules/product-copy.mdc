@@ -1,0 +1,16 @@
+---
+description: Product copy states the screen, without explaining the obvious
+alwaysApply: true
+---
+
+# Product copy
+
+Write the sentence a person expects on that screen. Do not explain the form, the role, or how the system works.
+
+```tsx
+// ❌ BAD
+<CardDescription>You will be the owner.</CardDescription>
+
+// ✅ GOOD
+<CardDescription>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</CardDescription>
+```
