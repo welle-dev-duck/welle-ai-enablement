@@ -1,0 +1,23 @@
+{
+  "setup": "Beállítod a projekt környezetét, a dokumentáció és a feladatok helyét. A letöltött útmutatóban találod a teljes parancsot.",
+  "wayfinder": "Ha még nyitott a feladat, feltérképezed a lehetőségeket, majd kiválasztod az első vizsgálandó kérdést.",
+  "grill-with-docs": "Az ügynök konkrét példákkal kérdez vissza, és összeveti a válaszaidat a kóddal. Ha két kérés érkezik, az mindig két rendelés? A tisztázott fogalmakat a projekt szótárába írja. Egy nehezen visszafordítható döntésnél külön feljegyzést is javasolhat arról, miért ezt a megoldást választottátok.",
+  "to-spec": "A megbeszélt követelményekből példákkal és ellenpéldákkal ellenőrizhető specifikációt készítesz.",
+  "to-tickets": "A specifikációból kis, külön tesztelhető feladatokat készítesz, a függőségek sorrendjében.",
+  "implement": "A kiválasztott feladathoz előbb tesztet, majd a tesztet teljesítő módosítást készítesz az AI-val.",
+  "code-review": "A kódváltozást és a teszteket az eredeti elvárásokhoz méred. Te döntesz arról, mely észrevételeket kell javítani.",
+  "setup-workshop": "Rögzíted a célt, a szerepeket és az engedélyezett forrásokat. Az AI csak a kijelölt anyagokkal dolgozhat.",
+  "business-wayfinder": "Összeveted a visszatérő feladatokat gyakoriság, ráfordítás és kockázat alapján. Kiválasztasz egy kipróbálható esetet.",
+  "grill-me": "Az AI kérdésekkel teszi próbára a feltételezéseidet. Megnézed, melyik kivétel miatt kellene másik feladatot választani.",
+  "grill-workflow": "Végigmész egy konkrét ügyön. Az AI rákérdez a hiányzó szabályokra, a kivételekre és arra, ki dönthet.",
+  "to-brief": "A tisztázott szabályokból rövid feladatleírást készítesz. Rögzíted, milyen eredményt fogadsz el.",
+  "to-tasks": "A feladatleírást lépésekre bontod. Minden lépéshez megadod a szükséges adatot, a felelőst és az ellenőrzést.",
+  "execute-task": "Az AI a megadott forrásokból elkészíti a kijelölt részfeladat első változatát. Az ismeretlen adatokat nyitva hagyja.",
+  "review-deliverable": "Új beszélgetésben összeveted az eredményt az eredeti forrásokkal. Csak az igazolt eltérések alapján javítasz.",
+  "delegate-work": "Átadási lapot készítesz a felelőssel, a határidővel és azokkal a helyzetekkel, amelyekben vissza kell kérdezni.",
+  "measure-improve": "Összeveted a kézi és az AI-val végzett munka idejét és hibáit. Egy változtatást választasz a következő próbához.",
+  "draft-proposal": "A jóváhagyott feltételekből ajánlattervezet készül. A belső számításokat külön tartod az ügyfélnek szánt szövegtől.",
+  "build-a-skill": "Két sikeres próbából kiemeled az állandó szabályokat. Saját, újrahasználható skillt készítesz ügyféladatok nélkül.",
+  "decision-memo": "A forrásokból egyoldalas vezetői feljegyzést készítesz. Külön látszanak az alternatívák, a bizonyítékok és a nyitott feltételek.",
+  "challenge-decision": "Egy új beszélgetésben ellenérveket kérsz az AI-tól. Megkeresed, milyen feltétel mellett fordulna meg az eredmény."
+}

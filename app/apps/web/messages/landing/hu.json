@@ -1,0 +1,1080 @@
+{
+  "index": {
+    "title": "Welle Framework — AI a napi munkában",
+    "description": "Tanuld meg a Welle Framework lépéseit online vagy egy vezetői workshopon. Ha a kivitelezést is ránk bíznád, automatizáljuk a folyamatot.",
+    "heading": [
+      "AI a napi",
+      "munkában."
+    ],
+    "audience": "Welle Framework",
+    "action": "Programok",
+    "image": "bird.webp",
+    "alt": "Kobaltkék papírból hajtogatott kolibri",
+    "footer": [
+      "Mit oldanál",
+      "meg?"
+    ],
+    "question": "Melyik terület érdekel?",
+    "placeholder": "Például heti jelentést készítünk több forrásból…",
+    "choose": "Még keresem a megfelelő programot",
+    "method": [
+      "Miben",
+      "segítsünk?"
+    ],
+    "steps": [],
+    "articles": [],
+    "plans": [],
+    "support": [
+      "Havi",
+      "támogatás."
+    ],
+    "followUp": "A workshop vagy az automatizálás után három hónapon át dolgozunk veletek. A saját eseteiteken javítjuk a már használt folyamatot.",
+    "supportNote": "A havidíjak nettó összegek. Az online támogatás a program lezárása után indul. A felkészülés és a tesztelés is része az órakeretnek.",
+    "packages": [
+      {
+        "name": "Vezetői támogatás",
+        "description": "Havonta két 60 perces egyéni gyakorlás. Megmutatod, hogyan dolgoztál az AI-val, majd visszajelzést kapsz a kérdéseidre és az ellenőrzési módszeredre.",
+        "price": "4 óra · 189 000 Ft/hó"
+      },
+      {
+        "name": "Csapattámogatás",
+        "description": "Havonta két 60 perces közös alkalom, legfeljebb nyolc résztvevővel. Egy folyamat kivételeit vizsgáljuk meg, majd a csapattal együtt kipróbáljuk a javítást.",
+        "price": "8 óra · 329 000 Ft/hó"
+      },
+      {
+        "name": "Vállalati partner",
+        "description": "Legfeljebb két csapattal, havi egy vezetői és két közös alkalommal. Két meglévő folyamatot javítunk, vagy egy új folyamat prototípusát építjük meg.",
+        "price": "16 óra · 649 000 Ft/hó"
+      }
+    ],
+    "lessons": [],
+    "faq": []
+  },
+  "engineering": {
+    "title": "Welle Framework — Engineering · AI fejlesztőcsapatoknak",
+    "description": "Vezesd végig az AI-t a fejlesztési feladaton az első kérdéstől a kódellenőrzésig. Hat magyar lecke, saját tempóban, nettó 30 000 Ft/fő.",
+    "heading": [
+      "Ticketből",
+      "kész kód."
+    ],
+    "audience": "Welle Framework   /   Fejlesztőcsapatoknak",
+    "action": "Kurzus",
+    "secondary": "Tanmenet",
+    "image": "plane.webp",
+    "alt": "Kék papírrepülő",
+    "footer": [
+      "Mit oldanál",
+      "meg?"
+    ],
+    "question": "Hány fővel tervezel?",
+    "placeholder": "Például egy hibajegyből túl sok review-kör lesz…",
+    "choose": "Még keresem a megfelelő programot",
+    "method": [
+      "Így épül fel",
+      "a kurzus."
+    ],
+    "lead": "A Welle Framework minden lépésénél eldöntöd, mit bízhatsz az AI-ra, és milyen eredményt fogadsz el. A következő feladatnál már önállóan használhatod a módszert.",
+    "steps": [
+      "Pontosítás",
+      "Specifikáció",
+      "Feladatbontás",
+      "Teszt",
+      "Kód",
+      "Review"
+    ],
+    "articles": [
+      {
+        "title": "Közös nyelv",
+        "description": "Egy rövid feladatleírásból indulsz. Az AI kérdései segítenek tisztázni, mi számít késznek, és milyen feltételeket kell még egyeztetned."
+      },
+      {
+        "title": "Kis lépések",
+        "description": "A követelményekből ellenőrizhető fejlesztési feladatokat készítesz. Minden lépéshez megadod, melyik teszt igazolja a működést."
+      },
+      {
+        "title": "Önálló review",
+        "description": "Az eredeti követelményekhez méred a kódot. A végén te döntesz arról, hogy a módosítás készen áll-e az átadásra."
+      }
+    ],
+    "example": "Megnézem a leckéket",
+    "programs": [
+      "Saját",
+      "tempóban."
+    ],
+    "intro": "A Welle Engineering rövid, magyar nyelvű leckékkel és helyben futtatható Node.js-projekttel vezet végig a fejlesztés lépésein.",
+    "fine": "Egyszeri nettó díj személyenként, az áfa külön fizetendő. A tananyag önálló gyakorlásra készült. AI-eszköz előfizetése külön szükséges lehet.",
+    "plans": [
+      {
+        "name": "Welle Engineering",
+        "time": "Online kurzus",
+        "size": "1 fő",
+        "price": 30000,
+        "description": "A hat magyar leckéhez gyakorlóprojekt, futtatható tesztek, mintamegoldás és önálló vizsga jár. A nyílt forrású skilleket és magyar használati útmutatójukat külön is letöltheted."
+      }
+    ],
+    "support": [
+      "Hat",
+      "lecke."
+    ],
+    "followUp": "Minden lecke egy kézzelfogható eredménnyel zárul. A teljes írott tananyagot körülbelül négy óra alatt dolgozhatod fel.",
+    "packages": [],
+    "lessons": [
+      {
+        "title": "A feladat tisztázása",
+        "time": "25 perc",
+        "description": "Beállítod a munkakörnyezetet, és rögzíted a feladat határait. Eldöntöd, mely kérdésekre kell választ kapnod, mielőtt az ügynök dolgozni kezd."
+      },
+      {
+        "title": "Specifikáció",
+        "time": "35 perc",
+        "description": "Leírod az elvárt működést, az elfogadási feltételeket és a kivételeket. A specifikációból egy kolléga is képes lesz tesztet írni."
+      },
+      {
+        "title": "Feladatbontás",
+        "time": "25 perc",
+        "description": "A specifikációt rövid, önállóan ellenőrizhető feladatokra bontod, és sorrendet rendelsz hozzájuk."
+      },
+      {
+        "title": "Megvalósítás tesztekkel",
+        "time": "65 perc",
+        "description": "Az ügynökkel kis lépésekben haladsz. Minden módosítás után megnézed, pontosan mi változott, és mit bizonyít a teszt eredménye."
+      },
+      {
+        "title": "Független kódellenőrzés",
+        "time": "35 perc",
+        "description": "Új beszélgetésben összeveted a módosítást az elfogadási feltételekkel. Megtanulod ellenőrizni az AI kifogásait."
+      },
+      {
+        "title": "Önálló vizsga",
+        "time": "45 perc",
+        "description": "Új feltételt kapsz. Saját ellenőrző tesztet írsz, majd röviden megindokolod a megoldásodat és megnevezed a fennmaradó kockázatot."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Mire van szükségem?",
+        "answer": "Alapvető JavaScript-ismeretre, szerkesztőre és Node.js-re. Az AI-val végzett gyakorlatokhoz használd a saját fejlesztői eszközödet."
+      },
+      {
+        "question": "Mit tartalmaz a 30 000 Ft-os díj?",
+        "answer": "A hat magyar leckét, a gyakorlóprojektet, az ellenőrző teszteket, a mintamegoldást és a vizsgafeladatot. A nyílt forrású skillek ingyenesek."
+      },
+      {
+        "question": "Használhatom a skilleket saját projektben?",
+        "answer": "Igen. A letöltésben megtalálod az eredeti fájlokat, a felhasználási feltételeket és a magyar útmutatót."
+      }
+    ],
+    "roi": {
+      "intro": "Hány percet nyertek egy kódmódosításon a teszteléssel és az ellenőrzéssel együtt?",
+      "labels": {
+        "course": "Program",
+        "seats": "Résztvevők",
+        "volume": "PR havonta, összesen",
+        "minutes": "PR-onkénti időnyereség",
+        "rate": "Egy munkaóra költsége",
+        "extra": "Egyéb első éves költségek (Ft)"
+      },
+      "defaults": {
+        "seats": 1,
+        "volume": 8,
+        "minutes": 10,
+        "rate": 16000
+      },
+      "packages": [],
+      "hint": "Például a résztvevők munkaideje, utazás és szoftverdíjak.",
+      "formula": [
+        "Az ellenőrzés és a javítás után ténylegesen megmaradó percekkel számolj. A havi darabszám a teljes csapatra vonatkozik. A havi időnyereséget megszorozzuk az óraköltséggel, majd tizenkettővel.",
+        "A nettó kurzusdíj a létszám és a 30 000 Ft-os fejenkénti ár szorzata. A skillekért külön díjat nem számítunk fel. Ehhez adjuk az egyéb költségeket. A darabszám az összes résztvevő együttes havi munkájára vonatkozik. Az éves időértékből levonjuk ezt a költséget, majd a különbséget elosztjuk a költséggel. Az eredményt százalékban mutatjuk.",
+        "A megtérülési időhöz a teljes költséget osztjuk a havi időértékkel. Az egy éven belüli megtérüléshez szükséges időnyereséget a teljes költségből, az óradíjból és az éves feladatszámból számoljuk, majd tizedpercre felfelé kerekítjük. Az első hónaptól egyenletes használatot feltételezünk. A díjak kifizetésének időzítését nem modellezzük."
+      ],
+      "note": "A kiinduló adatok szemléltető példák. A felszabaduló idő akkor teremt értéket, ha hasznosan tudjátok felhasználni. A becslés önmagában nem jelent pénzügyi megtakarítást."
+    },
+    "label": "Engineering"
+  },
+  "management": {
+    "title": "Welle Framework — Management · Csapatvezetés AI-val",
+    "description": "Tanuld meg, hogyan használd az AI-t a csapatod vezetésében. Gyakorold a delegálást, a heti tervezést vagy egy nehéz beszélgetés előkészítését.",
+    "heading": [
+      "Csapatvezetés",
+      "AI-val."
+    ],
+    "audience": "Welle Framework   /   Középvezetői workshop",
+    "action": "Programok",
+    "secondary": "Próbáld ki",
+    "image": "boat.webp",
+    "alt": "Hajtogatott papírvitorlás",
+    "footer": [
+      "Mit gyakorolnál",
+      "velünk?"
+    ],
+    "question": "Milyen vezetői feladatnál használnád az AI-t?",
+    "placeholder": "Feladat, csoportok száma, tervezett időszak…",
+    "choose": "Még keresem a megfelelő programot",
+    "method": [
+      "Mit gyakorolnál",
+      "az AI-val?"
+    ],
+    "lead": "Válassz egy helyzetet. A workshopon egy saját feladatodon tanulod meg a Welle Framework lépéseit. Ugyanezt a módszert később más vezetői feladatokra is alkalmazhatod.",
+    "steps": [],
+    "articles": [
+      {
+        "title": "Helyzet",
+        "description": "Nóra készítse elő a pénteki ügyféltalálkozót. A jegyzetben az szerepel, hogy két megoldási javaslat kell. Leadási időpontot még nem beszéltetek meg."
+      },
+      {
+        "title": "Így kérdezz",
+        "description": "Írj rövid feladatleírást Nórának. Emeld ki, mit kell átadnia, és kérdezz vissza, ha valami hiányzik."
+      },
+      {
+        "title": "Ellenőrzés",
+        "description": "Nézd meg, hogy a határidő és a felelős tényleg szerepel-e a jegyzetben. A hiányzó részleteket te egyezteted a kollégáddal."
+      }
+    ],
+    "example": "Ellenőrzöm az AI válaszát",
+    "demoAction": "AI for Managers",
+    "programs": [
+      "Melyik",
+      "program?"
+    ],
+    "intro": "Ha a saját vezetői munkádban szeretnéd használni az AI-t, válaszd az egynapos workshopot. Ha a csapatodnak is meg akarod tanítani a módszert, a két nap között a kollégáiddal is kipróbálhatod.",
+    "fine": "Több csapatnak is terveztek? Egy egyeztetéssel több időpontot foglalhattok, csoportonként saját gyakorlattal. Az árak nettó összegek, az áfa külön fizetendő. A díj a teljes csoportra vonatkozik. A helyszínt a megrendelő biztosítja. Az utazás, a szállás és az eszközök díja külön egyeztetendő.",
+    "plans": [
+      {
+        "name": "AI for Managers",
+        "time": "1 nap",
+        "size": "2–6 fő",
+        "price": 790000,
+        "description": "Egy visszatérő vezetői feladatot választotok, például a heti tervezést. Megtanuljátok, milyen információt adjatok az AI-nak, hogyan kérdezzetek vissza, és mit ellenőrizzetek a válaszában. Saját feladatsablonnal és ellenőrzőlistával távoztok. A 14. napon 30 percben átbeszéljük a tapasztalataitokat."
+      },
+      {
+        "name": "Workflow Design",
+        "time": "2 × 1 nap",
+        "size": "2–6 fő",
+        "price": 1190000,
+        "description": "Az első napon két összefüggő feladathoz írtok útmutatót. A mintában egy ajánlat útját követitek végig az ügyféligénytől a heti kimutatásig. A következő 5–10 munkanapban kipróbáljátok. A második napon egy kolléga önállóan is végigmegy a lépéseken, majd javítjátok az útmutatót. Harminc nappal később 45 perces utánkövetést tartunk."
+      }
+    ],
+    "support": [
+      "És",
+      "utána?"
+    ],
+    "followUp": "Ha már használjátok az új munkamenetet, három hónapon át segítünk a valódi eseteken felmerülő hibák javításában.",
+    "supportNote": "A havidíjak nettó összegek. Az online támogatás a program lezárása után indul. A felkészülés és a tesztelés is része az órakeretnek.",
+    "packages": [
+      {
+        "name": "Csapattámogatás",
+        "description": "Havonta két 60 perces közös alkalom, legfeljebb nyolc résztvevővel. A csapat saját példáin ellenőrizzük az AI válaszait, majd együtt javítjuk a kérdéseket és a közös útmutatót.",
+        "price": "8 óra · 329 000 Ft/hó"
+      },
+      {
+        "name": "Vállalati partner",
+        "description": "Legfeljebb két csapattal, havi egy vezetői és két közös alkalommal. Két meglévő folyamatot javítunk, vagy egy új folyamat prototípusát építjük meg.",
+        "price": "16 óra · 649 000 Ft/hó"
+      }
+    ],
+    "lessons": [],
+    "faq": [
+      {
+        "question": "Kik jöjjenek a csapatból?",
+        "answer": "Az egynapos workshopra hasonló feladatokkal dolgozó középvezetőket várunk. A kétnapos programra érdemes meghívni azt a kollégát is, aki a gyakorlatban átveszi a feladatot."
+      },
+      {
+        "question": "Mi van, ha még nincs kiválasztott feladat?",
+        "answer": "Kezdéskor összevetjük három gyakori feladat időigényét, hibáit és az elérhető forrásokat. Egyetlen, aznap kipróbálható ügyet választunk."
+      },
+      {
+        "question": "Mit hozzunk a gyakorláshoz?",
+        "answer": "Egy anonimizált példát a napi munkátokból. Ez lehet egy megbeszélés jegyzete, egy heti feladatsor vagy egy félreérthető feladatleírás. Ha nincs megosztható anyagotok, adunk mintát."
+      }
+    ],
+    "roi": {
+      "intro": "Gondolj egy visszatérő vezetői feladatra, például egy megbeszélés előkészítésére. Mennyi időt nyersz alkalmanként az AI válaszának ellenőrzése után?",
+      "labels": {
+        "course": "Program",
+        "package": "Havi támogatás · 3 hónapra",
+        "volume": "Feladatok havonta",
+        "minutes": "Időnyereség feladatonként",
+        "rate": "Egy munkaóra költsége",
+        "extra": "Egyéb első éves költségek (Ft)"
+      },
+      "defaults": {
+        "volume": 20,
+        "minutes": 30,
+        "rate": 12500
+      },
+      "packages": [
+        {
+          "label": "Támogatás nélkül",
+          "price": 0
+        },
+        {
+          "label": "Csapat · 329 000 Ft/hó",
+          "price": 329000
+        },
+        {
+          "label": "Vállalati · 649 000 Ft/hó",
+          "price": 649000
+        }
+      ],
+      "hint": "Például a résztvevők munkaideje, utazás és szoftverdíjak.",
+      "formula": [
+        "Az ellenőrzés és a javítás után ténylegesen megmaradó percekkel számolj. A havi darabszám a teljes csapatra vonatkozik. A havi időnyereséget megszorozzuk az óraköltséggel, majd tizenkettővel.",
+        "A teljes költség a nettó programdíj, az opcionális háromhavi támogatás és az általad megadott többletköltségek összege. Az éves időértékből levonjuk ezt a költséget, majd a különbséget elosztjuk a költséggel. Az eredményt százalékban mutatjuk.",
+        "A megtérülési időhöz a teljes költséget osztjuk a havi időértékkel. Az egy éven belüli megtérüléshez szükséges időnyereséget a teljes költségből, az óradíjból és az éves feladatszámból számoljuk, majd tizedpercre felfelé kerekítjük. Az első hónaptól egyenletes használatot feltételezünk. A díjak kifizetésének időzítését nem modellezzük."
+      ],
+      "note": "A kiinduló adatok szemléltető példák. A felszabaduló idő akkor teremt értéket, ha hasznosan tudjátok felhasználni. A becslés önmagában nem jelent pénzügyi megtakarítást."
+    },
+    "cases": [
+      {
+        "title": "Delegálás",
+        "situation": "Nóra készítse elő a pénteki ügyféltalálkozót. A jegyzetben az szerepel, hogy két megoldási javaslat kell. Leadási időpontot még nem beszéltetek meg.",
+        "prompt": "Írj rövid feladatleírást Nórának. Emeld ki, mit kell átadnia, és kérdezz vissza, ha valami hiányzik.",
+        "check": "Nézd meg, hogy a határidő és a felelős tényleg szerepel-e a jegyzetben. A hiányzó részleteket te egyezteted a kollégáddal.",
+        "reply": "Nóra, csütörtök 16 óráig küldj két megoldási javaslatot a pénteki ügyféltalálkozóra.",
+        "feedback": "A csütörtök 16 órát az AI találta ki. Kérd meg, hogy javaslatként jelölje, majd egyeztess Nórával."
+      },
+      {
+        "title": "Tervezés",
+        "situation": "A csapatnak 24 szabad munkaórája van a hétre. A tesztelés 12, a javítás 8, az új funkció 10 órát igényel. A javítás csak a teszt után indulhat.",
+        "prompt": "Készíts heti tervet a 24 órás keretre. Mutasd a függőségeket, a kimaradó munkát és azt, hogy miről kell döntenem.",
+        "check": "Add össze az órákat, és ellenőrizd a sorrendet. A csapat kapacitásáról és a halasztásról te döntesz.",
+        "reply": "Hétfőn javítás, kedden tesztelés. A két feladat 20 óra, az új funkciót halasszuk el.",
+        "feedback": "Az óraszám stimmel, a sorrend hibás. A tesztelésnek meg kell előznie a javítást. Kérj új tervet ezzel a feltétellel."
+      },
+      {
+        "title": "Megbeszélések",
+        "situation": "A heti egyeztetésen felmerült a hétfői indulás. Kata vállalta, hogy péntekig ellenőrzi a kapacitást. Az indulást még senki sem hagyta jóvá.",
+        "prompt": "A jegyzetből különítsd el a döntéseket, a vállalásokat és a nyitott kérdéseket. Csak elhangzott határidőt használj.",
+        "check": "Nézd át, hogy minden vállaláshoz a megfelelő személy tartozik-e. A javaslatokat tartsd külön a jóváhagyott döntésektől.",
+        "reply": "Hétfőn indul a projekt. Kata péntekig ellenőrzi a kapacitást.",
+        "feedback": "A hétfői indulás csak javaslat. A jegyzetben Kata feladata az egyetlen vállalás. Kérd az AI-tól külön a nyitott döntéseket."
+      },
+      {
+        "title": "Problémamegoldás",
+        "situation": "A múlt heti 12 reklamációból 8 egy új szállítási körzetből jött. Az egyes körzetek rendelési száma még hiányzik.",
+        "prompt": "Válaszd szét a tényeket és a lehetséges okokat. Milyen adatokat kérjek be, mielőtt beavatkozom?",
+        "check": "Ellenőrizd, hogy összehasonlíthatók-e az adatok. Minden feltételezéshez kérj egy próbát, amellyel megcáfolhatod.",
+        "reply": "Az új körzetben a legrosszabb a szolgáltatás, hiszen innen érkezett a panaszok kétharmada.",
+        "feedback": "A nyolc panasz önmagában kevés az összevetéshez. Kérd be a rendelések számát is, és hasonlítsd össze a panaszarányokat."
+      },
+      {
+        "title": "Visszajelzés",
+        "situation": "Az elmúlt három hétből kétszer kedden érkezett meg a hétfőre kért terv. Emiatt később indult a beosztás készítése. Az okot még nem ismered.",
+        "prompt": "Segíts felkészülni egy négyszemközti beszélgetésre. Fogalmazd meg a megfigyelésemet, a hatást és egy nyitott kérdést.",
+        "check": "Olvasd vissza a szöveget a kollégád szemszögéből. Töröld a feltételezett indítékokat, és a saját szavaiddal mondd el a visszajelzést.",
+        "reply": "Kétszer is késtél a tervvel, mert rosszul osztottad be az idődet. Hogyan fogsz ezen változtatni?",
+        "feedback": "Az okot még nem ismered. Mondd el, hogyan hatott a késés a beosztásra, majd kérdezd meg, mi akadályozta a leadást."
+      },
+      {
+        "title": "Folyamatfejlesztés",
+        "situation": "A csapat e-mailből átmásolja a rendelést egy táblázatba, majd a CRM-be. A táblázatban a pénzügy külön jóváhagyja a kedvezményeket.",
+        "prompt": "Rajzold fel a lépéseket. Hol rögzítjük ugyanazt kétszer, és melyik ellenőrzést kell megtartanunk?",
+        "check": "Menj végig egy kedvezményes rendelésen. A gyorsabb folyamatban is legyen egyértelmű, ki és hol hagyja jóvá az árat.",
+        "reply": "Hagyjátok el a táblázatot, és az e-mailből közvetlenül a CRM-be rögzítsetek mindent.",
+        "feedback": "A pénzügyi jóváhagyás eltűnne. Kérj új változatot, amelyben a kedvezmény csak jóváhagyás után léphet életbe."
+      },
+      {
+        "title": "Riportolás",
+        "situation": "A múlt héten 100 rendelésből 8 késett. Most 100-ból 16 kapott késésjelzést, de egy új státuszkód miatt lezárt ügyek is bekerültek.",
+        "prompt": "Ellenőrizd a státuszkódokat. Számold ki a javított késési arányt, és jelezd, melyik ügyet kell még kézzel átnéznem.",
+        "check": "A két hétre azonos szabályt alkalmazz. Ellenőrizd a hibás jelzéseket, mielőtt új feladatot adsz a csapatnak.",
+        "reply": "A késési arány 8%-ról 16%-ra nőtt, vagyis kétszer annyi rendelés késett.",
+        "feedback": "A rendszer jelzéseit még ellenőrizni kell. Állítsd be, hány jelzés volt téves, és nézd meg, hogyan változik az eredmény."
+      }
+    ],
+    "label": "Management"
+  },
+  "executive": {
+    "title": "Welle Framework — Executive · Egyéni AI-képzés felsővezetőknek",
+    "description": "Egyéni workshopon tanulod meg, hogyan használd az AI-t döntések előkészítésére. Te kérdezel, ellenőrzöd a válaszokat és döntesz.",
+    "heading": [
+      "AI-képzés",
+      "vezetőknek."
+    ],
+    "audience": "Welle Framework   /   Felsővezetői workshop",
+    "action": "Programok",
+    "secondary": "Próbáld ki",
+    "image": "bird.webp",
+    "alt": "Kobaltkék papírból hajtogatott kolibri",
+    "footer": [
+      "Mit tanulnál",
+      "meg?"
+    ],
+    "question": "Milyen vezetői feladatnál tanulnád meg használni az AI-t?",
+    "placeholder": "A témát írd le, bizalmas részletek nélkül…",
+    "choose": "Még keresem a megfelelő programot",
+    "method": [
+      "Mit tanulsz",
+      "meg?"
+    ],
+    "lead": "Két beszállítói ajánlat közül az AI az olcsóbb havidíjat emeli ki. Milyen kérdéssel derítenéd ki, hogy kihagyott egy egyszeri költséget?",
+    "steps": [
+      "Kérdés",
+      "Források",
+      "Összevetés",
+      "Ellenérvek",
+      "Ellenőrzés",
+      "Önálló próba"
+    ],
+    "articles": [
+      {
+        "title": "Adj pontos feladatot",
+        "description": "Megtanulod megadni az AI-nak, melyik két ajánlatot, milyen időtávon és milyen szempontok szerint hasonlítsa össze. Kikötöd, hogy minden szám mellé tegye oda a forrást."
+      },
+      {
+        "title": "Kérdezz vissza",
+        "description": "Megkeresed az eredeti iratban a tételeket. Ha egy díj hiányzik, kiszámoltatod az AI-val, mekkora összegnél fordulna meg a sorrend. A számítást te is ellenőrzöd."
+      },
+      {
+        "title": "Próbáld ki egyedül",
+        "description": "Új adatokkal, oktatói segítség nélkül ismétled meg a gyakorlatot. A végén saját kérdéssorod és ellenőrzőlistád lesz, amit a következő ügyednél is használhatsz."
+      }
+    ],
+    "example": "Kipróbálom a gyakorlatot",
+    "demoAction": "Executive Intelligence",
+    "programs": [
+      "Melyik",
+      "program?"
+    ],
+    "intro": "Mindkét képzésen te használod az AI-t, az oktató a módszert mutatja meg. A rövidebb program a döntés előkészítését tanítja. A CEO Private során a feladatkiadást és az utánkövetést is gyakorlod.",
+    "fine": "Az árak nettó összegek, az áfa külön fizetendő. A díj egy vezető teljes programjára vonatkozik. A helyszínt a megrendelő biztosítja. Az utazás, a szállás és az eszközök díja külön egyeztetendő.",
+    "plans": [
+      {
+        "name": "Executive Intelligence",
+        "time": "2 × 2 óra",
+        "size": "egyéni",
+        "price": 1290000,
+        "description": "Az első két órában megtanulsz két ajánlatot összevetni az AI-val, forrásokat kérni és ellenérveket keresni. A két alkalom között önállóan gyakorolsz. A második alkalommal visszajelzést kapsz, majd új adatokból elkészíted a saját egyoldalas döntési feljegyzésedet."
+      },
+      {
+        "name": "CEO Private",
+        "time": "30 nap",
+        "size": "egyéni",
+        "price": 2490000,
+        "description": "Öt óra egyéni képzés 30 nap alatt. A 45 perces interjú alapján rád szabjuk a gyakorlatokat. Két órában az AI-val végzett döntés-előkészítést tanulod, majd 90 percben végigpróbálod, hogyan készíts egyértelmű feladatleírást és ellenőrzési tervet. A 30. napon 45 percben átbeszéljük az önálló próbádat és finomítjuk a sablonjaidat."
+      }
+    ],
+    "support": [
+      "És",
+      "utána?"
+    ],
+    "followUp": "A következő három hónapban a saját ügyeiden finomíthatod a módszert. A csapatodnak külön vállalati támogatást is kérhetsz.",
+    "supportNote": "A havidíjak nettó összegek. Az online támogatás a program lezárása után indul. A felkészülés és a tesztelés is része az órakeretnek.",
+    "packages": [
+      {
+        "name": "Vezetői támogatás",
+        "description": "Havonta két 60 perces egyéni gyakorlás. Megmutatod, hogyan dolgoztál az AI-val, majd visszajelzést kapsz a kérdéseidre és az ellenőrzési módszeredre.",
+        "price": "4 óra · 189 000 Ft/hó"
+      },
+      {
+        "name": "Vállalati partner",
+        "description": "Legfeljebb két csapattal, havi egy vezetői és két közös alkalommal. Két meglévő folyamatot javítunk, vagy egy új folyamat prototípusát építjük meg.",
+        "price": "16 óra · 649 000 Ft/hó"
+      }
+    ],
+    "lessons": [],
+    "faq": [
+      {
+        "question": "Mi tartozik a CEO Private díjába?",
+        "answer": "Egy kiemelt üzleti ügy, egy döntéshozó, egyedi előkészítés, a döntési és átadási sablonok, önálló próba és egy javítási kör. Rendszerintegráció és csapatbevezetés külön egyeztethető."
+      },
+      {
+        "question": "Hol dolgozunk a bizalmas iratokkal?",
+        "answer": "Az első egyeztetésen közösen jelöljük ki az engedélyezett eszközt és a megosztható adatokat. Az érdeklődéshez elég a téma. Bizalmas dokumentumot ne küldj az űrlapon."
+      },
+      {
+        "question": "Ki dolgozik az AI-val a képzésen?",
+        "answer": "Te. Az oktató bemutat egy fogást, majd te adod meg a feladatot az AI-nak, te ellenőrzöd a válaszát, és te döntöd el, mit fogadsz el belőle. Az oktató azt értékeli, hogyan jutottál el az eredményig. Az üzleti döntés a tiéd."
+      }
+    ],
+    "roi": {
+      "intro": "Mennyi időt nyersz, ha a tanult módszerrel készítesz elő egy döntést? Az AI válaszainak ellenőrzését is számold bele.",
+      "labels": {
+        "course": "Program",
+        "package": "Havi támogatás · 3 hónapra",
+        "volume": "Döntési anyag havonta",
+        "minutes": "Időnyereség anyagonként",
+        "rate": "Egy munkaóra költsége",
+        "extra": "Egyéb első éves költségek (Ft)"
+      },
+      "defaults": {
+        "volume": 6,
+        "minutes": 60,
+        "rate": 35000
+      },
+      "packages": [
+        {
+          "label": "Támogatás nélkül",
+          "price": 0
+        },
+        {
+          "label": "Vezetői · 189 000 Ft/hó",
+          "price": 189000
+        },
+        {
+          "label": "Vállalati · 649 000 Ft/hó",
+          "price": 649000
+        }
+      ],
+      "hint": "Például a résztvevők munkaideje, utazás és szoftverdíjak.",
+      "formula": [
+        "Az ellenőrzés és a javítás után ténylegesen megmaradó percekkel számolj. A havi darabszám a vezetőre vonatkozik. A havi időnyereséget megszorozzuk az óraköltséggel, majd tizenkettővel.",
+        "A teljes költség a nettó programdíj, az opcionális háromhavi támogatás és az általad megadott többletköltségek összege. Az éves időértékből levonjuk ezt a költséget, majd a különbséget elosztjuk a költséggel. Az eredményt százalékban mutatjuk.",
+        "A megtérülési időhöz a teljes költséget osztjuk a havi időértékkel. Az egy éven belüli megtérüléshez szükséges időnyereséget a teljes költségből, az óradíjból és az éves feladatszámból számoljuk, majd tizedpercre felfelé kerekítjük. Az első hónaptól egyenletes használatot feltételezünk. A díjak kifizetésének időzítését nem modellezzük."
+      ],
+      "note": "A kiinduló adatok szemléltető példák. A felszabaduló idő akkor teremt értéket, ha hasznosan tudod felhasználni. A becslés önmagában nem jelent pénzügyi megtakarítást."
+    },
+    "label": "Executive"
+  },
+  "automatizalas": {
+    "title": "Welle — Folyamatjavítás és automatizálás",
+    "description": "Hozz egy visszatérő feladatot, vagy keressük meg együtt, hol megy el a legtöbb idő. Ketten építjük meg és adjuk át a működő automatizálást.",
+    "heading": [
+      "Kevesebb",
+      "kézi munka."
+    ],
+    "audience": "Welle Framework   /   Automatizálás",
+    "action": "Két lehetőség",
+    "secondary": "Kipróbálom",
+    "image": "fox.webp",
+    "alt": "Kék papírróka",
+    "footer": [
+      "Mit oldanál",
+      "meg?"
+    ],
+    "question": "Melyik folyamatot vizsgáljuk meg?",
+    "placeholder": "Ha még nyitott a feladat, elég a részleg és az elakadás…",
+    "choose": "Még keresem a megfelelő megoldást",
+    "method": [
+      "Így dolgozunk",
+      "együtt."
+    ],
+    "lead": "Mutasd meg, hogyan dolgoztok ma. Mi feltérképezzük a lépéseket, megépítjük az automatizálást, és a kollégáitokkal ellenőrizzük a működését.",
+    "steps": [
+      "Felmérés",
+      "Egyszerűsítés",
+      "Kivitelezés",
+      "Próba",
+      "Átadás"
+    ],
+    "articles": [
+      {
+        "title": "Hol megy el az idő?",
+        "description": "Ha még nincs konkrét feladat, végigkísérünk egy ügyet az érkezéstől a lezárásig. Megmérjük a kézi munkát, és kiválasztjuk, mit érdemes egyszerűsíteni."
+      },
+      {
+        "title": "Mi építjük meg",
+        "description": "Egyikünk a folyamat gazdájával tisztázza a szabályokat. A másik összeköti a jóváhagyott rendszereket. Ahol döntés kell, ott megmarad az emberi ellenőrzés."
+      },
+      {
+        "title": "A csapat veszi át",
+        "description": "Egy tipikus, egy hiányos és egy ismételt ügyön tesztelünk. A kollégátok önállóan is kipróbálja a folyamatot. Kezelési és visszaállítási útmutatót adunk át."
+      }
+    ],
+    "example": "Ajánlatkérés kipróbálása",
+    "demoAction": "Hozok egy feladatot",
+    "programs": [
+      "Hol",
+      "kezdjük?"
+    ],
+    "intro": "Ha tudod, melyik feladatot adnád át, indulhatunk a kivitelezés pontosításával. Ha több feladat is szóba jön, nettó 490 000 Ft-ért felmérjük a lehetőségeket. A folyamattérkép és a javaslat átadása után te döntesz a folytatásról.",
+    "fine": "Nettó tervezési árak egy folyamatra, legfeljebb két rendszerrel. Végleges ajánlatot a hozzáférések és a kivételek áttekintése után adunk. Külső szoftver és üzemeltetés külön tétel.",
+    "plans": [
+      {
+        "name": "Hozott folyamat",
+        "time": "Kivitelezés",
+        "size": "irányár",
+        "price": 2490000,
+        "description": "Egy konkrét feladatból indulunk. Rögzítjük a siker feltételeit, megépítjük az automatizálást, teszteljük a kivételeket, és betanítjuk a gazdáját. A díj tartalmazza az első közös ellenőrzést is."
+      },
+      {
+        "name": "Felmérés és kivitelezés",
+        "time": "Két döntési pont",
+        "size": "irányár",
+        "price": 2980000,
+        "description": "A felmérés önmagában 490 000 Ft. Folyamattérképet, időmérést és rangsorolt javaslatot kaptok. Itt megállhattok. Ha jóváhagyjátok az első folyamat kivitelezését, az további 2 490 000 Ft a példában. A kalkulátor együtt számolja a két szakaszt."
+      }
+    ],
+    "support": [
+      "És",
+      "utána?"
+    ],
+    "followUp": "Az átadás része az első közös ellenőrzés. Ha új esetek jelennek meg vagy megváltozik egy forrásrendszer, három hónapon át segítünk a finomításban.",
+    "supportNote": "A havidíjak nettó összegek. Az online támogatás az átadás után indul. A felkészülés és a tesztelés is része az órakeretnek.",
+    "packages": [
+      {
+        "name": "Csapattámogatás",
+        "description": "Havonta két 60 perces közös alkalom, legfeljebb nyolc résztvevővel. Egy automatizálás naplóját és a kézi kivételeket vizsgáljuk. A módosításokat újrateszteljük.",
+        "price": "8 óra · 329 000 Ft/hó"
+      },
+      {
+        "name": "Vállalati partner",
+        "description": "Legfeljebb két csapattal, havi egy vezetői és két közös alkalommal. Két meglévő folyamatot javítunk, vagy egy új folyamat prototípusát építjük meg.",
+        "price": "16 óra · 649 000 Ft/hó"
+      }
+    ],
+    "lessons": [],
+    "faq": [
+      {
+        "question": "Mi történik, ha nem éri meg automatizálni?",
+        "answer": "A felmérés végén a kézi lépések egyszerűsítését is javasolhatjuk. A felmérés önmagában lezárható. Kivitelezés csak külön jóváhagyás után indul."
+      },
+      {
+        "question": "Milyen hozzáférést kell adnunk?",
+        "answer": "A felméréshez kitakart példák és közös képernyő is elegendő lehet. A kivitelezés előtt megállapodunk a tesztkörnyezetben, a szükséges jogosultságokban és abban, mely lépéseket hagyja jóvá ember."
+      },
+      {
+        "question": "Ki kezeli az elkészült folyamatot?",
+        "answer": "A kijelölt kollégátok. Átadjuk a működés leírását, a teszteseteket és a kézi visszaállás menetét. A további támogatást külön kérhetitek."
+      }
+    ],
+    "roi": {
+      "intro": "Mennyi kézi munka marad el egy ügyön az ellenőrzés után? Add meg az új szoftverek teljes első éves költségét is.",
+      "labels": {
+        "course": "Indulás",
+        "package": "Havi támogatás · 3 hónapra",
+        "volume": "Ügyek havonta",
+        "minutes": "Időnyereség ügyenként",
+        "rate": "Egy munkaóra költsége",
+        "extra": "Egyéb első éves költségek (Ft)"
+      },
+      "defaults": {
+        "volume": 180,
+        "minutes": 10,
+        "rate": 10000
+      },
+      "packages": [
+        {
+          "label": "Támogatás nélkül",
+          "price": 0
+        },
+        {
+          "label": "Csapat · 329 000 Ft/hó",
+          "price": 329000
+        },
+        {
+          "label": "Vállalati · 649 000 Ft/hó",
+          "price": 649000
+        }
+      ],
+      "hint": "Például a belső bevezetés munkaideje és az éves szoftverdíjak.",
+      "formula": [
+        "Az ellenőrzés és a javítás után ténylegesen megmaradó percekkel számolj. A havi darabszám a teljes csapatra vonatkozik. A havi időnyereséget megszorozzuk az óraköltséggel, majd tizenkettővel.",
+        "A teljes költség a nettó projektdíj, az opcionális háromhavi támogatás és az általad megadott többletköltségek összege. Az éves időértékből levonjuk ezt a költséget, majd a különbséget elosztjuk a költséggel. Az eredményt százalékban mutatjuk.",
+        "A megtérülési időhöz a teljes költséget osztjuk a havi időértékkel. Az egy éven belüli megtérüléshez szükséges időnyereséget a teljes költségből, az óradíjból és az éves feladatszámból számoljuk, majd tizedpercre felfelé kerekítjük. Az első hónaptól egyenletes használatot feltételezünk. A díjak kifizetésének időzítését nem modellezzük."
+      ],
+      "note": "A kiinduló adatok szemléltető példák. A felszabaduló idő akkor teremt értéket, ha hasznosan tudjátok felhasználni. A becslés önmagában nem jelent pénzügyi megtakarítást."
+    },
+    "label": "Automatizálás"
+  },
+  "pathsByProgram": {
+    "Welle Engineering": [
+      {
+        "title": "Projektbeállítás",
+        "skills": [
+          "setup"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Ha nyitott a feladat",
+        "skills": [
+          "wayfinder"
+        ],
+        "optional": true
+      },
+      {
+        "title": "1–3. lecke · Követelményből fejlesztési feladat",
+        "skills": [
+          "grill-with-docs",
+          "to-spec",
+          "to-tickets"
+        ],
+        "optional": false
+      },
+      {
+        "title": "4–6. lecke · Kód, ellenőrzés és önálló próba",
+        "skills": [
+          "implement",
+          "code-review"
+        ],
+        "optional": false
+      }
+    ],
+    "AI for Managers": [
+      {
+        "title": "Indulás",
+        "skills": [
+          "setup-workshop"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Ha még nincs kiválasztott ügy",
+        "skills": [
+          "business-wayfinder",
+          "grill-me"
+        ],
+        "optional": true
+      },
+      {
+        "title": "A feladat pontosítása",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Első változat és ellenőrzés",
+        "skills": [
+          "execute-task",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Átadás és önálló próba",
+        "skills": [
+          "delegate-work",
+          "review-deliverable",
+          "measure-improve"
+        ],
+        "optional": false
+      }
+    ],
+    "Workflow Design": [
+      {
+        "title": "Indulás",
+        "skills": [
+          "setup-workshop"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Ha még nincs kiválasztott ügy",
+        "skills": [
+          "business-wayfinder",
+          "grill-me"
+        ],
+        "optional": true
+      },
+      {
+        "title": "1. nap · Ajánlat készítése",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "draft-proposal",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "1. nap · Az ajánlat átvezetése a csapat kimutatásába",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "execute-task",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "2. nap · A csapat próbájának mérése és javítása",
+        "skills": [
+          "measure-improve",
+          "execute-task",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Két sikeres próba után · Saját skill",
+        "skills": [
+          "build-a-skill"
+        ],
+        "optional": true
+      },
+      {
+        "title": "Önálló próba és átadás",
+        "skills": [
+          "draft-proposal",
+          "review-deliverable",
+          "execute-task",
+          "review-deliverable",
+          "delegate-work",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Utánkövetés",
+        "skills": [
+          "measure-improve"
+        ],
+        "optional": false
+      }
+    ],
+    "Executive Intelligence": [
+      {
+        "title": "Indulás",
+        "skills": [
+          "setup-workshop"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Ha még nincs kiválasztott ügy",
+        "skills": [
+          "business-wayfinder",
+          "grill-me"
+        ],
+        "optional": true
+      },
+      {
+        "title": "Első alkalom · Tárgyalási lap",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "execute-task",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Második alkalom · Döntési feljegyzés",
+        "skills": [
+          "to-brief",
+          "to-tasks",
+          "decision-memo",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Új feltétel és önálló ellenpróba",
+        "skills": [
+          "decision-memo",
+          "review-deliverable",
+          "challenge-decision"
+        ],
+        "optional": false
+      }
+    ],
+    "CEO Private": [
+      {
+        "title": "1. nap · Személyes keretek",
+        "skills": [
+          "setup-workshop"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Ha még nincs kiválasztott ügy",
+        "skills": [
+          "business-wayfinder",
+          "grill-me"
+        ],
+        "optional": true
+      },
+      {
+        "title": "8. nap · Vezetői áttekintés",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "execute-task",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "8. nap · Döntés előkészítése",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "decision-memo",
+          "review-deliverable",
+          "challenge-decision"
+        ],
+        "optional": false
+      },
+      {
+        "title": "20. nap · A megbeszélés vállalásai",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "execute-task",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "20. nap · Feladatkiadás és átadás",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "delegate-work",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "30. nap · Mérés, célzott javítás és ellenőrzés",
+        "skills": [
+          "review-deliverable",
+          "measure-improve",
+          "execute-task",
+          "review-deliverable"
+        ],
+        "optional": false
+      }
+    ],
+    "Hozott folyamat": [
+      {
+        "title": "A hozott ügy és a hozzáférések",
+        "skills": [
+          "setup-workshop"
+        ],
+        "optional": false
+      },
+      {
+        "title": "A folyamat szabályai",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Építés és kódellenőrzés",
+        "skills": [
+          "grill-with-docs",
+          "to-spec",
+          "to-tickets",
+          "implement",
+          "code-review"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Átvételi próba és betanítás",
+        "skills": [
+          "review-deliverable",
+          "delegate-work"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Mérés a 14. napon",
+        "skills": [
+          "measure-improve"
+        ],
+        "optional": false
+      }
+    ],
+    "Felmérés és kivitelezés": [
+      {
+        "title": "Felmérés · Melyik feladatot érdemes javítani?",
+        "skills": [
+          "setup-workshop",
+          "business-wayfinder",
+          "grill-me",
+          "grill-workflow"
+        ],
+        "optional": false
+      },
+      {
+        "title": "A felmérés lezárása · Javaslat és ügyféldöntés",
+        "skills": [
+          "to-brief",
+          "review-deliverable"
+        ],
+        "optional": false
+      },
+      {
+        "title": "A folyamat szabályai",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "to-tasks"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Építés és kódellenőrzés",
+        "skills": [
+          "grill-with-docs",
+          "to-spec",
+          "to-tickets",
+          "implement",
+          "code-review"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Átvételi próba és betanítás",
+        "skills": [
+          "review-deliverable",
+          "delegate-work"
+        ],
+        "optional": false
+      },
+      {
+        "title": "Mérés a 14. napon",
+        "skills": [
+          "measure-improve"
+        ],
+        "optional": false
+      }
+    ],
+    "Vezetői támogatás": [
+      {
+        "title": "Egyéni gyakorlás",
+        "skills": [
+          "grill-workflow",
+          "to-brief",
+          "decision-memo",
+          "review-deliverable"
+        ],
+        "optional": false
+      }
+    ],
+    "Csapattámogatás": [
+      {
+        "title": "Példa egy ajánlat javítására",
+        "skills": [
+          "review-deliverable",
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "draft-proposal",
+          "review-deliverable"
+        ],
+        "optional": false
+      }
+    ],
+    "Vállalati partner": [
+      {
+        "title": "Két csapat közös próbája",
+        "skills": [
+          "setup-workshop",
+          "grill-workflow",
+          "to-brief",
+          "to-tasks",
+          "execute-task",
+          "review-deliverable"
+        ],
+        "optional": false
+      }
+    ]
+  }
+}
