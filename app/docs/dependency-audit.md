@@ -6,7 +6,7 @@ For a finding, record the advisory ID, affected package and dependency path, pro
 
 There are no recorded exceptions.
 
-The December 7, 2026 baseline recorded zero runtime advisories and 51 in the development dependency graph. Each finding has an affected path, fix status, and owner in the [baseline inventory](../.scratch/ci-dependency-maintenance/audit.md).
+The December 7, 2026 baseline recorded zero runtime advisories and 51 in the development dependency graph. Each finding has an affected path, fix status, and owner in the [baseline inventory](dependency-audit-baseline.md).
 
 | Advisory | Dependency path | Exposure | Owner | Expiry | Removal condition |
 | --- | --- | --- | --- | --- | --- |
