@@ -1,5 +1,23 @@
 # Welle
 
+## Courses
+
+**Learner** — A person with a Welle account. One account can belong to several teams.
+
+**Team** — A business organization in Better Auth. Team membership grants role-based administration rights independently of course access.
+
+**Course** — A learning product with a stable identity across content revisions.
+
+**Seat** — One claimable place in a team order for a specific course.
+
+**Claim link** — A shareable link for a team purchase of a course. Its remaining capacity comes from the order’s unclaimed seats.
+
+**Claim** — A permanent association between a purchased seat and the learner who activated it.
+
+**Course license** — A learner’s lifetime, non-transferable access to one course, acquired by direct purchase or claim.
+
+**Completion** — A record that a learner met the requirements for a particular version of a course.
+
 ## Language
 
 **Customer**:

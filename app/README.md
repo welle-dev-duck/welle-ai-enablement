@@ -10,6 +10,8 @@ Submitting the form requires the API and PostgreSQL. Migration `0022_welle_inqui
 
 ## Workspace
 
+The [Welle Courses specification and roadmap](.scratch/welle-courses/spec.md) describe the planned platform. The [course licensing decision](docs/adr/0002-course-licenses.md) defines personal purchases, team orders and access after leaving a team.
+
 The authenticated routes under `/app` retain the customer, project, calculation, quote and PDF examples as references for future course resources. The backend uses Better Auth, the native Nest NodeAdapter, Drizzle, PostgreSQL, BullMQ with Redis, and private local or S3 storage.
 
 ## Existing installations
