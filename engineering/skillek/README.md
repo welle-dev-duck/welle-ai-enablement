@@ -22,9 +22,19 @@ A kurzushoz hozz létre saját, elkülönített gyakorlómappát a ticket.md, a 
 | 4. lecke | [implement](mattpocock/skills/engineering/implement/SKILL.md) | Minimális módosítás, hibázó majd sikeres próba. |
 | 5–6. lecke | [code-review](mattpocock/skills/engineering/code-review/SKILL.md) | Az eredeti állapothoz képest megvizsgált változás. A már lefutott review eredményét használd, új változtatásnál ismételd meg. |
 
+## Mit ad hozzá a grill-with-docs?
+
+A `/grill-me` kérdésekkel segít pontosítani a feladatot. A `/grill-with-docs` közben a projekt szókincsét is gondozza. A `grilling` a már eldönthető kérdéseket gyűjti össze, a `domain-modeling` pedig összeveti a válaszokat a kóddal és a meglévő fogalomtárral. Ha kétféleképpen használod ugyanazt a szót, az ügynök konkrét esetet hoz, és megvárja a döntésedet.
+
+A WEL-17-ben például két hálózati kérés érkezik azonos kulccsal. Ez két rendelés? Mit jelent az ismétlés, ha az első mentés még folyamatban van? És ha mentés nélkül hibázott? A tisztázott fogalmak rögtön bekerülhetnek a `GLOSSARY.md` fájlba.
+
+> **Rendelés** · Egy vásárlói megbízás. Egy futó példányon belül az azonos kulccsal beérkező kérések ugyanahhoz a megbízáshoz tartoznak.
+
+Külön döntési feljegyzést (ADR) akkor érdemes írni a `docs/adr/` mappába, ha valódi alternatívák közül választottatok, a választás később nehezen változtatható meg, és a kódból önmagában nem érthető az oka. A fogalomtárba a jelentés, az ADR-be az indok kerül. A várt mentések számát és a hibát követő újrapróbálás feltételeit a következő lépésben a `/to-spec` segítségével rögzítsd.
+
 ## Kapcsolódó skillek
 
-A grill-with-docs a grilling és domain-modeling skilleket hívja. Az implement tesztvezérelt megvalósításhoz a tdd-t használhatja. Az opcionális wayfinder kutatási és prototípusos lépéseket is indíthat. A következő skillek szükség szerint segítik a fő folyamatot.
+Az implement tesztvezérelt megvalósításhoz a tdd-t használhatja. Az opcionális wayfinder kutatási és prototípusos lépéseket is indíthat. A következő skillek szükség szerint segítik a fő folyamatot.
 
 - [tdd](mattpocock/skills/engineering/tdd/SKILL.md)
 - [domain-modeling](mattpocock/skills/engineering/domain-modeling/SKILL.md)

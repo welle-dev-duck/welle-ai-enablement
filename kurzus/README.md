@@ -68,4 +68,14 @@ A böngésző az adott helyen és profilban tárolja a haladást. Másik gépre 
 
 A felolvasások helyben készültek. A [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) tíz gyári hangját az F1–F5 és M1–M5 azonosító jelöli. Eszter (fb) és Gábor (mb) saját szintetikus hangprofil. A gyári hangok hangszínét és beszédritmusát külön arányokkal kevertük. A nevek a kurzushoz választott elnevezések, a rövid jellemzések a hangminták meghallgatásán alapulnak. A fájlok az audio mappában, a Supertonic-időzítések a narration-times.js fájlban, a Piper-időzítések a leckék adatai között vannak. A két Piper TTS 1.9.1 hang forrása [Anna](https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU/anna/medium) és [Imre](https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU/imre/medium). A hangmodellek és a generáló program nem részei a tanulói csomagnak. A Welle saját arculati elemei a landing/assets könyvtárból származnak. A betűtípusokhoz tartozó engedélyek ugyanott olvashatók.
 
+### Kiejtési javítások
+
+A [kiejtési szótár](kiejtes.json) a képernyőn látható szavakhoz rendeli a hanggeneráláskor használt alakot. Például a `Node` és a `node` egyaránt „Nód”, a `Node-dal` pedig „Nóddal”. A generátor a hosszabb kifejezéseket keresi először. A szótár módosítása után az érintett leckék hangfájljait és mondatidőzítéseit újra kell készíteni. A lejátszó a már elkészült MP3-akat használja.
+
+A [Kiejtéspróba](kiejtes.html) a Git LFS hangfájlok letöltése után közvetlenül megnyitható. Eszter és Gábor külön hangmintáin kipróbálhatod a szótár alakjait. A „Jelenlegi felolvasás” a leckéből játszik le egy teljes mondatot, ha van hozzá felvétel. Írott példánál csak az új hangminta hallgatható meg.
+
+A szóközzel elindíthatod vagy megállíthatod a mintát. Az Enter jóváhagyja az aktuális kiejtést és a következő találatra lép. A bal és jobb nyíllal értékelés nélkül lépkedhetsz.
+
+A „Javítanám” gombbal javaslatot rögzíthetsz. Ezt a böngésző helyben tárolja, az „Értékelések mentése” gombbal JSON-ba exportálhatod. A javaslatok feldolgozása és a hangok újragenerálása külön lépés. A szótár, a kiejtes-adatok.js és a két audio/kiejtes hangfájl összetartozik, frissítéskor együtt ellenőrizd őket.
+
 A helyi szerkezeti és viselkedési ellenőrzés Node.js 22 alatt a kurzus mappájában a `node --test course.test.cjs` paranccsal futtatható. Csak fejlesztői ellenőrzéshez szükséges.

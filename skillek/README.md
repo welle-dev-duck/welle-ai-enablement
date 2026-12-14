@@ -10,6 +10,8 @@ A [kurzus](../engineering/README.md) Matt Pocock eredeti, MIT-licencű skilljeiv
 
 `setup-matt-pocock-skills` → `wayfinder` (ha szükséges) → `grill-with-docs` → `to-spec` → `to-tickets` → `implement` → `code-review`
 
+A [grill-with-docs](../engineering/skillek/README.md#mit-ad-hozzá-a-grill-with-docs) példákon keresztül pontosítja a bizonytalan fogalmakat. Az ügynök összeveti a válaszaidat a kóddal, frissíti a fogalomtárat, és indokolt esetben javasolja egy fontos döntés hátterének rögzítését.
+
 A skillek díjmentesen elérhetők. A Welle a saját magyar tananyagát, példaprojektjét és vizsgafeladatait értékesíti.
 
 ## Üzleti programok
