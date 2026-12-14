@@ -174,3 +174,42 @@ test('Két külön mérés, összesen negyven döntés',()=>{
  }
  assert.equal(found.size,40)
 })
+const demo=vm.runInNewContext(read('kiejtes-adatok.js')+';pronunciationData')
+test('A kiejtéspróba lefedi a szótárat, a szójegyzéket és az összes leckét',()=>{
+ const dict=JSON.parse(read('kiejtes.json'))
+ assert.equal(dict.Node,'Nód')
+ assert.equal(dict['Node-dal'],'Nóddal')
+ assert.equal(demo.entries.length,Object.keys(dict).length)
+ const terms=new Set(demo.entries.map(e=>e.term.toLowerCase()))
+ assert.equal(terms.size,demo.entries.length)
+ const glossary=vm.runInNewContext(read('glossary.js')+';lessonTerms')
+ for(const [term] of glossary)assert.ok(terms.has(term.toLowerCase()),term)
+ const lessons=new Set()
+ const sentences=course.map(f=>f.blocks.filter(b=>b[2]).flatMap(b=>b[1]))
+ for(const {term,pron,refs,meaning} of demo.entries){
+  assert.ok(pron.trim()&&(refs.length||meaning),term)
+  assert.equal(pron,dict[term],term)
+  for(const [id,kind,index,text,start] of refs){
+   lessons.add(id)
+   assert.equal(demo.titles[id-1],course[id-1].title)
+   assert.equal(text.slice(start,start+term.length).toLowerCase(),term.toLowerCase(),term)
+   assert.equal(index>=0,kind==='Felolvasás')
+   if(index>=0)assert.equal(text,sentences[id-1][index],term)
+  }
+ }
+ assert.equal(lessons.size,course.length)
+})
+test('Minden kiejtéshez két külön, időzített hangminta tartozik',()=>{
+ for(const id of ['fb','mb']){
+  const spans=demo.tracks[id]
+  assert.equal(spans.length,demo.entries.length)
+  let last=0
+  for(const [start,end,peaks] of spans){
+   assert.ok(start>=last&&end>start)
+   assert.ok(peaks.length&&peaks.some(v=>v>0)&&peaks.every(v=>v>=0&&v<=100))
+   last=end
+  }
+  const bytes=statSync(path.join(__dirname,'audio/kiejtes',id+'.mp3')).size
+  assert.ok(Math.abs(bytes/12-last)<600,id)
+ }
+})

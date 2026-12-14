@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiejtéspróba · Welle</title>
+  <link rel="icon" href="../landing/assets/welle.svg">
+  <link rel="stylesheet" href="kiejtes.css">
+</head>
+<body>
+  <header><div class="wrap row">
+    <a class="brand row" href="index.html"><img src="../landing/assets/welle.svg" alt="" width="39" height="35">Welle</a>
+    <a href="index.html" class="link row"><i data-icon="left"></i> Kurzus</a>
+    <button id="export" class="outline"><i data-icon="download"></i> Értékelések mentése</button>
+  </div></header>
+  <main class="wrap">
+    <div class="heading row">
+      <h1>Kiejtéspróba</h1>
+      <label id="count"><span id="score"></span><progress></progress></label>
+    </div>
+    <div class="layout">
+      <aside id="library" aria-label="Kifejezések">
+        <label class="search row"><i data-icon="search"></i><input id="query" type="search" placeholder="Kifejezés vagy kiejtés" aria-label="Kifejezés vagy kiejtés"></label>
+        <div class="filters">
+          <select id="category" aria-label="Kategória"><option value="">Minden kategória</option></select>
+          <select id="lesson" aria-label="Lecke"><option value="">Összes lecke</option></select>
+          <select id="status" aria-label="Értékelés"><option value="">Összes állapot</option><option value="new">Ellenőrizetlen</option><option value="ok">Rendben</option><option value="fix">Javítandó</option></select>
+          <select id="source" aria-label="Előfordulás"><option value="">Minden forrás</option><option value="audio">Felolvasás</option><option value="text">Csak írásban</option></select>
+        </div>
+        <div class="row summary"><span id="total" aria-live="polite"></span><button id="clear" class="link">Szűrők törlése</button></div>
+        <div id="list"></div>
+      </aside>
+      <section id="detail" tabindex="-1" aria-label="Hangpróba" aria-keyshortcuts="Space Enter">
+        <div class="row toolbar">
+          <button class="link" id="browse"><i data-icon="search"></i> Keresés</button>
+          <span id="group"></span>
+          <span id="position"></span>
+          <button id="prev" class="square" aria-label="Előző kifejezés"><i data-icon="left"></i></button>
+          <button id="next" class="square" aria-label="Következő kifejezés"><i data-icon="right"></i></button>
+        </div>
+        <article>
+          <div class="row title"><h2 id="term" aria-live="polite"></h2><span id="badge"></span></div>
+          <div id="pron"></div>
+          <div class="row selector">
+            <h3>Új hangminta</h3>
+            <div class="row voices" aria-label="Hangválasztás" role="group">
+              <button data-voice="fb">Eszter</button><button data-voice="mb">Gábor</button>
+            </div>
+          </div>
+          <div class="row player">
+            <button id="sample" class="play" aria-label="Hangminta lejátszása"></button>
+            <div id="wave"><div id="bars"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Hangminta pozíciója"></div>
+            <span id="duration"></span>
+            <button id="speed" aria-label="Sebesség váltása">1×</button>
+          </div>
+          <div id="context">
+            <div class="row contextHead"><h3 id="contextTitle"></h3><select id="refs" aria-label="Példamondat kiválasztása"></select></div>
+            <p id="quote"></p>
+            <div class="row links">
+              <button id="sentence" class="link"></button>
+              <a class="link row" id="open" target="_blank" rel="noopener">Lecke <i data-icon="open"></i></a>
+            </div>
+          </div>
+          <p id="error" role="alert"></p>
+          <div class="review">
+            <div class="row decisions">
+              <button id="ok" class="primary"><i data-icon="check"></i> Rendben</button>
+              <button id="fix" class="outline"><i data-icon="pen"></i> Javítanám</button>
+              <button id="reset" class="link">Visszavonás</button>
+            </div>
+            <form hidden>
+              <label for="suggestion">Javasolt kiejtés</label>
+              <div class="row"><input id="suggestion" required maxlength="250"><button class="primary">Mentés</button></div>
+              <small>A javaslatot az értékeléshez mentjük. Új hangmintát külön kell készíteni.</small>
+            </form>
+            <p id="saved"></p>
+            <div class="shortcuts">
+              <span><kbd>Space</kbd> Lejátszás / szünet</span>
+              <span><kbd>Enter</kbd> Rendben és tovább</span>
+            </div>
+          </div>
+        </article>
+      </section>
+      <p id="empty" hidden>Nincs találat. Próbálj másik kifejezést vagy töröld a szűrőket.</p>
+    </div>
+    <footer id="notice">Az értékeléseket ez a böngésző őrzi. A mentés gombbal JSON-fájlba töltheted le őket.</footer>
+  </main>
+  <script>const course=[]</script>
+  <script src="narration-times.js"></script>
+  <script src="kiejtes-adatok.js"></script>
+  <script src="kiejtes.js"></script>
+</body>
+</html>
