@@ -1,5 +1,7 @@
 # Welle Framework · Kezdőlap
 
+- [Fejlesztés AI-val · Interaktív Welle-kurzus](kurzus/index.html) · [Helyi használat és mérés](kurzus/README.md)
+
 - [Egyfájlos prototípus](landing/Welle.html) · [Engineering](landing/engineering.html) · [Management](landing/management.html) · [Executive](landing/executive.html) · [Automatizálás](landing/automatizalas.html)
 - [Üzleti terv](üzleti-terv.md) · [Az első 90 nap](üzleti-terv.md#indulas) · [Díjak](tervezett-szolgáltatási-csomagok.md) · [Konkurencia és éves számoló](outputs/01a25fec-e57c-7d42-9661-dbff4095bf6b/Welle-hazai-AI-workshopok.xlsx)
 - [Magyar fejlesztői kurzus](engineering/README.md) · [Oktatói gyorsindító és négy indítócsomag](workshopok/README.md) · [Skillek](skillek/README.md)
