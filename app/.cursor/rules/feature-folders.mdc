@@ -1,0 +1,27 @@
+---
+description: Feature folder boundaries for the web app
+globs: apps/web/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Feature folders
+
+Each feature under `apps/web/src/features/<feature>/` has three folders:
+
+- `server/` — server-only code. Components go in `server/components/`.
+- `client/` — browser code, including `"use client"` modules. Components go in `client/components/`.
+- `shared/` — types and utilities used by both sides. No React components that belong to only one side.
+
+Client code must not import from a `server/` folder. Server code may import client components. Shared code must not import from `server/` or `client/`.
+
+Never import one app from another. Duplicate configuration that both apps need, including Better Auth access control in `apps/web/src/features/auth/shared/`, instead of importing `apps/backend`.
+
+```ts
+// ❌ BAD — client importing server, or web importing backend
+import { getSession } from "@/features/auth/server/get-session";
+import { ac } from "../../../../backend/src/auth/user-permissions";
+
+// ✅ GOOD
+import { authClient } from "@/features/auth/client/auth-client";
+import { ac, user, admin } from "@/features/auth/shared/user-permissions";
+```
