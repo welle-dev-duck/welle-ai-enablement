@@ -1,0 +1,2 @@
+ALTER TABLE "work_outbox" ADD COLUMN "failed_at" timestamp with time zone;--> statement-breakpoint
+CREATE INDEX "work_outbox_due_idx" ON "work_outbox" USING btree (coalesce("leased_until", "created_at"),"id") WHERE "work_outbox"."processed_at" is null and "work_outbox"."failed_at" is null;

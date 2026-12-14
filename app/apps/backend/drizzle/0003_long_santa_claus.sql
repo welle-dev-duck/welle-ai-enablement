@@ -1,0 +1,1 @@
+ALTER TABLE "calculation" ADD COLUMN "embedding_version" integer;

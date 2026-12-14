@@ -1,0 +1,101 @@
+name: ${WELLE_DEV_PROJECT:-welle}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${WELLE_DEV_POSTGRES_USER:-welle}
+      POSTGRES_PASSWORD: ${WELLE_DEV_POSTGRES_PASSWORD:-welle}
+      POSTGRES_DB: ${WELLE_DEV_POSTGRES_DB:-welle}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test:
+        ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@welle.example.com
+      PGADMIN_DEFAULT_PASSWORD: welle
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "127.0.0.1:5051:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ${WELLE_DEV_PGADMIN_SERVERS:-./docker/pgadmin/servers.json}:/pgadmin4/servers.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    command:
+      ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    restart: unless-stopped
+    command:
+      - server
+      - -dir=/data
+      - -ip=seaweedfs
+      - -ip.bind=0.0.0.0
+      - -s3
+      - -s3.config=/etc/seaweedfs/s3.json
+    ports:
+      - "127.0.0.1:8334:8333"
+    volumes:
+      - seaweedfs_data:/data
+      - ${WELLE_DEV_S3_CONFIG:-./docker/seaweedfs/s3.json}:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1:9333/cluster/status",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  seaweedfs-init:
+    image: chrislusf/seaweedfs:latest
+    restart: "no"
+    environment:
+      S3_BUCKET: ${WELLE_DEV_BUCKET:-welle}
+      S3_OWNER: ${WELLE_DEV_BUCKET_OWNER:-welle}
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    volumes:
+      - ./docker/seaweedfs/init-bucket.sh:/init-bucket.sh:ro
+    entrypoint: ["/bin/sh", "/init-bucket.sh"]
+
+volumes:
+  pgadmin_data:
+  postgres_data:
+  redis_data:
+  seaweedfs_data:

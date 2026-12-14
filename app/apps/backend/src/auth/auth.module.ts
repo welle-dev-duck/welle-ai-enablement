@@ -1,0 +1,347 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { getDrizzleToken } from '@nestjs/drizzle';
+import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
+import { betterAuth } from 'better-auth';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { APIError } from 'better-auth/api';
+import { admin, emailOTP, organization } from 'better-auth/plugins';
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { randomUUIDv7 } from 'node:crypto';
+import {
+  organizationCountrySchema,
+  organizationSettingsSchema,
+} from '../common/types/country.types.js';
+import { preferredLocaleField, localeSchema, Locale } from '../common/types/locale.types.js';
+import { readTrustedProxies } from '../config/environment.js';
+import * as schema from './models/auth.schema.js';
+import type { EmailNotifier } from '../notifications/interfaces/email-notifier.interface.js';
+import { NotificationsModule } from '../notifications/notifications.module.js';
+import { EMAIL_NOTIFIER } from '../notifications/notifications.tokens.js';
+import { RateLimitStorageModule } from '../rate-limit/rate-limit-storage.module.js';
+import { SharedRateLimitService } from '../rate-limit/services/shared-rate-limit.service.js';
+import { BetterAuthRateLimitPolicy } from '../rate-limit/types/rate-limit.types.js';
+import { ActiveOrganizationGuard } from './guards/active-organization.guard.js';
+import {
+  AUTH_ACCESS,
+  ORGANIZATION_IDENTITIES,
+  ORGANIZATION_MEMBERSHIPS,
+} from './auth.tokens.js';
+import { AuthAccessRepository } from './repositories/auth-access.repository.js';
+import { OrganizationIdentitiesRepository } from './repositories/organization-identities.repository.js';
+import { AuthPersistenceModule } from './auth-persistence.module.js';
+import { AuthHooksModule } from './hooks/auth-hooks.module.js';
+import {
+  ac as organizationAccess,
+  admin as organizationAdmin,
+  member as organizationMember,
+  owner as organizationOwner,
+} from './organization-permissions.js';
+import { authEmailMessages } from './types/auth-email.types.js';
+import { OrgRole, UserRole } from './types/auth-role.types.js';
+import { MemberActivityAction } from './types/member-activity.types.js';
+import {
+  admin as platformAdmin,
+  user as platformUser,
+  ac as userAccess,
+} from './user-permissions.js';
+import {
+  EmailOtpPolicy,
+  RetiredPasswordPaths,
+} from './types/email-otp.types.js';
+
+@Module({
+  imports: [
+    AuthPersistenceModule,
+    BetterAuthModule.forRootAsync({
+      imports: [
+        AuthPersistenceModule,
+        AuthHooksModule,
+        ConfigModule,
+        NotificationsModule,
+        RateLimitStorageModule,
+      ],
+      inject: [
+        getDrizzleToken(),
+        ConfigService,
+        EMAIL_NOTIFIER,
+        SharedRateLimitService,
+        AuthAccessRepository,
+      ],
+      useFactory: (
+        database: NodePgDatabase<typeof schema>,
+        config: ConfigService,
+        emailNotifications: EmailNotifier,
+        rateLimit: SharedRateLimitService,
+        access: AuthAccessRepository,
+      ) => {
+        const webUrl = config.getOrThrow<string>('WEB_URL');
+        const activity = async (
+          organizationId: string,
+          userId: string,
+          action: MemberActivityAction,
+          target: string,
+          targetId: string,
+        ) =>
+          access.recordActivity(
+            organizationId,
+            userId,
+            action,
+            target,
+            targetId,
+          );
+        const emailMessages = async (email: string) => {
+          const locale = await access.preferredLocale(email);
+          return authEmailMessages[localeSchema.safeParse(locale).data ?? Locale.HUNGARIAN];
+        };
+
+        const options = {
+          auth: betterAuth({
+            appName: 'Welle',
+            advanced: {
+              database: { generateId: () => randomUUIDv7() },
+              ipAddress: {
+                trustedProxies: readTrustedProxies(
+                  config.get<string>('AUTH_TRUSTED_PROXIES'),
+                ),
+              },
+            },
+            baseURL: config.getOrThrow<string>('AUTH_BASE_URL'),
+            trustedOrigins: [
+              webUrl,
+              ...(config.get<string>('APPLE_CLIENT_ID')
+                ? ['https://appleid.apple.com']
+                : []),
+            ],
+            disabledPaths: [...RetiredPasswordPaths],
+            socialProviders: {
+              ...(config.get<string>('GOOGLE_CLIENT_ID') &&
+              config.get<string>('GOOGLE_CLIENT_SECRET')
+                ? {
+                    google: {
+                      clientId: config.getOrThrow<string>('GOOGLE_CLIENT_ID'),
+                      clientSecret: config.getOrThrow<string>(
+                        'GOOGLE_CLIENT_SECRET',
+                      ),
+                    },
+                  }
+                : {}),
+              ...(config.get<string>('APPLE_CLIENT_ID') &&
+              config.get<string>('APPLE_CLIENT_SECRET')
+                ? {
+                    apple: {
+                      clientId: config.getOrThrow<string>('APPLE_CLIENT_ID'),
+                      clientSecret: config.getOrThrow<string>(
+                        'APPLE_CLIENT_SECRET',
+                      ),
+                    },
+                  }
+                : {}),
+            },
+            session: {
+              cookieCache: {
+                enabled: true,
+                maxAge: 60,
+              },
+            },
+            databaseHooks: {},
+            rateLimit: {
+              enabled: true,
+              customStorage: rateLimit.auth,
+              ...BetterAuthRateLimitPolicy.DEFAULT,
+              customRules: {
+                '/get-session': BetterAuthRateLimitPolicy.SESSION_READ,
+                '/sign-in/email-otp': BetterAuthRateLimitPolicy.SIGN_IN,
+                '/email-otp/send-verification-otp':
+                  BetterAuthRateLimitPolicy.EMAIL_DELIVERY,
+                '/email-otp/request-email-change':
+                  BetterAuthRateLimitPolicy.EMAIL_DELIVERY,
+                '/email-otp/change-email':
+                  BetterAuthRateLimitPolicy.CREDENTIAL_CHANGE,
+              },
+            },
+            database: drizzleAdapter(database, {
+              provider: 'pg',
+            }),
+            user: {
+              additionalFields: { preferredLocale: preferredLocaleField },
+            },
+            plugins: [
+              emailOTP({
+                otpLength: EmailOtpPolicy.LENGTH,
+                expiresIn: EmailOtpPolicy.EXPIRES_IN_SECONDS,
+                allowedAttempts: EmailOtpPolicy.ALLOWED_ATTEMPTS,
+                storeOTP: 'hashed',
+                changeEmail: { enabled: true, verifyCurrentEmail: true },
+                async sendVerificationOTP({ email, otp }) {
+                  const messages = await emailMessages(email);
+                  await emailNotifications.send({
+                    to: email,
+                    subject: messages.otpSubject,
+                    text: `${messages.otpText} ${otp}. ${messages.otpExpiry}`,
+                  });
+                },
+              }),
+              admin({
+                ac: userAccess,
+                roles: {
+                  [UserRole.ADMIN]: platformAdmin,
+                  [UserRole.USER]: platformUser,
+                },
+              }),
+              organization({
+                schema: organizationCountrySchema,
+                // Organization routes do not run additional-field input validators.
+                organizationHooks: {
+                  afterCreateOrganization: async ({
+                    organization,
+                    member,
+                    user,
+                  }) => {
+                    await activity(
+                      organization.id,
+                      user.id,
+                      MemberActivityAction.JOINED,
+                      organization.name,
+                      member.id,
+                    );
+                  },
+                  afterAddMember: async ({ organization, member, user }) => {
+                    await activity(
+                      organization.id,
+                      user.id,
+                      MemberActivityAction.JOINED,
+                      organization.name,
+                      member.id,
+                    );
+                  },
+                  afterAcceptInvitation: async ({
+                    organization,
+                    member,
+                    user,
+                  }) => {
+                    await activity(
+                      organization.id,
+                      user.id,
+                      MemberActivityAction.JOINED,
+                      organization.name,
+                      member.id,
+                    );
+                  },
+                  afterUpdateMemberRole: async ({
+                    organization,
+                    member,
+                    user,
+                    previousRole,
+                  }) => {
+                    if (member.role !== previousRole)
+                      await activity(
+                        organization.id,
+                        user.id,
+                        MemberActivityAction.ROLE_CHANGED,
+                        member.role,
+                        member.id,
+                      );
+                  },
+                  afterRemoveMember: async ({ organization, member, user }) => {
+                    await activity(
+                      organization.id,
+                      user.id,
+                      MemberActivityAction.REMOVED,
+                      organization.name,
+                      member.id,
+                    );
+                  },
+                  afterCreateInvitation: async ({
+                    organization,
+                    invitation,
+                    inviter,
+                  }) => {
+                    await activity(
+                      organization.id,
+                      inviter.id,
+                      MemberActivityAction.INVITED,
+                      invitation.email,
+                      invitation.id,
+                    );
+                  },
+                  afterCancelInvitation: async ({
+                    organization,
+                    invitation,
+                    cancelledBy,
+                  }) => {
+                    await activity(
+                      organization.id,
+                      cancelledBy.id,
+                      MemberActivityAction.INVITATION_CANCELED,
+                      invitation.email,
+                      invitation.id,
+                    );
+                  },
+                  beforeCreateOrganization: async ({ organization }) => {
+                    const result =
+                      organizationSettingsSchema.safeParse(organization);
+                    if (!result.success)
+                      throw new APIError('BAD_REQUEST', {
+                        message: result.error.issues[0].message,
+                      });
+                  },
+                  beforeUpdateOrganization: async ({ organization }) => {
+                    if (
+                      ['name', 'slug', 'country', 'defaultVatRate'].some(
+                        (key) => Object.hasOwn(organization, key),
+                      )
+                    )
+                      throw new APIError('BAD_REQUEST', {
+                        message:
+                          'Save these fields through the versioned organization profile.',
+                      });
+                  },
+                },
+                ac: organizationAccess,
+                roles: {
+                  [OrgRole.OWNER]: organizationOwner,
+                  [OrgRole.ADMIN]: organizationAdmin,
+                  [OrgRole.MEMBER]: organizationMember,
+                },
+                async sendInvitationEmail(data) {
+                  const messages = await emailMessages(data.email);
+                  await emailNotifications.send({
+                    to: data.email,
+                    subject: `${messages.inviteSubject}: ${data.organization.name}`,
+                    text: `${messages.inviteText} ${webUrl}/auth/invitation/${data.id}`,
+                  });
+                },
+                creatorRole: OrgRole.OWNER,
+                disableOrganizationDeletion: true,
+                cancelPendingInvitationsOnReInvite: true,
+                membershipLimit: 100,
+                membershipRequestLimit: 5,
+              }),
+            ],
+          }),
+        };
+        options.auth = rateLimit.withAuthHandler(options.auth);
+        return options;
+      },
+    }),
+  ],
+  providers: [
+    ActiveOrganizationGuard,
+    OrganizationIdentitiesRepository,
+    { provide: AUTH_ACCESS, useExisting: AuthAccessRepository },
+    { provide: ORGANIZATION_MEMBERSHIPS, useExisting: AuthAccessRepository },
+    {
+      provide: ORGANIZATION_IDENTITIES,
+      useExisting: OrganizationIdentitiesRepository,
+    },
+  ],
+  exports: [
+    BetterAuthModule,
+    ActiveOrganizationGuard,
+    ORGANIZATION_IDENTITIES,
+    ORGANIZATION_MEMBERSHIPS,
+    AUTH_ACCESS,
+  ],
+})
+export class AuthModule {}

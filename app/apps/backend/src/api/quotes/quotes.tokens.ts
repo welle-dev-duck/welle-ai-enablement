@@ -1,0 +1,2 @@
+export const QUOTE_DOCUMENT = Symbol('QUOTE_DOCUMENT');
+export const QUOTE_PROJECT_READS = Symbol('QUOTE_PROJECT_READS');

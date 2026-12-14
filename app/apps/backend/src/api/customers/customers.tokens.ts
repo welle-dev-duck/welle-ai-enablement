@@ -1,0 +1,2 @@
+export const CUSTOMER_READS = Symbol('CUSTOMER_READS');
+export const CUSTOMER_COMMANDS = Symbol('CUSTOMER_COMMANDS');

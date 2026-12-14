@@ -1,0 +1,13 @@
+name: Set up workspace tools
+description: Use the Node range and pnpm version declared in package.json
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: package.json
+        package-manager-cache: false
+    - uses: pnpm/action-setup@v6
+      with:
+        cache: true
+        cache_dependency_path: pnpm-lock.yaml

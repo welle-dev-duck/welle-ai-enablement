@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Welle PostgreSQL",
+      "Group": "Development",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "welle",
+      "Username": "welle",
+      "SSLMode": "prefer"
+    }
+  }
+}

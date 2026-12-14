@@ -1,0 +1,35 @@
+.offer-document[data-layout="studio"]::before {
+  display: block;
+  height: 0.6rem;
+  margin-bottom: 1.25rem;
+  background: var(--offer-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 48%, 0 48%);
+  content: "";
+}
+
+.offer-document[data-layout="studio"] .offer-document__title {
+  border-left: 0.4rem solid var(--offer-primary);
+  background: color-mix(in srgb, var(--offer-accent) 60%, white);
+  padding: 1rem;
+}
+
+.offer-document[data-layout="blueprint"] {
+  border-left: 0.3rem solid var(--offer-primary);
+}
+
+.offer-document[data-layout="blueprint"] th,
+.offer-document[data-layout="blueprint"] td {
+  border: 1px solid #d7dfdc;
+  padding-inline: 0.5rem;
+}
+
+.offer-document[data-layout="editorial"] .offer-document__title {
+  border-top: 1px solid var(--offer-primary);
+  padding-top: 1rem;
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.offer-document[data-layout="editorial"] td {
+  padding-block: 1.25rem;
+}

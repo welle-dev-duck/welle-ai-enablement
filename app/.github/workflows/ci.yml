@@ -1,0 +1,116 @@
+name: Workspace CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workspace-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  example:
+    name: Welle checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BACKEND_URL: http://127.0.0.1:3000/api
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+      - run: pnpm install --frozen-lockfile
+      - name: Static checks and API contracts
+        run: |
+          pnpm check-types
+          pnpm lint
+          pnpm check-architecture
+          pnpm check:i18n
+          pnpm api:check
+      - name: Production builds
+        run: pnpm build
+      - name: Unit coverage
+        run: pnpm test:coverage
+      - name: Start isolated services
+        run: pnpm test:infra
+      - name: Run HTTP suites
+        run: |
+          mkdir -p .test-tmp/ci
+          pnpm test:api 2>&1 | tee .test-tmp/ci/http.log
+      - name: Install Chromium and OS dependencies
+        run: pnpm --filter web exec playwright install --with-deps chromium
+      - name: Run desktop and mobile browser suites
+        run: pnpm test:e2e
+      - name: Collect test service logs
+        if: failure()
+        run: |
+          mkdir -p .test-tmp/ci
+          docker compose -f docker-compose.test.yml logs --no-color > .test-tmp/ci/services.log 2>&1 || true
+      - name: Upload failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: example-failure-evidence
+          path: |
+            .test-tmp/ci/*.log
+            apps/web/playwright-report/
+            apps/web/test-results/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload unit coverage
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: example-unit-coverage
+          path: |
+            apps/backend/coverage/
+            apps/web/coverage/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Stop isolated services
+        if: always()
+        run: docker compose -f docker-compose.test.yml down
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+      - name: Install pinned dependencies
+        id: install
+        run: pnpm install --frozen-lockfile
+      - name: Gate high and critical runtime advisories
+        run: |
+          status=0
+          pnpm audit --prod --audit-level high --json > "$RUNNER_TEMP/runtime-audit.json" || status=$?
+          node scripts/check-audit-report.mjs "$RUNNER_TEMP/runtime-audit.json" "$status" runtime
+      - name: Record all workspace advisories
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          status=0
+          pnpm audit --audit-level low --json > "$RUNNER_TEMP/workspace-audit.json" || status=$?
+          node scripts/check-audit-report.mjs "$RUNNER_TEMP/workspace-audit.json" "$status" workspace
+      - name: Upload dependency reports
+        if: always() && steps.install.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependency-audits
+          path: |
+            ${{ runner.temp }}/runtime-audit.json
+            ${{ runner.temp }}/workspace-audit.json
+          retention-days: 14

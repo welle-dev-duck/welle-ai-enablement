@@ -1,0 +1,1 @@
+export const DOCUMENT_BRANDING = Symbol('DOCUMENT_BRANDING');

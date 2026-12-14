@@ -1,0 +1,4685 @@
+{
+  "components": {
+    "schemas": {
+      "ApiErrorResponseDto": {
+        "properties": {
+          "code": {
+            "enum": [
+              "REQUEST_INVALID",
+              "AUTH_REQUIRED",
+              "ACCESS_DENIED",
+              "RESOURCE_NOT_FOUND",
+              "RESOURCE_GONE",
+              "RESOURCE_CONFLICT",
+              "UPLOAD_TOO_LARGE",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "INTERNAL_ERROR"
+            ],
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "statusCode": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "statusCode",
+          "message"
+        ],
+        "type": "object"
+      },
+      "ArchiveDto": {
+        "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "archived"
+        ],
+        "type": "object"
+      },
+      "BasisEvidenceResponseDto": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteLineDto"
+            },
+            "type": "array"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lines",
+          "id",
+          "title",
+          "version"
+        ],
+        "type": "object"
+      },
+      "BrandingLogoUploadDto": {
+        "properties": {
+          "content_type": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "content_type"
+        ],
+        "type": "object"
+      },
+      "BrandingPreviewDto": {
+        "properties": {
+          "accent_color": {
+            "example": "#f5f5f5",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "company_details": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "default_terms": {
+            "maxLength": 4000,
+            "type": "string"
+          },
+          "document_layout": {
+            "enum": [
+              "classic",
+              "studio",
+              "blueprint",
+              "editorial"
+            ],
+            "type": "string"
+          },
+          "document_locale": {
+            "enum": [
+              "hu"
+            ],
+            "type": "string"
+          },
+          "footer_text": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "logo_upload_intent_id": {
+            "description": "Omit to keep the logo; null removes it; a UUIDv7 claims a new upload.",
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "primary_color": {
+            "example": "#171717",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "quoteId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "text_color": {
+            "example": "#0a0a0a",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "primary_color",
+          "accent_color",
+          "text_color",
+          "company_details",
+          "footer_text"
+        ],
+        "type": "object"
+      },
+      "BrandingResponseDto": {
+        "properties": {
+          "accent_color": {
+            "type": "string"
+          },
+          "company_details": {
+            "type": "string"
+          },
+          "default_terms": {
+            "type": "string"
+          },
+          "default_vat_rate": {
+            "nullable": true,
+            "type": "number"
+          },
+          "document_layout": {
+            "enum": [
+              "classic",
+              "studio",
+              "blueprint",
+              "editorial"
+            ],
+            "type": "string"
+          },
+          "document_locale": {
+            "type": "string"
+          },
+          "footer_text": {
+            "type": "string"
+          },
+          "logo_url": {
+            "nullable": true,
+            "type": "string"
+          },
+          "logo_url_expires_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "primary_color": {
+            "type": "string"
+          },
+          "text_color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "document_layout",
+          "default_vat_rate",
+          "document_locale",
+          "default_terms",
+          "primary_color",
+          "accent_color",
+          "text_color",
+          "company_details",
+          "footer_text",
+          "logo_url",
+          "logo_url_expires_at"
+        ],
+        "type": "object"
+      },
+      "BulkArchiveDto": {
+        "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/BulkEntryDto"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries",
+          "archived"
+        ],
+        "type": "object"
+      },
+      "BulkEntryDto": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "id"
+        ],
+        "type": "object"
+      },
+      "BulkMutationResponseDto": {
+        "properties": {
+          "affectedCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "affectedCount"
+        ],
+        "type": "object"
+      },
+      "BulkSelectionDto": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/BulkEntryDto"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "BusinessContactResponseDto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "address",
+          "postalCode",
+          "city",
+          "country",
+          "email",
+          "phone"
+        ],
+        "type": "object"
+      },
+      "CaptureIntentResponseDto": {
+        "properties": {
+          "credential": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "language",
+          "credential"
+        ],
+        "type": "object"
+      },
+      "CommercialLineResponseDto": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "nullable": true,
+            "type": "number"
+          },
+          "specification": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unitPrice": {
+            "nullable": true,
+            "type": "number"
+          },
+          "vatRate": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "quantity",
+          "unitPrice",
+          "description",
+          "specification",
+          "unit",
+          "vatRate"
+        ],
+        "type": "object"
+      },
+      "CreateInquiryDto": {
+        "properties": {
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "type": "string"
+          },
+          "page": {
+            "enum": [
+              "index",
+              "engineering",
+              "management",
+              "executive",
+              "automatizalas"
+            ],
+            "type": "string"
+          },
+          "program": {
+            "maxLength": 160,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "task": {
+            "maxLength": 850,
+            "type": "string"
+          }
+        },
+        "required": [
+          "page",
+          "program",
+          "email",
+          "task"
+        ],
+        "type": "object"
+      },
+      "CreateQuoteDto": {
+        "properties": {
+          "captureCredential": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "captureId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 20000,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CursorPaginationMetadataResponseDto": {
+        "properties": {
+          "has_next_page": {
+            "example": false,
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "page_size": {
+            "example": 10,
+            "type": "number"
+          },
+          "previous_cursor": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "total_count": {
+            "example": 42,
+            "type": "number"
+          }
+        },
+        "required": [
+          "has_next_page",
+          "next_cursor",
+          "previous_cursor",
+          "page_size",
+          "total_count"
+        ],
+        "type": "object"
+      },
+      "CustomerInputDto": {
+        "properties": {
+          "address": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "oneOf": [
+              {
+                "format": "email",
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "person",
+              "company"
+            ],
+            "type": "string"
+          },
+          "vatId": {
+            "maxLength": 80,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CustomerPageResponseDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerResponseDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "CustomerResponseDto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "person",
+              "company"
+            ],
+            "type": "string"
+          },
+          "vatId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "organizationId",
+          "name",
+          "email",
+          "phone",
+          "address",
+          "type",
+          "vatId",
+          "archived",
+          "version"
+        ],
+        "type": "object"
+      },
+      "DeleteQuoteResponseDto": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "shareLinkCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "shareLinkCount"
+        ],
+        "type": "object"
+      },
+      "DocumentBrandingResponseDto": {
+        "properties": {
+          "accentColor": {
+            "type": "string"
+          },
+          "companyDetails": {
+            "type": "string"
+          },
+          "footer": {
+            "type": "string"
+          },
+          "layout": {
+            "enum": [
+              "classic",
+              "studio",
+              "blueprint",
+              "editorial"
+            ],
+            "type": "string"
+          },
+          "primaryColor": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "string"
+          },
+          "textColor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "layout",
+          "primaryColor",
+          "accentColor",
+          "textColor",
+          "footer",
+          "terms",
+          "companyDetails"
+        ],
+        "type": "object"
+      },
+      "MemberActivityPageResponseDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MemberActivityResponseDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "MemberActivityResponseDto": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "projectId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "quoteId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quoteId",
+          "projectId",
+          "id",
+          "action",
+          "target",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "MoveQuoteDto": {
+        "properties": {
+          "projectId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "projectId"
+        ],
+        "type": "object"
+      },
+      "OrganizationProfileInputDto": {
+        "properties": {
+          "address": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "city": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "country": {
+            "maxLength": 2,
+            "minLength": 2,
+            "type": "string"
+          },
+          "defaultVatRate": {
+            "maximum": 100,
+            "minimum": 0,
+            "multipleOf": 0.01,
+            "type": "number"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "oneOf": [
+              {
+                "format": "email",
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "postalCode": {
+            "maxLength": 30,
+            "type": "string"
+          },
+          "preferredLanguage": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "email",
+          "defaultVatRate",
+          "name",
+          "country",
+          "address",
+          "postalCode",
+          "city",
+          "phone",
+          "preferredLanguage"
+        ],
+        "type": "object"
+      },
+      "OrganizationProfileResponseDto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "configuredVatRate": {
+            "nullable": true,
+            "type": "number"
+          },
+          "country": {
+            "type": "string"
+          },
+          "defaultVatRate": {
+            "type": "number"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "preferredLanguage": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "configuredVatRate",
+          "id",
+          "organizationId",
+          "name",
+          "slug",
+          "country",
+          "address",
+          "postalCode",
+          "city",
+          "email",
+          "phone",
+          "preferredLanguage",
+          "defaultVatRate",
+          "version"
+        ],
+        "type": "object"
+      },
+      "PatchBrandingDto": {
+        "properties": {
+          "accent_color": {
+            "example": "#f5f5f5",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "company_details": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "default_terms": {
+            "maxLength": 4000,
+            "type": "string"
+          },
+          "document_layout": {
+            "enum": [
+              "classic",
+              "studio",
+              "blueprint",
+              "editorial"
+            ],
+            "type": "string"
+          },
+          "document_locale": {
+            "enum": [
+              "hu"
+            ],
+            "type": "string"
+          },
+          "footer_text": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "logo_upload_intent_id": {
+            "description": "Omit to keep the logo; null removes it; a UUIDv7 claims a new upload.",
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "primary_color": {
+            "example": "#171717",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "text_color": {
+            "example": "#0a0a0a",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PatchOrganizationProfileDto": {
+        "properties": {
+          "address": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "city": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "country": {
+            "maxLength": 2,
+            "minLength": 2,
+            "type": "string"
+          },
+          "defaultVatRate": {
+            "maximum": 100,
+            "minimum": 0,
+            "multipleOf": 0.01,
+            "nullable": true,
+            "type": "number"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "oneOf": [
+              {
+                "format": "email",
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "postalCode": {
+            "maxLength": 30,
+            "type": "string"
+          },
+          "preferredLanguage": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "profileId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "slug": {
+            "maxLength": 48,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "PatchQuoteDto": {
+        "properties": {
+          "description": {
+            "maxLength": 20000,
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteLineDto"
+            },
+            "maxItems": 200,
+            "type": "array"
+          },
+          "notes": {
+            "maxLength": 5000,
+            "type": "string"
+          },
+          "recipient": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecipientInputDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "reviewed": {
+            "type": "boolean"
+          },
+          "site": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "PatchRecipientDto": {
+        "properties": {
+          "address": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "oneOf": [
+              {
+                "format": "email",
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "vatId": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "PrepareQuoteDto": {
+        "properties": {
+          "newProjectName": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "PresentationResponseDto": {
+        "properties": {
+          "branding": {
+            "$ref": "#/components/schemas/DocumentBrandingResponseDto"
+          },
+          "business": {
+            "$ref": "#/components/schemas/BusinessContactResponseDto"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "gross": {
+            "type": "number"
+          },
+          "issuedAt": {
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/CommercialLineResponseDto"
+            },
+            "type": "array"
+          },
+          "logoDataUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "net": {
+            "type": "number"
+          },
+          "recipient": {
+            "$ref": "#/components/schemas/RecipientResponseDto"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "site": {
+            "type": "string"
+          },
+          "tax": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "validUntil": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "lines",
+          "validUntil",
+          "logoDataUrl",
+          "title",
+          "reference",
+          "recipient",
+          "net",
+          "tax",
+          "gross",
+          "business",
+          "branding",
+          "site",
+          "issuedAt",
+          "draft"
+        ],
+        "type": "object"
+      },
+      "ProjectAuditPageResponseDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectAuditResponseDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "ProjectAuditQueryDto": {
+        "properties": {
+          "before": {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "projectId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "search": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "archived",
+              "all"
+            ],
+            "type": "string"
+          },
+          "where": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "ProjectAuditResponseDto": {
+        "properties": {
+          "action": {
+            "enum": [
+              "project.created",
+              "project.updated",
+              "project.archived",
+              "project.restored",
+              "project.deleted",
+              "quote.created",
+              "quote.updated",
+              "quote.prepared",
+              "quote.moved",
+              "quote.deleted",
+              "offer.published",
+              "offer.revoked",
+              "offer.decided",
+              "workflow.started",
+              "workflow.completed",
+              "workflow.failed"
+            ],
+            "type": "string"
+          },
+          "actorKind": {
+            "enum": [
+              "member",
+              "customer",
+              "system"
+            ],
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "projectId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "quoteId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "userId": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "projectId",
+          "quoteId",
+          "id",
+          "organizationId",
+          "actorKind",
+          "action",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "ProjectInputDto": {
+        "properties": {
+          "customerIds": {
+            "items": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "site": {
+            "maxLength": 2000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "ProjectPageResponseDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectResponseDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "ProjectQueryDto": {
+        "properties": {
+          "before": {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "customerId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "search": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "archived",
+              "all"
+            ],
+            "type": "string"
+          },
+          "where": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "ProjectReferenceResponseDto": {
+        "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "archived"
+        ],
+        "type": "object"
+      },
+      "ProjectResponseDto": {
+        "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "customers": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerResponseDto"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "quoteCount": {
+            "type": "number"
+          },
+          "site": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "customers",
+          "id",
+          "organizationId",
+          "name",
+          "site",
+          "archived",
+          "version",
+          "quoteCount"
+        ],
+        "type": "object"
+      },
+      "ProjectStatisticsResponseDto": {
+        "properties": {
+          "projectsDeleted": {
+            "type": "number"
+          },
+          "quotesCreated": {
+            "type": "number"
+          },
+          "quotesDeleted": {
+            "type": "number"
+          },
+          "quotesPublished": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "quotesCreated",
+          "quotesDeleted",
+          "quotesPublished",
+          "projectsDeleted"
+        ],
+        "type": "object"
+      },
+      "PublicDecisionDto": {
+        "properties": {
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "accept",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome",
+          "name"
+        ],
+        "type": "object"
+      },
+      "PublicOfferResponseDto": {
+        "properties": {
+          "decision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PublicationDecisionResponseDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "document": {
+            "$ref": "#/components/schemas/PresentationResponseDto"
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "decision",
+          "id",
+          "version",
+          "document"
+        ],
+        "type": "object"
+      },
+      "PublicOfferUnavailableResponseDto": {
+        "properties": {
+          "code": {
+            "enum": [
+              "REQUEST_INVALID",
+              "AUTH_REQUIRED",
+              "ACCESS_DENIED",
+              "RESOURCE_NOT_FOUND",
+              "RESOURCE_GONE",
+              "RESOURCE_CONFLICT",
+              "UPLOAD_TOO_LARGE",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "INTERNAL_ERROR"
+            ],
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "statusCode": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "statusCode",
+          "message",
+          "language"
+        ],
+        "type": "object"
+      },
+      "PublicationCredentialDto": {
+        "properties": {
+          "credential": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "credential"
+        ],
+        "type": "object"
+      },
+      "PublicationDecisionResponseDto": {
+        "properties": {
+          "decidedAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "accept",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome",
+          "reason",
+          "id",
+          "name",
+          "decidedAt"
+        ],
+        "type": "object"
+      },
+      "PublicationResponseDto": {
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "decision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PublicationDecisionResponseDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "expiresAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "quoteId": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "available",
+              "accepted",
+              "declined",
+              "expired",
+              "revoked",
+              "superseded"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "state",
+          "expiresAt",
+          "decision",
+          "id",
+          "quoteId",
+          "version",
+          "url",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "PublishQuoteDto": {
+        "properties": {
+          "expiresAt": {
+            "format": "date-time",
+            "maxLength": 30,
+            "nullable": true,
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "QuoteBasisPositionResponseDto": {
+        "properties": {
+          "basisTitle": {
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "lineId": {
+            "type": "string"
+          },
+          "quantity": {
+            "maximum": 10000000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "specification": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 40,
+            "type": "string"
+          },
+          "unitPrice": {
+            "maximum": 10000000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "vatRate": {
+            "maximum": 100,
+            "minimum": 0,
+            "multipleOf": 0.01,
+            "type": "number"
+          }
+        },
+        "required": [
+          "quantity",
+          "unitPrice",
+          "vatRate",
+          "description",
+          "specification",
+          "unit",
+          "lineId",
+          "basisTitle"
+        ],
+        "type": "object"
+      },
+      "QuoteDashboardResponseDto": {
+        "properties": {
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteMonthCountResponseDto"
+            },
+            "type": "array"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteStageCountResponseDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "months",
+          "stages"
+        ],
+        "type": "object"
+      },
+      "QuoteLineDto": {
+        "properties": {
+          "confirmed": {
+            "type": "boolean"
+          },
+          "description": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "internalNotes": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "previousQuantity": {
+            "nullable": true,
+            "type": "number"
+          },
+          "previousUnitPrice": {
+            "nullable": true,
+            "type": "number"
+          },
+          "quantity": {
+            "maximum": 10000000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "specification": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 40,
+            "type": "string"
+          },
+          "unitPrice": {
+            "maximum": 10000000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "vatRate": {
+            "maximum": 100,
+            "minimum": 0,
+            "multipleOf": 0.01,
+            "type": "number"
+          }
+        },
+        "required": [
+          "quantity",
+          "unitPrice",
+          "vatRate",
+          "id",
+          "description",
+          "specification",
+          "unit",
+          "confirmed",
+          "internalNotes"
+        ],
+        "type": "object"
+      },
+      "QuoteMonthCountResponseDto": {
+        "properties": {
+          "count": {
+            "type": "number"
+          },
+          "month": {
+            "example": "2026-12",
+            "type": "string"
+          }
+        },
+        "required": [
+          "month",
+          "count"
+        ],
+        "type": "object"
+      },
+      "QuotePageResponseDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteResponseDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "QuoteQueryDto": {
+        "properties": {
+          "before": {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "customerId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "projectId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "search": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "draft",
+              "reviewed",
+              "prepared",
+              "published"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "archived",
+              "all"
+            ],
+            "type": "string"
+          },
+          "where": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "QuoteResponseDto": {
+        "properties": {
+          "activePublicationId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "basis": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BasisEvidenceResponseDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "basisPositions": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteBasisPositionResponseDto"
+            },
+            "type": "array"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "customerId": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "gross": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteLineDto"
+            },
+            "type": "array"
+          },
+          "net": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "project": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectReferenceResponseDto"
+              }
+            ],
+            "description": "Associated project context, included on reads.",
+            "nullable": true,
+            "type": "object"
+          },
+          "projectId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "recipient": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecipientResponseDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "reviewed": {
+            "type": "boolean"
+          },
+          "site": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "reviewed",
+              "prepared",
+              "published"
+            ],
+            "type": "string"
+          },
+          "tax": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "projectId",
+          "customerId",
+          "recipient",
+          "lines",
+          "basis",
+          "activePublicationId",
+          "id",
+          "organizationId",
+          "title",
+          "description",
+          "site",
+          "notes",
+          "language",
+          "status",
+          "reviewed",
+          "version",
+          "net",
+          "tax",
+          "gross",
+          "complete",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "QuoteStageCountResponseDto": {
+        "properties": {
+          "count": {
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "reviewed",
+              "prepared",
+              "published"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "count"
+        ],
+        "type": "object"
+      },
+      "RecipientInputDto": {
+        "properties": {
+          "address": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "oneOf": [
+              {
+                "format": "email",
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "vatId": {
+            "maxLength": 80,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "name",
+          "address",
+          "phone",
+          "vatId"
+        ],
+        "type": "object"
+      },
+      "RecipientResponseDto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "vatId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "address",
+          "phone",
+          "vatId"
+        ],
+        "type": "object"
+      },
+      "SaveBrandingDto": {
+        "properties": {
+          "accent_color": {
+            "example": "#f5f5f5",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "company_details": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "default_terms": {
+            "maxLength": 4000,
+            "type": "string"
+          },
+          "document_layout": {
+            "enum": [
+              "classic",
+              "studio",
+              "blueprint",
+              "editorial"
+            ],
+            "type": "string"
+          },
+          "document_locale": {
+            "enum": [
+              "hu"
+            ],
+            "type": "string"
+          },
+          "footer_text": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "logo_upload_intent_id": {
+            "description": "Omit to keep the logo; null removes it; a UUIDv7 claims a new upload.",
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "primary_color": {
+            "example": "#171717",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "text_color": {
+            "example": "#0a0a0a",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "primary_color",
+          "accent_color",
+          "text_color",
+          "company_details",
+          "footer_text"
+        ],
+        "type": "object"
+      },
+      "SaveOfferAssociationDto": {
+        "properties": {
+          "customerId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "newCustomer": {
+            "$ref": "#/components/schemas/CustomerInputDto"
+          },
+          "newProjectName": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "newProjectSite": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "SaveQuoteDto": {
+        "properties": {
+          "description": {
+            "maxLength": 20000,
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "de",
+              "en"
+            ],
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteLineDto"
+            },
+            "maxItems": 200,
+            "type": "array"
+          },
+          "notes": {
+            "maxLength": 5000,
+            "type": "string"
+          },
+          "recipient": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecipientInputDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "reviewed": {
+            "type": "boolean"
+          },
+          "site": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "title",
+          "description",
+          "site",
+          "notes",
+          "language",
+          "lines",
+          "reviewed"
+        ],
+        "type": "object"
+      },
+      "UpdateCustomerDto": {
+        "properties": {
+          "address": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "oneOf": [
+              {
+                "format": "email",
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "person",
+              "company"
+            ],
+            "type": "string"
+          },
+          "vatId": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "UpdateProjectDto": {
+        "properties": {
+          "customerIds": {
+            "items": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "site": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "UpdateRecipientDto": {
+        "properties": {
+          "address": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "oneOf": [
+              {
+                "format": "email",
+                "maxLength": 254,
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "vatId": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "email",
+          "name",
+          "address",
+          "phone",
+          "vatId"
+        ],
+        "type": "object"
+      },
+      "UploadTargetResponseDto": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "headers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "method": {
+            "enum": [
+              "PUT"
+            ],
+            "type": "string"
+          },
+          "upload_intent_id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expires_at",
+          "headers",
+          "method",
+          "upload_intent_id",
+          "url"
+        ],
+        "type": "object"
+      },
+      "VersionDto": {
+        "properties": {
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "in": "cookie",
+        "name": "better-auth.session_token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "contact": {},
+    "description": "Welle backend endpoints. Better Auth uses its own typed client under /api/auth.",
+    "title": "Welle API",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/brandings": {
+      "get": {
+        "operationId": "BrandingsController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandingResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                }
+              }
+            },
+            "description": "Request rejected or service unavailable."
+          }
+        },
+        "tags": [
+          "Brandings"
+        ]
+      },
+      "patch": {
+        "operationId": "BrandingsController_save",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchBrandingDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandingResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                }
+              }
+            },
+            "description": "Request rejected or service unavailable."
+          }
+        },
+        "tags": [
+          "Brandings"
+        ]
+      }
+    },
+    "/api/brandings/document-preview": {
+      "post": {
+        "operationId": "PresentationsController_branding",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandingPreviewDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Offer presentation"
+        ]
+      }
+    },
+    "/api/brandings/logo/upload-url": {
+      "post": {
+        "operationId": "BrandingsController_uploadLogo",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandingLogoUploadDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadTargetResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                }
+              }
+            },
+            "description": "Request rejected or service unavailable."
+          }
+        },
+        "tags": [
+          "Brandings"
+        ]
+      }
+    },
+    "/api/customers": {
+      "get": {
+        "operationId": "CustomersController_list",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "where",
+            "required": false,
+            "schema": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "archived",
+                "all"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerPageResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      },
+      "post": {
+        "operationId": "CustomersController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerInputDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      }
+    },
+    "/api/customers/bulk-archive": {
+      "patch": {
+        "operationId": "CustomersController_bulkArchive",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkArchiveDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkMutationResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      }
+    },
+    "/api/customers/bulk-delete": {
+      "post": {
+        "operationId": "CustomersController_bulkDelete",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkSelectionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkMutationResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      }
+    },
+    "/api/customers/{id}": {
+      "delete": {
+        "operationId": "CustomersController_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      },
+      "get": {
+        "operationId": "CustomersController_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      },
+      "patch": {
+        "operationId": "CustomersController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomerDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      }
+    },
+    "/api/customers/{id}/archive": {
+      "patch": {
+        "operationId": "CustomersController_archive",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArchiveDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Customers"
+        ]
+      }
+    },
+    "/api/inquiries": {
+      "post": {
+        "operationId": "InquiriesController_submit",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInquiryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Inquiry saved"
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "security": [],
+        "summary": "",
+        "tags": [
+          "Inquiries"
+        ]
+      }
+    },
+    "/api/organizations/members/{id}/activity": {
+      "get": {
+        "operationId": "OrganizationsController_memberActivity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "where",
+            "required": false,
+            "schema": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "archived",
+                "all"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberActivityPageResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/api/organizations/profile": {
+      "get": {
+        "operationId": "OrganizationsController_profile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationProfileResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Organizations"
+        ]
+      },
+      "patch": {
+        "operationId": "OrganizationsController_updateProfile",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchOrganizationProfileDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationProfileResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "operationId": "ProjectsController_list",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "customerId",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "where",
+            "required": false,
+            "schema": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "archived",
+                "all"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectPageResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      },
+      "post": {
+        "operationId": "ProjectsController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectInputDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/audit": {
+      "get": {
+        "operationId": "ProjectsController_audit",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "where",
+            "required": false,
+            "schema": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "archived",
+                "all"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAuditPageResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/bulk-archive": {
+      "patch": {
+        "operationId": "ProjectsController_bulkArchive",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkArchiveDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkMutationResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/bulk-delete": {
+      "post": {
+        "operationId": "ProjectsController_bulkDelete",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkSelectionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkMutationResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/statistics": {
+      "get": {
+        "operationId": "ProjectsController_statistics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectStatisticsResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/{id}": {
+      "delete": {
+        "operationId": "ProjectsController_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      },
+      "get": {
+        "operationId": "ProjectsController_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      },
+      "patch": {
+        "operationId": "ProjectsController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProjectDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/{id}/archive": {
+      "patch": {
+        "operationId": "ProjectsController_archive",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArchiveDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/public/offers/{id}": {
+      "get": {
+        "operationId": "PublicOffersController_view",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-offer-credential",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-offer-credential",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicOfferResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicOfferUnavailableResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [],
+        "summary": "",
+        "tags": [
+          "Public offers"
+        ]
+      }
+    },
+    "/api/public/offers/{id}/decision": {
+      "post": {
+        "operationId": "PublicOffersController_decide",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-offer-credential",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicDecisionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicationDecisionResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicOfferUnavailableResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "security": [],
+        "summary": "",
+        "tags": [
+          "Public offers"
+        ]
+      }
+    },
+    "/api/public/offers/{id}/pdf": {
+      "get": {
+        "operationId": "PublicOffersController_pdf",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-offer-credential",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-offer-credential",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicOfferUnavailableResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [],
+        "summary": "",
+        "tags": [
+          "Public offers"
+        ]
+      }
+    },
+    "/api/quotes": {
+      "get": {
+        "operationId": "QuotesController_list",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "customerId",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stage",
+            "required": false,
+            "schema": {
+              "enum": [
+                "draft",
+                "reviewed",
+                "prepared",
+                "published"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "where",
+            "required": false,
+            "schema": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "archived",
+                "all"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuotePageResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      },
+      "post": {
+        "operationId": "QuotesController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateQuoteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/bulk-delete": {
+      "post": {
+        "operationId": "QuotesController_bulkDelete",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkSelectionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkMutationResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/capture-intent": {
+      "get": {
+        "operationId": "QuotesController_captureIntent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaptureIntentResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/dashboard": {
+      "get": {
+        "operationId": "QuotesController_dashboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteDashboardResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}": {
+      "delete": {
+        "operationId": "QuotesController_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteQuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      },
+      "get": {
+        "operationId": "QuotesController_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      },
+      "patch": {
+        "operationId": "QuotesController_save",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchQuoteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}/document-preview": {
+      "get": {
+        "operationId": "PresentationsController_preview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Offer presentation"
+        ]
+      }
+    },
+    "/api/quotes/{id}/duplicate": {
+      "post": {
+        "operationId": "QuotesController_duplicate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveQuoteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}/lines": {
+      "post": {
+        "operationId": "QuotesController_addLine",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}/move": {
+      "post": {
+        "operationId": "QuotesController_move",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveQuoteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}/prepare": {
+      "patch": {
+        "operationId": "QuotesController_saveOfferAssociation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOfferAssociationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      },
+      "post": {
+        "operationId": "QuotesController_prepare",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrepareQuoteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}/presentation": {
+      "get": {
+        "operationId": "PresentationsController_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Offer presentation"
+        ]
+      }
+    },
+    "/api/quotes/{id}/project": {
+      "patch": {
+        "operationId": "QuotesController_reassignProject",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveQuoteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}/publications": {
+      "get": {
+        "operationId": "PublicationsController_list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PublicationResponseDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Offer publications"
+        ]
+      },
+      "post": {
+        "operationId": "PublicationsController_publish",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishQuoteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicationResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Offer publications"
+        ]
+      }
+    },
+    "/api/quotes/{id}/publications/{publicationId}/revoke": {
+      "post": {
+        "operationId": "PublicationsController_revoke",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "publicationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicationResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Offer publications"
+        ]
+      }
+    },
+    "/api/quotes/{id}/recipient": {
+      "patch": {
+        "operationId": "QuotesController_recipient",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchRecipientDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Quotes"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "servers": [],
+  "tags": []
+}

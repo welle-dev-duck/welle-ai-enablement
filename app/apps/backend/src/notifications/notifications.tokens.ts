@@ -1,0 +1,5 @@
+export const EMAIL_NOTIFIER = Symbol('EMAIL_NOTIFIER');
+export const TRANSACTIONAL_EMAIL_NOTIFIER = Symbol(
+  'TRANSACTIONAL_EMAIL_NOTIFIER',
+);
+export const EMAIL_LOG_SINK = Symbol('EMAIL_LOG_SINK');

@@ -1,0 +1,1 @@
+CREATE INDEX "project_audit_calculation_idx" ON "project_audit" USING btree ("organization_id","calculation_id");

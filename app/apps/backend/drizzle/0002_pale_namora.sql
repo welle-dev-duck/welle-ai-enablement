@@ -1,0 +1,1 @@
+ALTER TABLE "calculation" ADD COLUMN "facts" jsonb DEFAULT '[]'::jsonb NOT NULL;

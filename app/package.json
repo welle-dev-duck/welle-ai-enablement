@@ -1,0 +1,32 @@
+{
+  "name": "welle",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "check-architecture": "node --test scripts/audit-architecture.test.cjs && node scripts/audit-architecture.cjs",
+    "api:generate": "node scripts/api-contracts.mjs",
+    "api:check": "node scripts/api-contracts.mjs --check",
+    "test:unit": "pnpm --filter backend test && pnpm --filter web test",
+    "test:coverage": "pnpm --filter backend test:cov && pnpm --filter web test:cov",
+    "test:api": "node scripts/run-tests.mjs",
+    "test:e2e": "node scripts/run-tests.mjs --browser",
+    "test:capacity": "node scripts/run-tests.mjs --capacity",
+    "test:all": "pnpm test:coverage && pnpm test:api && pnpm test:e2e",
+    "test:infra": "docker compose -f docker-compose.test.yml up -d --wait",
+    "test:infra:stop": "docker compose -f docker-compose.test.yml down",
+    "check:i18n": "node scripts/check-message-keys.cjs"
+  },
+  "devDependencies": {
+    "prettier": "3.9.6",
+    "turbo": "^2.11.3",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.19"
+  }
+}

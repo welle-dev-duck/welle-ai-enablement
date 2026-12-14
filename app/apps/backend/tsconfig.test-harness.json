@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".test-harness",
+    "incremental": false,
+    "noEmit": false
+  },
+  "include": [
+    "src/**/*.d.ts",
+    "test/support/**/*.ts",
+    "test/browser-server.ts",
+    "test/cleanup-run.ts"
+  ],
+  "exclude": ["node_modules", "dist", ".test-harness", "**/*.spec.ts"]
+}

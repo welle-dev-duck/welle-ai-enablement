@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "welle",
+      "credentials": [
+        {
+          "accessKey": "welle",
+          "secretKey": "welle-local-secret"
+        }
+      ],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ]
+}
