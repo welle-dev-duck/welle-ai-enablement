@@ -89,6 +89,8 @@ export function SignInForm({
         setError(t("verifyError"));
         return;
       }
+      // A verified code cannot be reused on the next sign-in in this tab.
+      countdown.clear();
       router.push(redirectTo);
       router.refresh();
     } catch {

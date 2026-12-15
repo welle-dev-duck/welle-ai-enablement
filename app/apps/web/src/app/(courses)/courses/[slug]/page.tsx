@@ -1,7 +1,7 @@
 import { getT } from "@/i18n/server";
 import { randomUUIDv7 } from "node:crypto";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { bySlug, myCourses } from "@/features/courses/server";
 import { art } from "@/features/courses/courses.types";
 import { getSession } from "@/features/auth/server/get-session";
@@ -30,8 +30,8 @@ export default async function Details({
       <Link className="back" href="/courses">
         <ArrowLeft /> {t("courses.catalog")}{" "}
       </Link>
-      <div className="columns">
-        <article>
+      <div className="columns courseDetails">
+        <div>
           <p className="eyebrow">
             {art[c.slug].label} · {c.level}
           </p>
@@ -42,18 +42,7 @@ export default async function Details({
           </p>
           <p>{art[c.slug].prerequisite}</p>
           <p className="pilot">{t("courses.pilot")} </p>
-          {owned && (
-            <Link className="cta" href={"/learn/" + c.slug}>
-              {t("courses.openLesson")} <ArrowRight />
-            </Link>
-          )}
-          <h2>{t("courses.syllabus")}</h2>
-          <ol className="syllabus">
-            {c.chapters.map((title) => (
-              <li key={title}>{title}</li>
-            ))}
-          </ol>
-        </article>
+        </div>
         <Checkout
           seats={
             typeof seats === "string" && /^(?:[1-9][0-9]?|100)$/.test(seats)
@@ -65,6 +54,14 @@ export default async function Details({
           owned={owned}
           login={session ? null : signInUrl("/courses/" + c.slug)}
         />
+        <section>
+          <h2>{t("courses.syllabus")}</h2>
+          <ol className="syllabus">
+            {c.chapters.map((title) => (
+              <li key={title}>{title}</li>
+            ))}
+          </ol>
+        </section>
       </div>
     </>
   );

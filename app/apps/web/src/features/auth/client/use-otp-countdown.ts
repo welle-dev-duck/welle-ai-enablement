@@ -26,14 +26,19 @@ export function useOtpCountdown(email: string, purpose: string) {
     },
     () => 0,
   );
-  const restart = () => {
-    fallback.current = Date.now() + OtpPolicy.RESEND_SECONDS * 1000;
+  const update = (deadline: number) => {
+    fallback.current = deadline;
     try {
-      sessionStorage.setItem(key, String(fallback.current));
+      if (deadline === 0) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, String(deadline));
     } catch {
       /* The in-memory countdown still works without browser storage. */
     }
     window.dispatchEvent(new Event(OtpPolicy.COUNTDOWN_EVENT));
   };
-  return { remaining, restart };
+  return {
+    remaining,
+    restart: () => update(Date.now() + OtpPolicy.RESEND_SECONDS * 1000),
+    clear: () => update(0),
+  };
 }

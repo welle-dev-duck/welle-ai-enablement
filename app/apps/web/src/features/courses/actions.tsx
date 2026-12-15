@@ -3,7 +3,7 @@ import { useT } from "@/i18n/use-t";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, CircleCheck, UsersRound } from "lucide-react";
 import { authClient } from "@/features/auth/client/auth-client";
 import { apiRequest } from "@/lib/api-client";
 import { ApiError } from "@/lib/api-error";
@@ -162,7 +162,8 @@ export function Checkout({
 }) {
   const t = useT();
 
-  const [team, setTeam] = useState(owned || !!seats);
+  const [teamSelected, setTeamSelected] = useState(!!seats);
+  const team = owned || teamSelected;
   const [quantity, setQuantity] = useState(seats ?? "5");
   const { data: active } = authClient.useActiveOrganization();
   const { pending, error, run } = useAction();
@@ -180,8 +181,12 @@ export function Checkout({
       });
       window.location.assign(team ? "/team" : "/learn/" + course.slug);
     });
-  return (
-    <aside className="box checkout">
+  const checkout = (
+    <div
+      className="checkout"
+      id="course-checkout"
+      hidden={owned && !teamSelected}
+    >
       <p className="eyebrow">{owned ? t("courses.share") : t("courses.fee")}</p>
       <h2>
         {forints(course.price)} <small>{t("courses.vatPerPerson")}</small>
@@ -192,7 +197,7 @@ export function Checkout({
           <input
             type="checkbox"
             checked={team}
-            onChange={(e) => setTeam(e.target.checked)}
+            onChange={(e) => setTeamSelected(e.target.checked)}
           />
           {t("courses.buyTeam")}{" "}
         </label>
@@ -240,6 +245,34 @@ export function Checkout({
       )}
       <small>{t("courses.noCharge")}</small>
       {error && <p role="alert">{error}</p>}
+    </div>
+  );
+  return (
+    <aside className={owned ? "box ownedCourse" : "box"}>
+      {owned && (
+        <>
+          <div className="ownership">
+            <CircleCheck size={20} aria-hidden="true" />
+            {t("courses.owned")}
+          </div>
+          <Link className="cta" href={"/learn/" + course.slug}>
+            {t("courses.resume")} <ArrowRight aria-hidden="true" />
+          </Link>
+          <button
+            type="button"
+            className="teamPurchaseToggle"
+            aria-expanded={teamSelected}
+            aria-controls="course-checkout"
+            disabled={pending}
+            onClick={() => setTeamSelected(!teamSelected)}
+          >
+            <UsersRound size={19} aria-hidden="true" />
+            {t("courses.buyTeam")}
+            <ChevronDown size={18} aria-hidden="true" />
+          </button>
+        </>
+      )}
+      {checkout}
     </aside>
   );
 }
