@@ -2,7 +2,7 @@
 import { useReading } from "../use-reading";
 import Link from "next/link";
 import Image from "next/image";
-import { useQuery } from "@tanstack/react-query";
+import { useCourseProgress, finalAvailable } from "../use-course-progress";
 import { useState, useRef, useEffect } from "react";
 import {
   ArrowLeft,
@@ -17,8 +17,6 @@ import {
   Headphones,
 } from "lucide-react";
 import { useT } from "@/i18n/use-t";
-import { CourseProgressDtoSchema } from "@/generated/api.schemas";
-import { apiJson } from "@/lib/api-client";
 import { Requirements } from "./requirements";
 import type { ApiSchema } from "@/lib/api.types";
 
@@ -51,23 +49,11 @@ export function LessonPlayer({
   lesson: ApiSchema<"PlayerDto">;
 }) {
   const t = useT();
-  const {
-    data: status,
-    isError: stale,
-    refetch,
-  } = useQuery({
-    queryKey: ["courses", course, "progress", lesson.id],
-    queryFn: ({ signal }) =>
-      apiJson("/api/courses/" + course + "/progress", CourseProgressDtoSchema, {
-        signal,
-      }),
-    initialData: lesson.status,
-    staleTime: 0,
-    retry: false,
-  });
-  async function refresh() {
-    await refetch();
-  }
+  const { status, stale, refresh } = useCourseProgress(
+    course,
+    lesson.id,
+    lesson.status,
+  );
   const [settings, setSettings] = useState(false);
   const [open, setOpen] = useState(false);
   const [folded, setFolded] = useState(false);
@@ -108,26 +94,10 @@ export function LessonPlayer({
   const quiz = lesson.assessments.find((item) => item.id === quizId);
   const assessments = lesson.assessments.filter((item) => {
     if (!notebook) return true;
-    if (item.kind === "quiz") return item.id === quizId;
+    if (item.kind === "quiz") return false;
     if (item.kind === "diagnostic") return index === 0;
-    return status.requirements.every(
-      (requirement) => requirement.id === item.id || requirement.satisfied,
-    );
+    return finalAvailable(status, item.id);
   });
-  function openQuiz(id: string) {
-    setOpen(false);
-    if (mode !== "reading") changeMode("reading");
-    requestAnimationFrame(() => {
-      const panel = document.getElementById(
-        "assessment-" + id,
-      ) as HTMLDetailsElement | null;
-      if (!panel) return;
-      panel.querySelector("summary")?.focus({ preventScroll: true });
-      if (panel.open)
-        panel.querySelector("fieldset")?.scrollIntoView({ block: "start" });
-      else panel.open = true;
-    });
-  }
   const required = new Set(status.requirements.map((item) => item.id));
   const designated = notebook
     ? outline.filter((item) => required.has(item.id))
@@ -435,9 +405,17 @@ export function LessonPlayer({
                   </Link>
                 ))}
                 {i === chapterIndex && quiz && (
-                  <button
+                  <Link
                     className="chapterQuiz"
-                    onClick={() => openQuiz(quiz.id)}
+                    prefetch={false}
+                    href={
+                      "/learn/" +
+                      course +
+                      "?lesson=" +
+                      lesson.id +
+                      "&view=quiz" +
+                      (inNotebook ? "&from=notes" : "")
+                    }
                   >
                     <SquareCheck size={18} />
                     {t("courses.chapterQuiz")}
@@ -446,7 +424,7 @@ export function LessonPlayer({
                         count: quiz.questions.length,
                       })}
                     </small>
-                  </button>
+                  </Link>
                 )}
               </section>
             );

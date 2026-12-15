@@ -1,4 +1,4 @@
-import { goToEngineeringLesson } from "./engineering-progress";
+import { goToEngineeringLesson, openChapterQuiz } from "./engineering-progress";
 import { test, expect } from "@playwright/test";
 import { courses, control, login, headers } from "./course-login";
 
@@ -37,7 +37,9 @@ test("the last project alone does not unlock the final assessment", async ({
       );
     }
     await page.reload();
-    await expect(page.locator('[data-assessment="quiz"] summary')).toHaveText(
+    await expect(page.locator('[data-assessment="quiz"]')).toHaveCount(0);
+    await openChapterQuiz(page);
+    await expect(page.locator(".quizPage h1")).toHaveText(
       "Megvalósítás és átadás · Kvíz",
     );
     await expect(page.locator('[data-assessment="final"]')).toHaveCount(0);

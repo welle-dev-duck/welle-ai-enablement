@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { openChapterQuiz } from "./engineering-progress";
 import { courses, control, login, headers } from "./course-login";
 
 test("play an original track and solve the first Cadence lab and quiz", async ({
@@ -81,8 +82,8 @@ test("play an original track and solve the first Cadence lab and quiz", async ({
     await lab.getByRole("radio").nth(1).check();
     await lab.getByRole("button", { name: "Ellenőrzés" }).click();
     await expect(lab).toContainText("Minden ellenőrzés sikerült.");
-    const quiz = page.locator('[data-assessment="quiz"]').first();
-    await quiz.locator("summary").click();
+    await openChapterQuiz(page);
+    const quiz = page.locator('[data-assessment="quiz"]');
     await expect(quiz.locator("fieldset")).toHaveCount(9);
     for (const field of await quiz.locator("fieldset").all())
       await field.getByRole("radio").first().check();

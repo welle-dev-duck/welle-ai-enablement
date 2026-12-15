@@ -1,6 +1,28 @@
 main:has(.lessonPlayer) {
   padding-top: 0;
 }
+main:has(.quizPage) {
+  padding-top: clamp(22px, 3vw, 40px);
+}
+.quizPage {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.quizPage .back {
+  width: fit-content;
+  color: var(--blue);
+  margin: 0 0 24px;
+}
+.quizPage .back:last-child {
+  margin: 24px 0 0;
+}
+.quizPage h1 {
+  font-size: clamp(30px, 3.2vw, 48px);
+  margin-bottom: 24px;
+}
+.quizPage .assessment > p:first-child {
+  margin-top: 0;
+}
 .lessonPlayer {
   --tools: 76px;
   --dock: 68px;

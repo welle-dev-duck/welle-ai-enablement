@@ -40,6 +40,21 @@ export async function goToEngineeringLesson(page: Page, number: number) {
   );
 }
 
+export async function openChapterQuiz(page: Page) {
+  const toggle = page.getByRole("button", {
+    name: "Tartalomjegyzék",
+    exact: true,
+  });
+  if (await toggle.isVisible()) await toggle.click();
+  await page.getByRole("link", { name: /Fejezetzáró kvíz/ }).click();
+  await expect(page.locator(".quizPage")).toBeVisible();
+}
+
+export async function returnToLesson(page: Page) {
+  await page.getByRole("link", { name: "Vissza a leckéhez" }).first().click();
+  await expect(page.locator(".lessonPlayer")).toBeVisible();
+}
+
 export async function finishEngineeringMilestones(page: Page) {
   await expect(page.locator(".lessonPlayer h1")).toHaveText("Merre tartunk");
   const sequences: Record<number, string> = {
@@ -96,17 +111,21 @@ export async function finishEngineeringMilestones(page: Page) {
     ).toBeVisible();
   }
   await goToEngineeringLesson(page, 28);
+  await openChapterQuiz(page);
   await take(
     page,
     "quiz",
     [2, 1, 2, 0, 1, 0, 2, 2, 2, 1, 2, 3, 3, 3, 3, 0, 1, 2, 3, 0, 1],
   );
+  await returnToLesson(page);
   await goToEngineeringLesson(page, 40);
+  await openChapterQuiz(page);
   await take(
     page,
     "quiz",
     [1, 0, 2, 2, 2, 0, 1, 2, 2, 2, 2, 2, 1, 2, 1, 0, 2, 0, 0, 0],
   );
+  await returnToLesson(page);
   await goToEngineeringLesson(page, 49);
 }
 
@@ -120,7 +139,8 @@ export async function take(
   index = 0,
 ) {
   const panel = page.locator('[data-assessment="' + kind + '"]').nth(index);
-  await panel.locator("summary").click();
+  if (await panel.locator("summary").count())
+    await panel.locator("summary").click();
   for (const [i, n] of answers.entries())
     await panel.locator("fieldset").nth(i).getByRole("radio").nth(n).check();
   await panel.getByRole("button", { name: "Válaszok beküldése" }).click();

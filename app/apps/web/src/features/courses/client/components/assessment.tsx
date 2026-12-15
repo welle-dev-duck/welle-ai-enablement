@@ -20,18 +20,20 @@ export function Assessment({
   course,
   item,
   version,
+  standalone = false,
 }: {
   refresh: () => Promise<void>;
   course: string;
   item: ApiSchema<"AssessmentDto">;
   version: number;
+  standalone?: boolean;
 }) {
   const t = useT();
   const url = "/api/courses/" + course + "/assessments/" + item.id;
   const [answers, setAnswers] = useState<number[]>(
     item.questions.map(() => -1),
   );
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(standalone);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const key = useRef(item.requestId);
@@ -65,16 +67,8 @@ export function Assessment({
       setBusy(false);
     }
   }
-  return (
-    <details
-      className="assessment"
-      id={"assessment-" + item.id}
-      data-assessment={item.kind}
-      onToggle={(e) => {
-        setOpen(e.currentTarget.open);
-      }}
-    >
-      <summary>{item.title}</summary>
+  const content = (
+    <>
       <p>
         {item.threshold === null
           ? t("courses.assessmentDiagnostic")
@@ -88,7 +82,9 @@ export function Assessment({
           <fieldset
             key={i}
             ref={
-              item.kind === "quiz" && i === 0 ? showFirstQuestion : undefined
+              !standalone && item.kind === "quiz" && i === 0
+                ? showFirstQuestion
+                : undefined
             }
             disabled={busy}
           >
@@ -161,6 +157,21 @@ export function Assessment({
           )}
         </div>
       )}
+    </>
+  );
+  return standalone ? (
+    <section className="assessment" data-assessment={item.kind}>
+      {content}
+    </section>
+  ) : (
+    <details
+      className="assessment"
+      id={"assessment-" + item.id}
+      data-assessment={item.kind}
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
+      <summary>{item.title}</summary>
+      {content}
     </details>
   );
 }

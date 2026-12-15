@@ -1,6 +1,8 @@
 import { assertNotice } from "./inbox";
 import {
   finishEngineeringMilestones,
+  openChapterQuiz,
+  returnToLesson,
   take,
   engineeringAnswers,
 } from "./engineering-progress";
@@ -69,6 +71,8 @@ test("qualify under different rules for two courses", async ({
       if (engineering) {
         const final = page.locator('[data-assessment="final"]');
         await expect(final).toHaveCount(0);
+        await openChapterQuiz(page);
+        await expect(final).toHaveCount(0);
         await take(
           page,
           "quiz",
@@ -76,11 +80,11 @@ test("qualify under different rules for two courses", async ({
         );
         await expect(final).toBeVisible();
         await take(page, "final", engineeringAnswers);
-        await expect(progress).toContainText("Kurzus teljesítve");
         await page.reload();
         await final.locator("summary").click();
         await expect(final.locator("fieldset")).toHaveCount(20);
         await expect(final.locator(".attempt").first()).toContainText("100%");
+        await returnToLesson(page);
       } else {
         await take(page, "quiz", [1]);
         await expect(progress).not.toContainText("Kurzus teljesítve");

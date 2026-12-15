@@ -1,6 +1,10 @@
 import { test, expect } from "@playwright/test";
 import { courses, control, login, headers } from "./course-login";
-import { goToEngineeringLesson } from "./engineering-progress";
+import {
+  goToEngineeringLesson,
+  openChapterQuiz,
+  returnToLesson,
+} from "./engineering-progress";
 
 test("the illustrated notebook keeps its terminal, section navigation and local exercises", async ({
   page,
@@ -96,7 +100,7 @@ test("the illustrated notebook keeps its terminal, section navigation and local 
     });
     if (await toggle.isVisible()) await toggle.click();
     await expect(page.locator("#outline section")).toHaveCount(1);
-    await expect(page.locator("#outline a")).toHaveCount(9);
+    await expect(page.locator("#outline a:not(.chapterQuiz)")).toHaveCount(9);
     await expect(page.locator("#outline h3")).toHaveText("Mielőtt elkezdjük");
     const quiz = page.locator("#outline .chapterQuiz");
     const gap = await quiz.evaluate(
@@ -105,38 +109,37 @@ test("the illustrated notebook keeps its terminal, section navigation and local 
         el.previousElementSibling!.getBoundingClientRect().bottom,
     );
     expect(gap).toBeLessThan(12);
-    await page.getByRole("button", { name: /Fejezetzáró kvíz/ }).click();
     const currentQuiz = page.locator('[data-assessment="quiz"]');
+    await expect(currentQuiz).toHaveCount(0);
+    const lessonUrl = page.url();
+    await quiz.click();
+    await expect(page).toHaveURL(/&view=quiz$/);
+    await expect(page.locator(".lessonPlayer")).toHaveCount(0);
+    await expect(page.locator(".quizPage h1")).toHaveText(
+      "Mielőtt elkezdjük · Kvíz",
+    );
     await expect(currentQuiz).toHaveCount(1);
     await expect(page.locator('[data-assessment="final"]')).toHaveCount(0);
     const questions = currentQuiz.locator("fieldset");
     const expectQuizStart = async () => {
       await expect(questions).toHaveCount(9);
-      await expect
-        .poll(() =>
-          questions
-            .first()
-            .evaluate((el) =>
-              Math.abs(
-                el.getBoundingClientRect().top -
-                  parseFloat(getComputedStyle(el).scrollMarginTop),
-              ),
-            ),
-        )
-        .toBeLessThan(2);
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
       await expect(questions.first().locator("legend")).toBeInViewport({
         ratio: 1,
       });
     };
     await expectQuizStart();
     await questions.last().scrollIntoViewIfNeeded();
-    if (await toggle.isVisible()) await toggle.click();
-    await quiz.click();
+    await page.reload();
     await expectQuizStart();
-    await currentQuiz.locator("summary").click();
-    await expect(questions).toHaveCount(0);
-    await currentQuiz.locator("summary").click();
+    await returnToLesson(page);
+    await expect(page).toHaveURL(lessonUrl);
+    await notes.click();
+    await openChapterQuiz(page);
     await expectQuizStart();
+    await returnToLesson(page);
+    await expect(book).toBeVisible();
+    await page.getByRole("button", { name: "Tananyag", exact: true }).click();
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await goToEngineeringLesson(page, 4);
