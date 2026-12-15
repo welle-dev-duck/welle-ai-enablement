@@ -7,16 +7,6 @@ body:has(.lessonPlayer, .courseOverview) {
 body:has(.lessonPlayer, .courseOverview) .account {
   z-index: 8;
 }
-body:has(.lessonPlayer, .courseOverview) .account summary {
-  background: var(--ink);
-  color: white;
-  padding: 10px 17px;
-  border-radius: 60px;
-  min-height: 44px;
-}
-body:has(.lessonPlayer, .courseOverview) .account summary:hover {
-  background: #1533af;
-}
 .courseHero .eyebrow:before {
   display: none;
 }
@@ -310,12 +300,6 @@ main:has(.courseHero) {
   }
 }
 @media (max-width: 740px) {
-  body:has(.lessonPlayer, .courseOverview) .account summary {
-    min-height: 38px;
-    gap: 6px;
-    font-size: 14px;
-    padding: 8px 13px;
-  }
   .courseHero {
     display: block;
     min-height: 0;

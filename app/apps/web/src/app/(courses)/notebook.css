@@ -1157,7 +1157,7 @@ body:has(.engineeringHeader) > footer.wrap {
   display: flex;
   align-items: center;
   position: relative;
-  padding-right: 126px;
+  padding-right: 92px;
 }
 .engineeringHeader::before {
   content: "";
@@ -1267,7 +1267,7 @@ body:has(.engineeringHeader) > footer.wrap {
   .engineeringHeader button {
     width: 38px;
     height: 38px;
-    margin-right: 120px;
+    margin-right: 92px;
   }
   .engineeringHeader nav {
     order: 3;
@@ -1283,9 +1283,6 @@ body:has(.engineeringHeader) > footer.wrap {
   }
 }
 @media (max-width: 740px) {
-  .engineeringHeader button {
-    margin-right: 104px;
-  }
   .lessonPlayer[data-engineering="true"] #outline {
     max-height: min(46dvh, calc(100dvh - var(--tools) - 12px));
     margin-bottom: 20px;

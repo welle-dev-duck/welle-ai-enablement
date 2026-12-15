@@ -107,6 +107,7 @@ footer {
   font-size: clamp(15px, 1.15vw, 19px);
 }
 .bar nav a:hover,
+.account summary:hover,
 .textButton,
 .back:hover,
 .account button:hover,
@@ -119,6 +120,7 @@ footer {
   z-index: 2;
 }
 .account summary {
+  min-height: 44px;
   font-weight: 650;
   gap: 8px;
 }

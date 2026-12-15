@@ -57,6 +57,8 @@ test("navigate both licensed courses and return to a stable lesson address", asy
       await page.getByRole("button", { name: "Vásárlás szimulálása" }).click();
       const article = page.getByRole("article");
       await expect(article.locator("figure")).toBeVisible();
+      const account = page.locator("summary", { hasText: "Fiókom" });
+      await expect(account).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
       await checkFrame();
       const first = await article.locator("h1").innerText();
       await page.getByRole("link", { name: "Összes fejezet" }).click();
@@ -64,6 +66,7 @@ test("navigate both licensed courses and return to a stable lesson address", asy
         courses + "/learn/" + slug + "?view=outline",
       );
       await expect(page.locator(".courseHero")).toBeVisible();
+      await expect(account).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
       await checkFrame();
       await expect(page.locator(".checkout")).toHaveCount(0);
       const search = page.getByRole("searchbox", {
@@ -143,7 +146,6 @@ test("navigate both licensed courses and return to a stable lesson address", asy
         expect(await horizontalBounds(header)).toEqual(landing);
       }
       await expect(header.locator(`nav a[href="${home}"]`)).toHaveCount(0);
-      const account = page.locator("summary", { hasText: "Fiókom" });
       await expect(account).toBeInViewport({ ratio: 1 });
       await account.click();
       await expect(
