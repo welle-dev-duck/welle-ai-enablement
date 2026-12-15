@@ -242,9 +242,8 @@ export function AccountForm({
                 <EmailOtpField
                   {...field}
                   label={t(current ? "currentEmailCode" : "newEmailCode")}
-                  error={
-                    fieldState.invalid ? t("invalidCode") : error || undefined
-                  }
+                  incomplete={fieldState.invalid}
+                  error={error}
                   disabled={pending}
                   onChange={(v) => {
                     setError("");

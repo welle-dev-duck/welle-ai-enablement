@@ -216,7 +216,8 @@ export function SignInForm({
             <EmailOtpField
               {...field}
               label={t("code")}
-              error={fieldState.invalid ? t("invalidCode") : error || undefined}
+              incomplete={fieldState.invalid}
+              error={error}
               disabled={pending}
               onChange={(v) => {
                 setError("");

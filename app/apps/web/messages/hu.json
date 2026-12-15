@@ -372,6 +372,7 @@
     "resendIn": "Újraküldés {seconds} mp múlva",
     "invalidEmail": "Érvényes e-mail-címet adj meg.",
     "invalidCode": "Írd be mind a hat számjegyet.",
+    "codeHelp": "Segítség a kód beírásához",
     "sendError": "A kódot nem sikerült elküldeni. Próbáld újra.",
     "verifyError": "A kód hibás vagy lejárt. Próbáld újra, vagy kérj új kódot.",
     "providerUnavailable": "Ez a belépési mód most nem elérhető. Folytasd e-mail-címmel.",

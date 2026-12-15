@@ -69,6 +69,19 @@ test("code retries stay inline and a failed course transfer keeps its destinatio
     await page.getByRole("button", { name: "Folytatás e-mail-címmel" }).click();
     const otp = page.locator('input[autocomplete="one-time-code"]');
     await expect(otp).toBeFocused();
+    const help = page.getByRole("button", {
+      name: "Segítség a kód beírásához",
+    });
+    const hint = page.getByRole("dialog", {
+      name: "Segítség a kód beírásához",
+    });
+    const verify = page.getByRole("button", { name: "Kód ellenőrzése" });
+    const initial = await verify.boundingBox();
+    await help.click();
+    await expect(hint).toBeVisible();
+    await expect(hint).toHaveText("Írd be mind a hat számjegyet.");
+    await page.keyboard.press("Escape");
+    await expect(hint).toBeHidden();
     await expect(
       page.getByRole("button", { name: /Újraküldés/ }),
     ).toBeDisabled();
@@ -78,8 +91,11 @@ test("code retries stay inline and a failed course transfer keeps its destinatio
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    await page.getByRole("button", { name: "Kód ellenőrzése" }).click();
+    await verify.click();
     await expect(otp).toHaveAccessibleDescription(/hat számjegyet/);
+    await expect(otp).toHaveAttribute("aria-invalid", "true");
+    await expect(hint).toBeHidden();
+    expect(await verify.boundingBox()).toEqual(initial);
     await page.route(
       "**/api/auth/sign-in/email-otp",
       (route) => route.fulfill({ status: 400, json: { code: "INVALID_OTP" } }),

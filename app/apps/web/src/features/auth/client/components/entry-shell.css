@@ -350,7 +350,22 @@
   box-shadow: 0 0 0 2px #254df128;
 }
 .entry-panel .entry-code-label {
+  display: flex;
+  align-items: center;
   margin-bottom: 4px;
+}
+.entry-code-help {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-block: -5px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--entry-blue);
+}
+.entry-code-help:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: #e9f0ff;
 }
 .entry-panel [data-slot="field"]:has(.cn-input-otp) {
   margin-bottom: 12px;
