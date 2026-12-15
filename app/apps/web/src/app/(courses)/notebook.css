@@ -1153,26 +1153,17 @@ body:has(.engineeringHeader) > footer.wrap {
 .engineeringHeader {
   display: flex;
   align-items: center;
-  gap: 40px;
-  min-height: 70px;
-  border-bottom: 1px solid var(--stroke);
-  box-shadow: 0 1px var(--stroke);
-  clip-path: inset(0 -100vw 0);
+  position: relative;
 }
 .engineeringHeader::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 69px;
-  border-bottom: 1px solid var(--stroke);
-}
-.engineeringHeader .brand {
-  font-size: 34px;
-  font-weight: 745;
-  letter-spacing: -0.072em;
-  line-height: 1;
-  gap: 7px;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--stroke);
+  box-shadow: 0 0 0 100vw var(--stroke);
+  clip-path: inset(0 -100vw);
+  pointer-events: none;
 }
 .engineeringHeader .brand small {
   margin-left: 10px;
@@ -1184,11 +1175,8 @@ body:has(.engineeringHeader) > footer.wrap {
   font-weight: 550;
 }
 .engineeringHeader nav {
-  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 30px;
-  font-size: 16px;
 }
 .engineeringHeader nav a {
   padding: 10px 0;
@@ -1254,42 +1242,24 @@ body:has(.engineeringHeader) > footer.wrap {
   overflow-anchor: none;
   scroll-padding-block: 20px;
 }
-@media (max-width: 980px) {
-  .engineeringHeader {
-    gap: 22px;
-  }
-  .engineeringHeader nav {
-    gap: 16px;
-  }
+@media (min-width: 761px) and (max-width: 980px) {
   .engineeringHeader .brand small {
     display: none;
   }
 }
-@media (max-width: 740px) {
+@media (max-width: 760px) {
   .engineeringHeader {
     flex-wrap: wrap;
-    gap: 2px;
-    min-height: 96px;
-    padding: 12px 0 3px;
-  }
-  .engineeringHeader::before {
-    display: none;
   }
   .engineeringHeader .brand {
-    font-size: 27px;
+    min-height: var(--header-height);
   }
   .engineeringHeader .brand small {
-    display: block;
     font-size: 13px;
     padding-left: 10px;
     margin-left: 4px;
   }
-  .engineeringHeader .brand img {
-    width: 34px;
-    height: auto;
-  }
   .engineeringHeader button {
-    margin-left: auto;
     width: 38px;
     height: 38px;
   }
@@ -1300,6 +1270,8 @@ body:has(.engineeringHeader) > footer.wrap {
     gap: 4px;
     font-size: 14px;
   }
+}
+@media (max-width: 740px) {
   .lessonPlayer[data-engineering="true"] #outline {
     max-height: min(46dvh, calc(100dvh - var(--tools) - 12px));
     margin-bottom: 20px;

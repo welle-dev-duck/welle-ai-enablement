@@ -4,18 +4,8 @@ body:has(.lessonPlayer, .courseOverview) {
   --stroke: #cfd6e2;
   overflow-x: clip;
 }
-body:has(.courseOverview) .wrap {
-  width: min(1240px, 87%);
-}
 body:has(.lessonPlayer, .courseOverview) .account {
   z-index: 8;
-}
-body:has(.lessonPlayer, .courseOverview) .bar nav {
-  margin-left: auto;
-  font-weight: 500;
-}
-body:has(.lessonPlayer, .courseOverview) .account {
-  margin-left: 0;
 }
 body:has(.lessonPlayer, .courseOverview) .account summary {
   background: var(--ink);
@@ -320,21 +310,11 @@ main:has(.courseHero) {
   }
 }
 @media (max-width: 740px) {
-  body:has(.courseOverview) .wrap {
-    width: 90%;
-  }
-  body:has(.lessonPlayer, .courseOverview) .account {
-    margin-left: auto;
-  }
   body:has(.lessonPlayer, .courseOverview) .account summary {
     min-height: 38px;
     gap: 6px;
     font-size: 14px;
     padding: 8px 13px;
-  }
-  body:has(.lessonPlayer, .courseOverview) .bar nav {
-    justify-content: space-between;
-    gap: 10px;
   }
   .courseHero {
     display: block;

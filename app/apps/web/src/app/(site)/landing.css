@@ -16,7 +16,6 @@
   --sky: #dce7ff;
   --paper: #f4f6fa;
   --pad: clamp(72px, 8vw, 145px);
-  --edge: clamp(22px, 6.6vw, 140px);
 }
 * {
   box-sizing: border-box;
@@ -104,10 +103,6 @@ svg {
 .up {
   rotate: -90deg;
 }
-.wrap {
-  width: min(calc(100% - var(--edge) * 2), 1510px);
-  margin-inline: auto;
-}
 .skip {
   position: absolute;
   z-index: 10;
@@ -156,7 +151,6 @@ header,
 .actions,
 .controls,
 .pill,
-.brand,
 .try,
 .down,
 .round,
@@ -172,19 +166,9 @@ header,
   justify-content: space-between;
 }
 header {
-  height: clamp(95px, 7.6vw, 136px);
+  height: var(--header-height);
   position: relative;
   z-index: 5;
-}
-.brand {
-  font-size: clamp(30px, 2.25vw, 40px);
-  font-weight: 740;
-  letter-spacing: -0.071em;
-  gap: 0.22em;
-  line-height: 1;
-}
-.brand img {
-  width: 1.42em;
 }
 nav {
   gap: clamp(24px, 3vw, 60px);
@@ -856,12 +840,6 @@ input[type="range"] {
   }
 }
 @media (max-width: 900px) {
-  :root {
-    --edge: 5vw;
-  }
-  .brand {
-    font-size: 28px;
-  }
   nav {
     gap: 15px;
     font-size: 14px;
@@ -909,11 +887,9 @@ input[type="range"] {
 }
 @media (max-width: 760px) {
   :root {
-    --edge: 6vw;
     --pad: 60px;
   }
   header {
-    height: 78px;
     gap: 16px;
   }
   nav {
@@ -1110,9 +1086,6 @@ input[type="range"] {
 @media (max-width: 390px) {
   header {
     gap: 10px;
-  }
-  .brand {
-    font-size: 25px;
   }
   .contact {
     font-size: 13px;
@@ -1758,9 +1731,6 @@ nav a[aria-current] {
   .contact {
     padding-inline: 1em;
   }
-  header .brand {
-    font-size: 26px;
-  }
 }
 @media (max-width: 900px) {
   .hero .audience {
@@ -1854,9 +1824,6 @@ nav {
     gap: 9px;
     font-size: 13px;
   }
-  header .brand {
-    font-size: 24px;
-  }
   header .contact {
     font-size: 13px;
     gap: 6px;
@@ -1920,9 +1887,6 @@ nav {
   header .contact {
     padding-inline: 1em;
     font-size: 14px;
-  }
-  header .brand {
-    font-size: 24px;
   }
 }
 @media (max-width: 760px) {

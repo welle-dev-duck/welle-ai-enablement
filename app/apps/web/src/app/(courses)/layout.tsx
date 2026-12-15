@@ -10,6 +10,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getSession } from "@/features/auth/server/get-session";
 import { homeUrl, signInUrl } from "@/lib/course-hosts";
 import { Account } from "@/features/courses/actions";
+import "../site-frame.css";
 import "./courses.css";
 import "./academy.css";
 import "./reader.css";

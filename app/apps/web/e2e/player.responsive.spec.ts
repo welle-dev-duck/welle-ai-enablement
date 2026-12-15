@@ -1,7 +1,14 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 import { courses, control, login, headers } from "./course-login";
 
 const home = "http://localhost:4301/";
+
+function horizontalBounds(container: Locator) {
+  return container.evaluate((element) => {
+    const { left, right } = element.getBoundingClientRect();
+    return { left, right };
+  });
+}
 
 test("the course logo returns to the main site", async ({ page }) => {
   const header = page.locator("header.bar");
@@ -27,12 +34,21 @@ test("navigate both licensed courses and return to a stable lesson address", asy
           ? "198.19.190.96"
           : "198.19.190.95",
     });
+    await page.goto(home);
+    const landing = await horizontalBounds(page.locator("header.wrap"));
+    const checkFrame = async () => {
+      for (const selector of ["header.bar .wrap", "main.wrap", "footer.wrap"]) {
+        expect(await horizontalBounds(page.locator(selector))).toEqual(landing);
+      }
+    };
     await page.goto(courses + "/courses");
+    await checkFrame();
     await expect(page.locator(".courseCard .coverArt")).toHaveCount(2);
     await expect(page.locator(".courseHero")).toHaveCount(0);
     for (const slug of ["llm-fundamentals", "ai-engineering-crash-course"]) {
       await page.goto(courses + "/courses/" + slug);
       await expect(page.locator(".columns .checkout")).toBeVisible();
+      await checkFrame();
       await expect(page.locator(".courseHero")).toHaveCount(0);
       if (slug === "llm-fundamentals") {
         await page.getByRole("link", { name: "Belépés a vásárláshoz" }).click();
@@ -41,12 +57,14 @@ test("navigate both licensed courses and return to a stable lesson address", asy
       await page.getByRole("button", { name: "Vásárlás szimulálása" }).click();
       const article = page.getByRole("article");
       await expect(article.locator("figure")).toBeVisible();
+      await checkFrame();
       const first = await article.locator("h1").innerText();
       await page.getByRole("link", { name: "Összes fejezet" }).click();
       await expect(page).toHaveURL(
         courses + "/learn/" + slug + "?view=outline",
       );
       await expect(page.locator(".courseHero")).toBeVisible();
+      await checkFrame();
       await expect(page.locator(".checkout")).toHaveCount(0);
       const search = page.getByRole("searchbox", {
         name: "Keresés a leckékben",
@@ -116,6 +134,9 @@ test("navigate both licensed courses and return to a stable lesson address", asy
       const header = page.locator(
         slug === "llm-fundamentals" ? "header.bar" : ".engineeringHeader",
       );
+      if (slug === "ai-engineering-crash-course") {
+        expect(await horizontalBounds(header)).toEqual(landing);
+      }
       await expect(header.locator(`nav a[href="${home}"]`)).toHaveCount(0);
       await header.getByRole("link", { name: "Welle főoldal" }).click();
       await expect(page).toHaveURL(home);
