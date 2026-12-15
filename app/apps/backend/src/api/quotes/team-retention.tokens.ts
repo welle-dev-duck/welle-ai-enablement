@@ -1,0 +1,1 @@
+export const QUOTES_RETENTION = Symbol('QUOTES_RETENTION');

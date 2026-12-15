@@ -1,0 +1,1 @@
+export const PROJECTS_RETENTION = Symbol('PROJECTS_RETENTION');

@@ -4,6 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "@/features/auth/client/auth-client";
+import { EntryShell } from "@/features/auth/client/components/entry-shell";
 import { NoOrganization } from "@/features/organization/client/components/no-organization";
 import { InvitationResponse } from "@/features/organization/client/components/invitation-response";
 import { invitationPath } from "@/features/organization/shared/invitation";
@@ -42,11 +43,9 @@ export function AppShell({
   if (!organizations?.length) {
     if (invitationId)
       return (
-        <main className="flex flex-1 items-center justify-center p-6">
-          <div className="w-full max-w-md">
-            <InvitationResponse invitationId={invitationId} />
-          </div>
-        </main>
+        <EntryShell>
+          <InvitationResponse key={invitationId} invitationId={invitationId} />
+        </EntryShell>
       );
     return <NoOrganization />;
   }
@@ -70,7 +69,9 @@ export function AppShell({
           </span>
         </header>
         <div className="workspace-canvas min-h-0 flex-1 overflow-auto rounded-t-xl border bg-card md:mb-2 md:mr-2 md:rounded-xl">
-          <div className="workspace-content w-full min-w-0 px-8">{children}</div>
+          <div className="workspace-content w-full min-w-0 px-8">
+            {children}
+          </div>
         </div>
       </SidebarInset>
     </SidebarProvider>

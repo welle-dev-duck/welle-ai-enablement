@@ -1,13 +1,25 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/features/auth/server/get-session";
-import { coursePath, courseOrigin, signInUrl } from "@/lib/course-hosts";
+import {
+  coursePath,
+  adminOrigin,
+  courseOrigin,
+  signInUrl,
+} from "@/lib/course-hosts";
 import { Transfer } from "./transfer";
 export default async function ReturnToCourse({
   searchParams,
 }: {
-  searchParams: Promise<{ to?: string }>;
+  searchParams: Promise<{ to?: string; joined?: string }>;
 }) {
-  const to = coursePath((await searchParams).to);
+  const params = await searchParams;
+  const to = coursePath(params.to);
   if (!(await getSession())) redirect(signInUrl(to));
-  return <Transfer to={to} target={courseOrigin + "/session"} />;
+  return (
+    <Transfer
+      joined={to === "/team" && params.joined === "1"}
+      to={to}
+      target={(to === "/admin" ? adminOrigin : courseOrigin) + "/session"}
+    />
+  );
 }

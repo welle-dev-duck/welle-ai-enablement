@@ -1,4 +1,5 @@
 import { getLocale } from "next-intl/server";
+import "../site-frame.css";
 import "./landing.css";
 
 export const viewport = { themeColor: "#f3f6fa" };

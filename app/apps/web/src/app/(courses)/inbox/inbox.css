@@ -1,0 +1,104 @@
+#inbox {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+#inbox h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  margin-bottom: clamp(22px, 2.4vw, 34px);
+}
+.noticeList,
+.noticeEmpty {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: white;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+}
+.noticeEmpty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 28px;
+}
+.noticeList li + li {
+  border-top: 1px solid var(--stroke);
+}
+.noticeList a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 26px;
+  text-decoration: none;
+}
+.noticeList li:first-child a {
+  border-radius: 19px 19px 0 0;
+}
+.noticeList li:last-child a {
+  border-bottom-left-radius: 19px;
+  border-bottom-right-radius: 19px;
+}
+.noticeIcon {
+  display: grid;
+  place-items: center;
+  background: #edf2ff;
+  color: var(--blue);
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+.noticeText {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 15px;
+}
+.noticeText strong {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.noticeList time {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.noticeArrow {
+  color: #647391;
+}
+.noticeList a:is(:hover, :focus-visible) {
+  background: #f8faff;
+}
+.noticeList a:is(:hover, :focus-visible) :is(strong, .noticeArrow) {
+  color: var(--blue);
+}
+@media (max-width: 760px) {
+  .noticeList a {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 7px 12px;
+    padding: 18px 14px;
+  }
+  .noticeIcon {
+    align-self: start;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .noticeText strong {
+    font-size: 17px;
+  }
+  .noticeText {
+    font-size: 14px;
+  }
+  .noticeList time {
+    grid-column: 2;
+    font-size: 13px;
+  }
+  .noticeArrow {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+}

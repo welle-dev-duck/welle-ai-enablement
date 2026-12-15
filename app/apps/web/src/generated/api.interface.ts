@@ -64,6 +64,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/courses/{course}/assessments/{task}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["AssessmentController_history"];
+    put?: never;
+    post: operations["AssessmentController_submit"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/courses/{course}/lesson": {
     parameters: {
       query?: never;
@@ -75,6 +91,134 @@ export interface paths {
     put?: never;
     post?: never;
     delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/materials/{file}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["LearningController_material"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/playback": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations["LearningController_playback"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/player": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["LearningController_player"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/practice/{task}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["PracticeController_submit"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/practice/{task}/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["PracticeController_read"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/progress": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["LearningController_progress"];
+    put: operations["LearningController_update"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/study/{lesson}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["StudyController_list"];
+    put?: never;
+    post: operations["StudyController_create"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/study/{lesson}/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["StudyController_read"];
+    put: operations["StudyController_update"];
+    post?: never;
+    delete: operations["StudyController_delete"];
     options?: never;
     head?: never;
     patch?: never;
@@ -128,6 +272,54 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/courses/certificates": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["CertificateController_list"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/certificates/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["CertificateController_verify"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/certificates/{id}/pdf": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["CertificateController_download"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/courses/claims/{link}": {
     parameters: {
       query?: never;
@@ -144,6 +336,70 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/courses/joins": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["JoinController_mine"];
+    put?: never;
+    post: operations["JoinController_apply"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/joins/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["JoinController_decide"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/joins/code": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["JoinController_code"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/joins/team": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["JoinController_team"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/courses/library": {
     parameters: {
       query?: never;
@@ -152,6 +408,70 @@ export interface paths {
       cookie?: never;
     };
     get: operations["LicensingController_library"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/library/offers": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["LicensingController_offers"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/notices": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["NoticesController_inbox"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/notices/read": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["NoticesController_markRead"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/notices/status": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["NoticesController_status"];
     put?: never;
     post?: never;
     delete?: never;
@@ -176,6 +496,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/courses/orders/history": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["OrdersController_historyForBuyer"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/courses/orders/personal": {
     parameters: {
       query?: never;
@@ -192,7 +528,55 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/courses/orders/receipt/{requestId}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["OrdersController_receipt"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/orders/requests": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["OrdersController_pending"];
+    put?: never;
+    post: operations["OrdersController_requestSeats"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/courses/orders/team": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["OrdersController_history"];
+    put?: never;
+    post: operations["OrdersController_team"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/ownership/close": {
     parameters: {
       query?: never;
       header?: never;
@@ -201,7 +585,167 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    post: operations["OrdersController_team"];
+    post: operations["OwnershipController_close"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/ownership/transfer": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["OwnershipController_transfer"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/reports": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["ReportingController_list"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/reports/csv": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["ReportingController_download"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/staff": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["StaffController_me"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/staff/access": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["StaffController_access"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/staff/audit": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["StaffController_audit"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/staff/catalog": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["StaffController_offers"];
+    put?: never;
+    post: operations["StaffController_publish"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/staff/grant": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["StaffController_grant"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/staff/lookup": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["StaffController_lookup"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/staff/replace/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["StaffController_replace"];
     delete?: never;
     options?: never;
     head?: never;
@@ -761,6 +1305,56 @@ export interface components {
       archived: boolean;
       version: number;
     };
+    AssessmentDto: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      kind: "diagnostic" | "quiz" | "final";
+      questions: components["schemas"]["AssessmentQuestionDto"][];
+      /** Format: uuid */
+      requestId: string;
+      threshold: number | null;
+      title: string;
+    };
+    AssessmentHistoryDto: {
+      data: components["schemas"]["AssessmentResultDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
+    AssessmentInputDto: {
+      answers: number[];
+      /** Format: uuid */
+      requestId: string;
+      version: number;
+    };
+    AssessmentQuestionDto: {
+      milestone: boolean;
+      options: string[];
+      prompt: string;
+    };
+    AssessmentResultDto: {
+      answers: number[];
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: uuid */
+      id: string;
+      passed: boolean | null;
+      score: number;
+      version: number;
+    };
+    AuditDto: {
+      action: string;
+      actor: string;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: uuid */
+      id: string;
+      outcome: string;
+      target: string;
+    };
+    AuditPageDto: {
+      data: components["schemas"]["AuditDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
     BasisEvidenceResponseDto: {
       id: string;
       lines: components["schemas"]["QuoteLineDto"][];
@@ -768,13 +1362,15 @@ export interface components {
       version: number;
     };
     BatchDto: {
-      /** @enum {string} */
-      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      course: string;
+      /** Format: uuid */
+      courseId: string;
       disabled: boolean;
       link: string;
       orderId: string;
       quantity: number;
       remaining: number;
+      title: string;
     };
     BrandingLogoUploadDto: {
       /** @enum {string} */
@@ -848,17 +1444,74 @@ export interface components {
       /** @enum {string} */
       language: "de" | "en";
     };
+    CertificateDto: {
+      course: string;
+      /** Format: date */
+      date: string;
+      /** Format: uuid */
+      id: string;
+      name: string;
+      ready: boolean;
+      valid: boolean;
+      version: number;
+    };
+    CertificatePageDto: {
+      data: components["schemas"]["CertificateDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
+    CertificateQueryDto: {
+      /**
+       * Format: uuid
+       * @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records.
+       */
+      before?: string;
+      /** Format: uuid */
+      credential?: string;
+      /**
+       * Format: uuid
+       * @description UUIDv7 ID of the final record from the previous page
+       */
+      cursor?: string;
+      /** @default 10 */
+      limit?: number;
+    };
+    CertificateVerificationDto: {
+      course: string;
+      /** Format: date */
+      date: string;
+      name: string;
+      valid: boolean;
+    };
     CheckoutDto: {
-      /** @enum {string} */
-      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      catalogVersion: number;
+      course: string;
+      /**
+       * @default completed
+       * @enum {string}
+       */
+      outcome?: "completed" | "failed" | "canceled";
       /** Format: uuid */
       requestId: string;
     };
+    CheckResultDto: {
+      label: string;
+      passed: boolean;
+    };
+    ClaimDto: {
+      /** Format: uuid */
+      account?: string;
+    };
     ClaimPreviewDto: {
       available: boolean;
-      /** @enum {string} */
-      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      course: string;
+      disabled: boolean;
       owned: boolean;
+      title: string;
+    };
+    CloseTeamDto: {
+      name: string;
+      /** Format: uuid */
+      teamId: string;
     };
     CommercialLineResponseDto: {
       description: string;
@@ -868,18 +1521,43 @@ export interface components {
       unitPrice: number | null;
       vatRate: number;
     };
+    CompletionDto: {
+      /** Format: date-time */
+      completedAt: string;
+      /** Format: uuid */
+      id: string;
+      version: number;
+    };
     CourseAccessDto: {
-      /** @enum {string} */
-      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      course: string;
+    };
+    CourseProgressDto: {
+      completed: number;
+      completion: components["schemas"]["CompletionDto"] | null;
+      requirements: components["schemas"]["RequirementDto"][];
+      started: boolean;
+      total: number;
+      version: number;
     };
     CourseSummaryDto: {
       chapters: string[];
-      description: string;
-      level: string;
-      price: number;
+      contentVersion: number;
       /** @enum {string} */
-      slug: "llm-fundamentals" | "ai-engineering-crash-course";
+      cover: "bird" | "plane";
+      description: string;
+      duration: string;
+      /** Format: uuid */
+      id: string;
+      label: string;
+      language: string;
+      lessonCount: number;
+      level: string;
+      listed: boolean;
+      prerequisite: string;
+      price: number;
+      slug: string;
       title: string;
+      version: number;
     };
     CreateInquiryDto: {
       /** Format: email */
@@ -950,6 +1628,112 @@ export interface components {
       terms: string;
       textColor: string;
     };
+    GrantDto: {
+      /** @enum {string} */
+      courseId:
+        | "01a2771e-2811-78af-a430-f3b95550aeeb"
+        | "01a2771e-2811-7b07-a168-81136ee59e88";
+      reason: string;
+      /** Format: uuid */
+      userId: string;
+    };
+    GuideFrameDto: {
+      explanation: string;
+      percent?: number;
+      screen: string;
+    };
+    InboxDto: {
+      data: components["schemas"]["NoticeDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
+    JoinCodeDto: {
+      /** Format: uuid */
+      code: string;
+    };
+    JoinDecisionDto: {
+      approve: boolean;
+    };
+    JoinDto: {
+      /** Format: date-time */
+      createdAt: string;
+      email: string;
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      status: "pending" | "approved" | "declined";
+      team: string;
+    };
+    JoinInputDto: {
+      /** Format: uuid */
+      code: string;
+    };
+    JoinPageDto: {
+      data: components["schemas"]["JoinDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
+    LessonBlockDto: {
+      emphasis?: string;
+      filename?: string;
+      frames?: components["schemas"]["GuideFrameDto"][];
+      /** @enum {string} */
+      kind:
+        | "heading"
+        | "solution"
+        | "tokens"
+        | "context"
+        | "approval"
+        | "exercise"
+        | "scenario"
+        | "code"
+        | "video"
+        | "prompt"
+        | "download"
+        | "paragraph"
+        | "example"
+        | "diagram"
+        | "question"
+        | "explanation";
+      practice?: components["schemas"]["PracticeDto"];
+      steps?: string[];
+      terms?: components["schemas"]["TermDto"][];
+      text: string;
+      url?: string;
+    };
+    LessonOutlineDto: {
+      added: boolean;
+      chapter: string;
+      /** Format: uuid */
+      chapterId: string;
+      completed: boolean;
+      /** Format: uuid */
+      id: string;
+      title: string;
+    };
+    LibraryEntryDto: {
+      course: string;
+      /** Format: uuid */
+      licenseId: string;
+    };
+    LookupDto: {
+      /**
+       * Format: uuid
+       * @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records.
+       */
+      before?: string;
+      /**
+       * Format: uuid
+       * @description UUIDv7 ID of the final record from the previous page
+       */
+      cursor?: string;
+      /** Format: email */
+      email: string;
+      /** @default 10 */
+      limit?: number;
+    };
+    MaterialQueryDto: {
+      expires: string;
+      signature: string;
+    };
     MemberActivityPageResponseDto: {
       data: components["schemas"]["MemberActivityResponseDto"][];
       pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
@@ -967,14 +1751,38 @@ export interface components {
       projectId: string;
       version: number;
     };
+    NoticeDto: {
+      /** Format: date-time */
+      createdAt: string;
+      detail: string;
+      href: string;
+      /** Format: uuid */
+      id: string;
+      subject: string;
+      unread: boolean;
+    };
+    NoticeStatusDto: {
+      hasUnread: boolean;
+    };
     OrderDto: {
-      /** @enum {string} */
-      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      buyerEmail: string | null;
+      course: string;
+      courseTitle: string | null;
       /** Format: date-time */
       createdAt: string;
       currency: string;
+      /** Format: uuid */
+      fulfillmentId: string | null;
       id: string;
+      /** Format: uuid */
+      personalWorkspaceId: string | null;
       quantity: number;
+      /** Format: uuid */
+      requestId: string;
+      /** @enum {string} */
+      status: "completed" | "failed" | "canceled";
+      teamName: string | null;
+      total: number;
       unitPrice: number;
     };
     OrganizationProfileInputDto: {
@@ -1068,10 +1876,66 @@ export interface components {
     };
     PilotLessonDto: {
       answer: string;
+      /** Format: uuid */
+      chapterId: string;
       example: string;
+      /** Format: uuid */
+      id: string;
       introduction: string;
       question: string;
       title: string;
+    };
+    PlaybackDto: {
+      /** Format: uuid */
+      lesson: string;
+      offset: number;
+      rate: number;
+      voice: string;
+    };
+    PlayerDto: {
+      added: boolean;
+      assessments: components["schemas"]["AssessmentDto"][];
+      blocks: components["schemas"]["LessonBlockDto"][];
+      chapter: string;
+      /** Format: uuid */
+      chapterId: string;
+      completed: boolean;
+      /** Format: uuid */
+      id: string;
+      outline: components["schemas"]["LessonOutlineDto"][];
+      playback: components["schemas"]["PlaybackDto"] | null;
+      position: number;
+      recordings: components["schemas"]["RecordingDto"][];
+      sentences: string[];
+      status: components["schemas"]["RequirementsDto"];
+      title: string;
+      version: number;
+    };
+    PlayerQueryDto: {
+      /** Format: uuid */
+      lesson?: string;
+    };
+    PracticeDto: {
+      /** Format: uuid */
+      id: string;
+      latest?: components["schemas"]["PracticeResultDto"];
+      /** @enum {string} */
+      mode?: "sequence" | "spec";
+      options: string[];
+      version: number;
+    };
+    PracticeInputDto: {
+      choice: number;
+      version: number;
+    };
+    PracticeResultDto: {
+      answer: string;
+      choice: number;
+      /** Format: uuid */
+      id: string;
+      passed: boolean;
+      solution: string;
+      tests: components["schemas"]["CheckResultDto"][];
     };
     PrepareQuoteDto: {
       newProjectName?: string;
@@ -1213,6 +2077,15 @@ export interface components {
       /** @enum {string} */
       outcome: "accept" | "decline";
       reason: string | null;
+    };
+    PublicationDto: {
+      /** @enum {string} */
+      courseId:
+        | "01a2771e-2811-78af-a430-f3b95550aeeb"
+        | "01a2771e-2811-7b07-a168-81136ee59e88";
+      listed: boolean;
+      price: number;
+      version: number;
     };
     PublicationResponseDto: {
       createdAt: string;
@@ -1365,6 +2238,16 @@ export interface components {
       /** @enum {string} */
       status: "draft" | "reviewed" | "prepared" | "published";
     };
+    ReadingDto: {
+      completed: boolean;
+      /** Format: uuid */
+      lesson: string;
+      position: number;
+    };
+    ReadNoticesDto: {
+      /** Format: uuid */
+      ids: string[];
+    };
     RecipientInputDto: {
       address: string;
       /** Format: email */
@@ -1379,6 +2262,76 @@ export interface components {
       name: string;
       phone: string;
       vatId: string;
+    };
+    RecordingDto: {
+      label: string;
+      times: number[];
+      url: string;
+      voice: string;
+    };
+    ReplacedDto: {
+      /** Format: uuid */
+      link: string;
+    };
+    ReportPageDto: {
+      data: components["schemas"]["ReportRowDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+      seats: components["schemas"]["SeatTotalsDto"];
+    };
+    ReportQueryDto: {
+      /**
+       * Format: uuid
+       * @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records.
+       */
+      before?: string;
+      /** Format: uuid */
+      course?: string;
+      /**
+       * Format: uuid
+       * @description UUIDv7 ID of the final record from the previous page
+       */
+      cursor?: string;
+      /** Format: uuid */
+      expectedTeam?: string;
+      /** @default 10 */
+      limit?: number;
+      /** @enum {string} */
+      status?: "new" | "started" | "completed";
+    };
+    ReportRowDto: {
+      /** Format: date-time */
+      completedAt: string | null;
+      course: string;
+      email: string;
+      /** Format: uuid */
+      id: string;
+      /** Format: date-time */
+      lastActivity: string | null;
+      progress: number;
+      /** @enum {string} */
+      status: "new" | "started" | "completed";
+    };
+    RequestSeatsDto: {
+      catalogVersion: number;
+      course: string;
+      quantity: number;
+      /** Format: uuid */
+      requestId: string;
+      /** Format: uuid */
+      teamId: string;
+    };
+    RequirementDto: {
+      exercise: boolean;
+      /** Format: uuid */
+      id: string;
+      satisfied: boolean;
+      threshold?: number;
+      title: string;
+    };
+    RequirementsDto: {
+      completion: components["schemas"]["CompletionDto"] | null;
+      requirements: components["schemas"]["RequirementDto"][];
+      version: number;
     };
     SaveBrandingDto: {
       /** @example #f5f5f5 */
@@ -1410,6 +2363,13 @@ export interface components {
       projectId?: string | null;
       version: number;
     };
+    SavePlaybackDto: {
+      /** Format: uuid */
+      lesson: string;
+      offset: number;
+      rate: number;
+      voice: string;
+    };
     SaveQuoteDto: {
       description: string;
       /** @enum {string} */
@@ -1422,12 +2382,128 @@ export interface components {
       title: string;
       version: number;
     };
-    TeamCheckoutDto: {
+    SaveReadingDto: {
+      complete?: boolean;
+      /** Format: uuid */
+      lesson: string;
+      position: number;
+    };
+    SeatRequestDto: {
+      course: string;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: uuid */
+      id: string;
+      quantity: number;
+    };
+    SeatRequestsPageDto: {
+      data: components["schemas"]["SeatRequestDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
+    SeatTotalsDto: {
+      claimed: number;
+      purchased: number;
+      remaining: number;
+    };
+    StaffAccessDto: {
       /** @enum {string} */
-      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      action: "support" | "super" | "revoke" | "suspend" | "restore";
+      /** Format: uuid */
+      userId: string;
+    };
+    StaffDto: {
+      /** @enum {string} */
+      role: "support" | "super";
+    };
+    StudyEntryDto: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      kind: "note" | "bookmark";
+      position: number;
+      text: string;
+    };
+    StudyLocationDto: {
+      /** Format: uuid */
+      course: string;
+      /** Format: uuid */
+      lesson: string;
+    };
+    StudyPageDto: {
+      data: components["schemas"]["StudyEntryDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
+    StudyTargetDto: {
+      /** Format: uuid */
+      course: string;
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      lesson: string;
+    };
+    SupportAccountDto: {
+      claims: components["schemas"]["SupportClaimDto"][];
+      email: string;
+      id: string;
+      orders: components["schemas"]["SupportOrdersDto"];
+      role: string | null;
+      suspended: boolean;
+      teams: components["schemas"]["SupportTeamDto"][];
+    };
+    SupportClaimDto: {
+      /** Format: date-time */
+      claimedAt: string;
+      course: string;
+      orderId: string | null;
+    };
+    SupportOrderDto: {
+      course: string;
+      /** Format: date-time */
+      createdAt: string;
+      disabled: boolean;
+      id: string;
+      quantity: number;
+      remaining: number | null;
+      status: string;
+      team: string | null;
+      total: number;
+    };
+    SupportOrdersDto: {
+      data: components["schemas"]["SupportOrderDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
+    SupportTeamDto: {
+      id: string;
+      name: string;
+      role: string;
+    };
+    TeamCheckoutDto: {
+      catalogVersion: number;
+      course: string;
+      /**
+       * @default completed
+       * @enum {string}
+       */
+      outcome?: "completed" | "failed" | "canceled";
       quantity: number;
       /** Format: uuid */
       requestId: string;
+      /** Format: uuid */
+      seatRequestId?: string;
+      /** Format: uuid */
+      teamId: string;
+    };
+    TeamOrdersPageDto: {
+      data: components["schemas"]["OrderDto"][];
+      pagination: components["schemas"]["CursorPaginationMetadataResponseDto"];
+    };
+    TermDto: {
+      definition: string;
+      term: string;
+    };
+    TransferDto: {
+      /** Format: uuid */
+      memberId: string;
       /** Format: uuid */
       teamId: string;
     };
@@ -1472,6 +2548,12 @@ export interface components {
     };
     VersionDto: {
       version: number;
+    };
+    WriteStudyDto: {
+      /** @enum {string} */
+      kind: "note" | "bookmark";
+      position: number;
+      text: string;
     };
   };
   responses: never;
@@ -1637,12 +2719,73 @@ export interface operations {
       };
     };
   };
+  AssessmentController_history: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path: {
+        course: string;
+        task: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AssessmentHistoryDto"];
+        };
+      };
+    };
+  };
+  AssessmentController_submit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+        task: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["AssessmentInputDto"];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AssessmentResultDto"];
+        };
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   LicensingController_lesson: {
     parameters: {
       query?: never;
       header?: never;
       path: {
-        course: "llm-fundamentals" | "ai-engineering-crash-course";
+        course: string;
       };
       cookie?: never;
     };
@@ -1655,6 +2798,356 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["PilotLessonDto"];
         };
+      };
+    };
+  };
+  LearningController_material: {
+    parameters: {
+      query: {
+        expires: string;
+        signature: string;
+      };
+      header?: {
+        range?: string;
+      };
+      path: {
+        course: string;
+        file: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "audio/mpeg": string;
+          "text/plain": string;
+          "video/webm": string;
+        };
+      };
+      /** @description Partial content */
+      206: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "audio/mpeg": string;
+          "text/plain": string;
+          "video/webm": string;
+        };
+      };
+    };
+  };
+  LearningController_playback: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SavePlaybackDto"];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlaybackDto"];
+        };
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  LearningController_player: {
+    parameters: {
+      query?: {
+        lesson?: string;
+      };
+      header?: never;
+      path: {
+        course: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlayerDto"];
+        };
+      };
+    };
+  };
+  PracticeController_submit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+        task: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PracticeInputDto"];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PracticeResultDto"];
+        };
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  PracticeController_read: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+        id: string;
+        task: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PracticeResultDto"];
+        };
+      };
+    };
+  };
+  LearningController_progress: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CourseProgressDto"];
+        };
+      };
+    };
+  };
+  LearningController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SaveReadingDto"];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ReadingDto"];
+        };
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  StudyController_list: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path: {
+        course: string;
+        lesson: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StudyPageDto"];
+        };
+      };
+    };
+  };
+  StudyController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+        lesson: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["WriteStudyDto"];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StudyEntryDto"];
+        };
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  StudyController_read: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+        id: string;
+        lesson: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StudyEntryDto"];
+        };
+      };
+    };
+  };
+  StudyController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+        id: string;
+        lesson: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["WriteStudyDto"];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StudyEntryDto"];
+        };
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  StudyController_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: string;
+        id: string;
+        lesson: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
@@ -1729,6 +3222,74 @@ export interface operations {
       };
     };
   };
+  CertificateController_list: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        credential?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CertificatePageDto"];
+        };
+      };
+    };
+  };
+  CertificateController_verify: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CertificateVerificationDto"];
+        };
+      };
+    };
+  };
+  CertificateController_download: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/pdf": string;
+        };
+      };
+    };
+  };
   LicensingController_preview: {
     parameters: {
       query?: never;
@@ -1759,7 +3320,11 @@ export interface operations {
       };
       cookie?: never;
     };
-    requestBody?: never;
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ClaimDto"];
+      };
+    };
     responses: {
       200: {
         headers: {
@@ -1778,6 +3343,142 @@ export interface operations {
       };
     };
   };
+  JoinController_mine: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+        request?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JoinPageDto"];
+        };
+      };
+    };
+  };
+  JoinController_apply: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["JoinInputDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  JoinController_decide: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["JoinDecisionDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  JoinController_code: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JoinCodeDto"];
+        };
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  JoinController_team: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+        request?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JoinPageDto"];
+        };
+      };
+    };
+  };
   LicensingController_library: {
     parameters: {
       query?: never;
@@ -1792,7 +3493,91 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["CourseAccessDto"][];
+          "application/json": components["schemas"]["LibraryEntryDto"][];
+        };
+      };
+    };
+  };
+  LicensingController_offers: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CourseSummaryDto"][];
+        };
+      };
+    };
+  };
+  NoticesController_inbox: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InboxDto"];
+        };
+      };
+    };
+  };
+  NoticesController_markRead: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReadNoticesDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  NoticesController_status: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["NoticeStatusDto"];
         };
       };
     };
@@ -1812,6 +3597,31 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["OrderDto"][];
+        };
+      };
+    };
+  };
+  OrdersController_historyForBuyer: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TeamOrdersPageDto"];
         };
       };
     };
@@ -1844,6 +3654,105 @@ export interface operations {
       };
     };
   };
+  OrdersController_receipt: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        requestId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderDto"];
+        };
+      };
+    };
+  };
+  OrdersController_pending: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SeatRequestsPageDto"];
+        };
+      };
+    };
+  };
+  OrdersController_requestSeats: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RequestSeatsDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  OrdersController_history: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TeamOrdersPageDto"];
+        };
+      };
+    };
+  };
   OrdersController_team: {
     parameters: {
       query?: never;
@@ -1862,6 +3771,319 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  OwnershipController_close: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CloseTeamDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  OwnershipController_transfer: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TransferDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  ReportingController_list: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        course?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        expectedTeam?: string;
+        limit?: number;
+        status?: "new" | "started" | "completed";
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ReportPageDto"];
+        };
+      };
+    };
+  };
+  ReportingController_download: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        course?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        expectedTeam?: string;
+        limit?: number;
+        status?: "new" | "started" | "completed";
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "text/csv": string;
+        };
+      };
+    };
+  };
+  StaffController_me: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StaffDto"];
+        };
+      };
+    };
+  };
+  StaffController_access: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StaffAccessDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  StaffController_audit: {
+    parameters: {
+      query?: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AuditPageDto"];
+        };
+      };
+    };
+  };
+  StaffController_offers: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CourseSummaryDto"][];
+        };
+      };
+    };
+  };
+  StaffController_publish: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PublicationDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  StaffController_grant: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["GrantDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  StaffController_lookup: {
+    parameters: {
+      query: {
+        /** @description UUIDv7 ID of the first record on the current page. Use this to fetch newer records. */
+        before?: string;
+        /** @description UUIDv7 ID of the final record from the previous page */
+        cursor?: string;
+        email: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SupportAccountDto"];
+        };
+      };
+    };
+  };
+  StaffController_replace: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ReplacedDto"];
+        };
       };
       /** @description Rate limit exceeded. Retry after the response delay. */
       429: {

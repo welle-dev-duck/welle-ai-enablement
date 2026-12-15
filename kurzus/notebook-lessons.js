@@ -106,8 +106,8 @@ const notebookLessons={
  },
  10: {
   type: "path", title: "Ki végzi el a munkát?",
-  intro: "Megkérsz egy ügynököt, hogy írja a holnapi teendőket egy fájlba. Kövesd a kérést a mondattól a mentésig.",
-  term: "Ügynök", meaning: "A válaszokat készítő modell és a körülötte dolgozó vezérlőprogram együtt. Az utóbbi angol neve harness.",
+  intro: "Megkérsz egy agentet, hogy írja a holnapi teendőket egy fájlba. Kövesd a kérést a mondattól a mentésig.",
+  term: "Agent", meaning: "A válaszokat készítő modell és a körülötte dolgozó vezérlőprogram együtt. Az utóbbi angol neve harness.",
   states: [
    ["Modell","Kérés › Mentési javaslat","A modell megfogalmazza a listát, és kéri a fájlíró eszköz használatát."],
    ["Vezérlőprogram","Javaslat › Engedély › Írás","A vezérlőprogram ellenőrzi, megengedett-e a művelet, majd meghívja az eszközt."],
@@ -233,7 +233,7 @@ const notebookLessons={
  20: {
   type: "bars", title: "Mit ad vissza a segítő?",
   intro: "Ötven fájlban keresed a kvízek helyét. Nézd meg, mennyi információ jut a fő beszélgetésbe, ha egy külön segítő olvassa végig őket.",
-  term: "Alügynök", meaning: "Külön munkamenetben elvégzett részfeladatot kap. A fő ügynök például csak a megtalált útvonalakat és a következtetést kapja vissza.",
+  term: "Subagent", meaning: "Külön munkamenetben elvégzett részfeladatot kap. A fő agent például csak a megtalált útvonalakat és a következtetést kapja vissza.",
   states: [
    ["Minden itt","A fő ablakban 80 egység","Az egész keresés és minden részlet a fő beszélgetésbe kerül.","80"],
    ["Külön keresés","A fő ablakban 10 egység","A segítő a saját ablakában dolgozik. A munkája továbbra is időbe és külön feldolgozásba kerül.","10"],
@@ -270,7 +270,7 @@ const notebookLessons={
  23: {
   type: "term", title: "Hogyan mutass egy fájlra?",
   intro: "A projektben két hasonló nevű oldal van. Adj egyre pontosabb támpontokat, és figyeld meg, mi marad még nyitott kérdés.",
-  term: "Prompt", meaning: "Az ügynöknek írt kérés. A bemutatóban a @ jel után kiválaszthatsz egy fájlt, hogy egyértelmű legyen, mire gondolsz.",
+  term: "Prompt", meaning: "Az agentnek írt kérés. A bemutatóban a @ jel után kiválaszthatsz egy fájlt, hogy egyértelmű legyen, mire gondolsz.",
   states: [
    ["Általános","Fix the title.~Which page?","Hiányzik az oldal neve, és az sem derül ki, mi legyen az új cím."],
    ["Fájllal","Read @app/home.tsx~Current title: Courses","A kérés már a kezdőoldalra mutat. A Read itt csak megtekintést kér."],
@@ -306,14 +306,14 @@ const notebookLessons={
  },
  26: {
   type: "term", title: "Ki látja az eredményt?",
-  intro: "Ugyanaz a rövid parancs különböző ablakokban is kiírja a hello szót. Nézd meg, hogyan jut el az eredmény az ügynökhöz.",
+  intro: "Ugyanaz a rövid parancs különböző ablakokban is kiírja a hello szót. Nézd meg, hogyan jut el az eredmény az agenthez.",
   term: "Parancsértelmező", meaning: "A beírt utasítást végrehajtó program. A Bash egy ilyen program. A parancs kimenete az a szöveg, amelyet futás után kiír.",
   states: [
-   ["Külön ablak","echo hello~hello","Te látod az eredményt a másik terminálban. Ebben a példában az ügynöknek külön meg kell mutatnod."],
+   ["Külön ablak","echo hello~hello","Te látod az eredményt a másik terminálban. Ebben a példában az agentnek külön meg kell mutatnod."],
    ["Beszélgetésben","! echo hello~hello","A bemutató felületén a felkiáltójel parancsmódot indít. A kimenet a beszélgetésbe is bekerül."],
-   ["Ügynök végzi","Print the word hello.~Tool: echo hello~Result: hello","A program választotta ki a műveletet. Hosszú futásnál azt is tisztázd, mikor és hol nézed meg az eredményt."]
+   ["Agent végzi","Print the word hello.~Tool: echo hello~Result: hello","A program választotta ki a műveletet. Hosszú futásnál azt is tisztázd, mikor és hol nézed meg az eredményt."]
   ],
-  check: ["Mi történik egy külön ablakban kapott üzenettel?","Külön megmutatom a szükséges részét.","Minden más ablak automatikusan megkapja.","Az ügynök csak az elérhetővé tett kimenetből tud dolgozni."],
+  check: ["Mi történik egy külön ablakban kapott üzenettel?","Külön megmutatom a szükséges részét.","Minden más ablak automatikusan megkapja.","Az agent csak az elérhetővé tett kimenetből tud dolgozni."],
   ask: "Ezt a rövid kimenetet kaptam. Magyarázd el magyarul, mi történt, új parancs indítása nélkül."
  },
  27: {
@@ -402,8 +402,8 @@ const notebookLessons={
  },
  34: {
   type: "chat", title: "Mi hiányzik a tervből?",
-  intro: "Az ügynök részletes tervet ír a hozzászólásokhoz, de egy kérdés még nyitott. Keresd meg, hol kellene megállnia.",
-  term: "Plan Mode", meaning: "Tervezési mód. Itt az ügynök megoldási javaslatot állít össze. A felhasználókról hozott döntéseket neked kell ellenőrizned.",
+  intro: "Az agent részletes tervet ír a hozzászólásokhoz, de egy kérdés még nyitott. Keresd meg, hol kellene megállnia.",
+  term: "Plan Mode", meaning: "Tervezési mód. Itt az agent megoldási javaslatot állít össze. A felhasználókról hozott döntéseket neked kell ellenőrizned.",
   states: [
    ["Ötlet","Lehessen hozzászólni a leckéhez.~Készítek egy üzenetmezőt.","A mező helyéről már van elképzelés, a használóiról még nincs."],
    ["Korai terv","Kik írhatnak?~Minden bejelentkezett felhasználó.","Ezt a program feltételezte. Egy fizetős leckénél nagy különbség, hogy valaki belépett vagy meg is vette a kurzust."],
@@ -415,7 +415,7 @@ const notebookLessons={
  35: {
   type: "chat", title: "Mikor megválaszolt egy kérdés?",
   intro: "Olivia beír egy kérdést. Az oktató csak a válaszra váró üzeneteket szeretné látni. Kövesd, mikor tűnhet el a kérdés a várólistáról.",
-  term: "Kifaggatás", meaning: "Az ügynök egyenként tisztázza veled a bizonytalan döntéseket. A /grill-me kérdez, a leckében bemutatott /grill-with-docs a döntések rögzítésében is segít.",
+  term: "Kifaggatás", meaning: "Az agent egyenként tisztázza veled a bizonytalan döntéseket. A /grill-me kérdez, a leckében bemutatott /grill-with-docs a döntések rögzítésében is segít.",
   states: [
    ["Kérdés","Olivia · Hol nyílik meg az adatbázis?~Várólista: 1","A beiratkozott diák kérdése bekerült a sorba. Kell egy jel, amely megmutatja, kapott-e már választ."],
    ["Megtekintés","Oktató · Megnyitottam a kérdést.~Várólista: 1","Attól, hogy az oktató látta, Olivia még nem kapott választ. A két állapotot külön kell kezelni."],
@@ -428,7 +428,7 @@ const notebookLessons={
  36: {
   type: "files", title: "Mit őrizzünk meg rövidítéskor?",
   intro: "Húsz üzenetből kell rövid összefoglalót készíteni. Keress egyetlen elveszett szót, amely megváltoztatná a feladatot.",
-  term: "Tömörítés", meaning: "Az előzmények rövidebb változata kerül az ügynök elé. A részleteket érdemes összevetni a fontos eredeti döntésekkel.",
+  term: "Tömörítés", meaning: "Az előzmények rövidebb változata kerül az agent elé. A részleteket érdemes összevetni a fontos eredeti döntésekkel.",
   states: [
    ["Eredeti","Csak beiratkozott diák írhat.~Az oktató is válaszolhat.~A gomb helyéről később döntünk.","Az első két mondat meghatározza a működést. A gomb helye még nyitott kérdés."],
    ["Hiányos","Diák írhat.~Oktató válaszolhat.","Kimaradt a beiratkozás feltétele. Ez alapján olyan diák is írhatna, aki nem fér hozzá a leckéhez."],
@@ -440,7 +440,7 @@ const notebookLessons={
  37: {
   type: "files", title: "Mit kapjon a következő ember?",
   intro: "Egy kollégád holnap folytatná a munkát, de nem látta a mai beszélgetést. Állíts össze neki önállóan érthető átadást.",
-  term: "Átadás", meaning: "Külön elmenthető leírás, amelyből egy másik ember vagy ügynök megérti a célt, az állapotot és a következő lépést.",
+  term: "Átadás", meaning: "Külön elmenthető leírás, amelyből egy másik ember vagy agent megérti a célt, az állapotot és a következő lépést.",
   states: [
    ["Cél","handoff.md~A diák kérdésére oktató válaszolhat.","A célból kiderül, mit akarunk elérni. Az állapot még hiányzik."],
    ["Állapot","A válasz megjelenik.~Vizsgált fájl: comments.ts~Próba: egy kérdés, egy válasz.","A címzett már tudja, hol kezdje a keresést, és mit ellenőriztél."],
@@ -457,7 +457,7 @@ const notebookLessons={
    ["Folytatás","Pontosítás › Megvalósítás","Ha a friss válaszok még kellenek és van elég hely, maradhatsz ugyanitt."],
    ["Tiszta lap","Más téma › /clear","Ha semmi nem kell a régiből és a munka mentve van, indulhat új beszélgetés."],
    ["Átadás","Új címzett › /handoff","Másik embernek vagy programnak írj önállóan olvasható átadót."],
-   ["Alügynök","Önálló próba › Jelentés","Ha egy részfeladat külön elvégezhető, kérhetsz róla rövid jelentést."],
+   ["Subagent","Önálló próba › Jelentés","Ha egy részfeladat külön elvégezhető, kérhetsz róla rövid jelentést."],
    ["Tömörítés","Kevés hely › /compact","Ha ugyanitt dolgozol tovább és kell az előzmény, őrizd meg a döntéseket rövidebben."]
   ],
   check: ["Egy kollégád veszi át a munkát. Mit adnál neki?","A célt, a kész részt és a következő próbát egy fájlban.","Egy üres beszélgetést.","A kollégának a korábbi információkra is szüksége lesz."],
@@ -481,7 +481,7 @@ const notebookLessons={
   term: "Mutató", meaning: "Rövid eligazítás arról, hogy mikor és hol keress további tudnivalókat. Olyan, mint egy tartalomjegyzékben a fejezet címe és oldalszáma.",
   states: [
    ["Minden előre","Teljes útmutató","A példában 80 helyet elfoglal a részletes leírás. A felirat javításánál erre nem lesz szükség.","80"],
-   ["Rövid utalás","Sémaváltáskor olvasd el a db.md fájlt.","Most csak tíz hely kell. Az ügynök tudja, milyen esetben érdemes tovább olvasni.","10"],
+   ["Rövid utalás","Sémaváltáskor olvasd el a db.md fájlt.","Most csak tíz hely kell. Az agent tudja, milyen esetben érdemes tovább olvasni.","10"],
    ["Adatbázis-munka","Utalás és részletes útmutató","Az új oszlophoz már szükség van a részletekre. Ilyenkor indokolt helyet adni nekik.","90"]
   ],
   check: ["Melyik szabály legyen mindig látható?","Az a rövid feltétel, amely jelzi, mikor kell útmutató.","Az összes ritka eljárás minden részlete.","A rövid jelzés segít megtalálni a részleteket, amikor ténylegesen kellenek."],
@@ -489,7 +489,7 @@ const notebookLessons={
  },
  41: {
   type: "files", title: "Útjelző az új mezőhöz",
-  intro: "A kurzushoz új ajánlószöveg kerül. Az ügynöknek észre kell vennie, hogy az új szövegnek az adatbázisban is hely kell.",
+  intro: "A kurzushoz új ajánlószöveg kerül. Az agentnek észre kell vennie, hogy az új szövegnek az adatbázisban is hely kell.",
   term: "Projektútmutató", meaning: "A csapat rövid közös eligazítása. Egy bejegyzése megadhatja a változást és a hozzá tartozó útmutató helyét.",
   states: [
    ["Kérés","courses~+ salesCopy","A salesCopy az ajánlószöveg mezője. Új oszlop készül, így változik a táblázat terve."],
@@ -506,7 +506,7 @@ const notebookLessons={
   states: [
    ["Név","db-change~Adatbázis módosítása","A név azonosítja az eljárást. Még nem derült ki, mikor kell elővenni."],
    ["Leírás","description~Új oszlop vagy mezőátnevezés esetén.","Ebből már felismerhető, mely kéréshez illik. Egy gomb színe nem tartozik ide."],
-   ["Megnyitás","db-change/SKILL.md~1. Terv ellenőrzése~2. Adatmódosítás próbája","Az ügynök a feladat alapján választhat, vagy te kérheted név szerint, ha az eszköz támogatja."]
+   ["Megnyitás","db-change/SKILL.md~1. Terv ellenőrzése~2. Adatmódosítás próbája","Az agent a feladat alapján választhat, vagy te kérheted név szerint, ha az eszköz támogatja."]
   ],
   check: ["Melyik leírás segít jól választani?","Mezőátnevezéskor ellenőrizd a korábbi adatokat.","Használd, ha hasznos.","A konkrét helyzetből felismerhető a megfelelő alkalom."],
   ask: "Írj rövid leírást a skillhez egy olyan példával, amikor használni kell, és eggyel, amikor felesleges."
@@ -563,7 +563,7 @@ const notebookLessons={
  47: {
   type: "files", title: "Rövidebb, mégis használható?",
   intro: "Egy új kolléga egy hibaüzenetet kap. Nézd meg, mely sorok segítenék ténylegesen a megoldásban, majd válogass a mintában.",
-  term: "AGENTS.md", meaning: "A projektben dolgozó ügynökök rövid útmutatója. Akkor jó, ha a helyi szokásokat és a máshonnan nehezen kideríthető lépéseket tartalmazza.",
+  term: "AGENTS.md", meaning: "A projektben dolgozó agentek rövid útmutatója. Akkor jó, ha a helyi szokásokat és a máshonnan nehezen kideríthető lépéseket tartalmazza.",
   states: [
    ["Kiindulás","Indítási parancs~Formázás~401-es hiba megoldása","Az első két információ a projekt beállításaiból is elérhető. A hibánál szükséges helyi lépés könnyen elveszhet."],
    ["Rövidítés","401 › Válassz mintafelhasználót~Hiányzó típusok › typecheck","A 401 itt azt jelzi, hogy hiányzik a belépett felhasználó. Ez a konkrét teendő sok keresést takaríthat meg."],
@@ -574,7 +574,7 @@ const notebookLessons={
  },
  48: {
   type: "files", title: "Emlék vagy közös szabály?",
-  intro: "Az ügynök korábban megjegyezte a régi tesztparancsot. A csapat azóta másikat használ. Hasonlítsd össze a két forrást.",
+  intro: "Az agent korábban megjegyezte a régi tesztparancsot. A csapat azóta másikat használ. Hasonlítsd össze a két forrást.",
   term: "Automatikus memória", meaning: "Az eszköz által későbbi munkához rögzített feljegyzés. Egy korábbi megfigyelés idővel elavulhat.",
   states: [
    ["Régi emlék","MEMORY.md~Tests: npm run old-test","Ebből az derül ki, mit használt korábban a segítő. Még nem tudjuk, mi működik ma."],
@@ -671,9 +671,9 @@ const notebookLessons={
   ask: "Vesd össze az új igényt a kész részekkel. Jelöld meg, mi marad, mi szorul átírásra és mi várhat."
  },
  56: {
-  type: "term", title: "Mikor állhat meg az ügynök?",
+  type: "term", title: "Mikor állhat meg az agent?",
   intro: "Egy hosszú feladatnál már indulás előtt érdemes meghatározni a célt és azt, miből derül ki, hogy elkészült.",
-  term: "/goal", meaning: "A leckében bemutatott parancs egy elérendő célt ad az ügynöknek. Nagy munkánál a köztes ellenőrzéseket neked kell megtervezned.",
+  term: "/goal", meaning: "A leckében bemutatott parancs egy elérendő célt ad az agentnek. Nagy munkánál a köztes ellenőrzéseket neked kell megtervezned.",
   states: [
    ["Túl tág cél","/goal Improve analytics","A javítsd a statisztikát kérésből nem derül ki, mikor lehet megállni."],
    ["Mérhető cél","/goal Show an empty view for new instructors","Már tudod, melyik felhasználót válaszd és mit várj. A meglévő oktató nézetét is ellenőrizd."],

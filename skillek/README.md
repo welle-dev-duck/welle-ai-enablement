@@ -10,7 +10,7 @@ A [kurzus](../engineering/README.md) Matt Pocock eredeti, MIT-licencű skilljeiv
 
 `setup-matt-pocock-skills` → `wayfinder` (ha szükséges) → `grill-with-docs` → `to-spec` → `to-tickets` → `implement` → `code-review`
 
-A [grill-with-docs](../engineering/skillek/README.md#mit-ad-hozzá-a-grill-with-docs) példákon keresztül pontosítja a bizonytalan fogalmakat. Az ügynök összeveti a válaszaidat a kóddal, frissíti a fogalomtárat, és indokolt esetben javasolja egy fontos döntés hátterének rögzítését.
+A [grill-with-docs](../engineering/skillek/README.md#mit-ad-hozzá-a-grill-with-docs) példákon keresztül pontosítja a bizonytalan fogalmakat. Az agent összeveti a válaszaidat a kóddal, frissíti a fogalomtárat, és indokolt esetben javasolja egy fontos döntés hátterének rögzítését.
 
 A skillek díjmentesen elérhetők. A Welle a saját magyar tananyagát, példaprojektjét és vizsgafeladatait értékesíti.
 
@@ -31,4 +31,4 @@ A P-szám egy kártya azonosítója. A használati sorrendet az [oktatói időre
 
 ## Külső függőségek
 
-A grill-me a [grilling](../engineering/skillek/mattpocock/skills/productivity/grilling/SKILL.md) skillt használja. Az eredeti fájlok a [rögzített verzióból](https://github.com/mattpocock/skills/tree/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e) származnak, [MIT-licenccel](forrasok/mattpocock/LICENSE). A résztvevői ZIP-ben mindkét szükséges mappa szerepel. Az Engineering további függőségeit a [kurzus útmutatója](../engineering/skillek/README.md) sorolja fel. A külső skill használata önmagában nem jelent engedélyt más ügyféladatok, külső eszközök vagy további ügynökök használatára.
+A grill-me a [grilling](../engineering/skillek/mattpocock/skills/productivity/grilling/SKILL.md) skillt használja. Az eredeti fájlok a [rögzített verzióból](https://github.com/mattpocock/skills/tree/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e) származnak, [MIT-licenccel](forrasok/mattpocock/LICENSE). A résztvevői ZIP-ben mindkét szükséges mappa szerepel. Az Engineering további függőségeit a [kurzus útmutatója](../engineering/skillek/README.md) sorolja fel. A külső skill használata önmagában nem jelent engedélyt más ügyféladatok, külső eszközök vagy további agentek használatára.

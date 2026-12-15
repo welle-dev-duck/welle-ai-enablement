@@ -44,7 +44,7 @@ all('dialog').forEach(box => {
 const skillUse = {
   setup: 'Beállítod a projekt környezetét, a dokumentáció és a feladatok helyét. A letöltött útmutatóban találod a teljes parancsot.',
   wayfinder: 'Ha még nyitott a feladat, feltérképezed a lehetőségeket, majd kiválasztod az első vizsgálandó kérdést.',
-  'grill-with-docs': 'Az ügynök konkrét példákkal kérdez vissza, és összeveti a válaszaidat a kóddal. Ha két kérés érkezik, az mindig két rendelés? A tisztázott fogalmakat a projekt szótárába írja. Egy nehezen visszafordítható döntésnél külön feljegyzést is javasolhat arról, miért ezt a megoldást választottátok.',
+  'grill-with-docs': 'Az agent konkrét példákkal kérdez vissza, és összeveti a válaszaidat a kóddal. Ha két kérés érkezik, az mindig két rendelés? A tisztázott fogalmakat a projekt szótárába írja. Egy nehezen visszafordítható döntésnél külön feljegyzést is javasolhat arról, miért ezt a megoldást választottátok.',
   'to-spec': 'A megbeszélt követelményekből példákkal és ellenpéldákkal ellenőrizhető specifikációt készítesz.',
   'to-tickets': 'A specifikációból kis, külön tesztelhető feladatokat készítesz, a függőségek sorrendjében.',
   implement: 'A kiválasztott feladathoz előbb tesztet, majd a tesztet teljesítő módosítást készítesz az AI-val.',

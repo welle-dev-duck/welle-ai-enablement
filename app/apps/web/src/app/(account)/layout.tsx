@@ -3,6 +3,10 @@ import { BrowserNavigation } from "@/providers/browser-navigation";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "../site-frame.css";
+import "@/features/auth/client/components/entry-shell.css";
+import { EntryHomeProvider } from "@/features/auth/client/components/entry-shell";
+import { homeUrl } from "@/lib/course-hosts";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 import { appName } from "@/lib/app-identity";
@@ -43,7 +47,7 @@ export default async function RootLayout({
         <NuqsAdapter>
           <BrowserNavigation>
             <NextIntlClientProvider>
-              {children}
+              <EntryHomeProvider url={homeUrl}>{children}</EntryHomeProvider>
               <Toaster />
             </NextIntlClientProvider>
           </BrowserNavigation>

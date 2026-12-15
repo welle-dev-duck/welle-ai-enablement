@@ -101,8 +101,8 @@
 .nbProcess b{color:var(--ink);font-size:1.12em}
 /* Miniature browser with the Cadence landing page */
 .nbText .nbSite{padding:5%;background:#c9d8fa}
-.nbSite .macShell{border-color:#fff;background:#0d1832;font-family:Albert,Arial,sans-serif}
-.nbSite .macBar{background:#eef1f7}
+.nbSite .macShell{border-color:#fff;background:#eef1f7;font-family:Albert,Arial,sans-serif}
+.nbSite .macBar{background:transparent}
 .nbSite .macBar span{width:49%;text-align:center;background:#fff;color:#3e4555;border-radius:6px;padding:.2em 0;font-weight:500}
 .nbWeb{background:#0d1832;letter-spacing:-.02em}
 .nbWebMenu{display:flex;align-items:center;font-size:clamp(10px,2.1cqi,16px);padding:2.5cqi 5cqi;border-bottom:1px solid #ffffff36}

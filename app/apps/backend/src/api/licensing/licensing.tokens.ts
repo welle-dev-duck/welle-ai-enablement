@@ -1,0 +1,2 @@
+export const COURSE_FULFILLMENT = Symbol('COURSE_FULFILLMENT');
+export const COURSE_LICENSES = Symbol('COURSE_LICENSES');

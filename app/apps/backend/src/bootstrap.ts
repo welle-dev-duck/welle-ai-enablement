@@ -1,4 +1,4 @@
-import { pilotEnabled, webOrigins } from './config/web-origins.js';
+import { pilotEnabled, trustedOrigins } from './config/web-origins.js';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
@@ -22,12 +22,7 @@ export async function startApplication() {
     },
   );
   app.enableCsrfProtection({
-    trustedOrigins: [
-      ...webOrigins(app.get(ConfigService)),
-      ...(app.get(ConfigService).get<string>('APPLE_CLIENT_ID')
-        ? ['https://appleid.apple.com']
-        : []),
-    ],
+    trustedOrigins: trustedOrigins(app.get(ConfigService)),
   });
   app.useGlobalPipes(
     new ValidationPipe({

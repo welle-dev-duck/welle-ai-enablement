@@ -42,8 +42,10 @@ export function NavigationBoundary({ children }: { children: ReactNode }) {
   );
   const [saving, setSaving] = useState(false);
   const [recoverable, setRecoverable] = useState(true);
+  const [canSave, setCanSave] = useState(true);
   const register = useCallback((value: NavigationBlocker) => {
     blocker.current = value;
+    setCanSave(Boolean(value.save));
     setRecoverable(value.recoverable ?? true);
     return () => {
       if (blocker.current === value) blocker.current = null;
@@ -99,18 +101,25 @@ export function NavigationBoundary({ children }: { children: ReactNode }) {
             <DialogTitle>{t("unsavedTitle")}</DialogTitle>
             <DialogDescription>
               {t(
-                recoverable
-                  ? "unsavedDescription"
-                  : "unsavedSettingsDescription",
+                !canSave
+                  ? "unfinishedVerification"
+                  : recoverable
+                    ? "unsavedDescription"
+                    : "unsavedSettingsDescription",
               )}
             </DialogDescription>
           </DialogHeader>
           <Button
             disabled={saving}
             onClick={async () => {
+              if (!canSave) {
+                setPending(null);
+                routerGuard.reject();
+                return;
+              }
               setSaving(true);
               try {
-                if (await blocker.current?.save()) {
+                if (await blocker.current?.save?.()) {
                   await leave();
                 }
               } finally {
@@ -118,7 +127,7 @@ export function NavigationBoundary({ children }: { children: ReactNode }) {
               }
             }}
           >
-            {t("saveAndLeave")}
+            {t(canSave ? "saveAndLeave" : "stay")}
           </Button>
           <Button
             variant="outline"

@@ -32,6 +32,24 @@ describe('Passwordless account HTTP journey', () => {
     await database?.close();
   });
 
+  it('bounds shared session transfers in short bursts and accepts a pending transfer after recovery', async () => {
+    const target = request(application.app.getHttpServer());
+    const verify = (token: string) =>
+      target
+        .post('/api/auth/one-time-token/verify')
+        .set('Origin', TestSettings.WEB_ORIGIN)
+        .set('X-Forwarded-For', '198.23.9.3')
+        .send({ token });
+    const issue = async () =>
+      (await owner.get('/api/auth/one-time-token/generate').expect(200)).body
+        .token as string;
+    for (let i = 0; i < 10; i++) await verify(await issue()).expect(200);
+    const pending = await issue();
+    await verify(pending).expect(429);
+    await new Promise((resolve) => setTimeout(resolve, 6200));
+    await verify(pending).expect(200);
+  });
+
   it('disables password registration, login, reset and changes', async () => {
     for (const path of [
       '/sign-in/email',
@@ -89,6 +107,33 @@ describe('Passwordless account HTTP journey', () => {
     expect(
       (await fresh.get('/api/auth/get-session').expect(200)).body.user.email,
     ).toBe(email);
+  });
+
+  it('keeps the original login when the replacement belongs to another account', async () => {
+    const newEmail = fixture.member.email;
+    await owner
+      .post('/api/auth/email-otp/send-verification-otp')
+      .send({ email: fixture.owner.email, type: 'email-verification' })
+      .expect(200);
+    await owner
+      .post('/api/auth/email-otp/request-email-change')
+      .send({
+        newEmail,
+        otp: await emailCode(application, fixture.owner.email),
+      })
+      .expect(200);
+    // The request conceals whether the address exists, but sends no code.
+    await application.flushJobs();
+    expect(application.emails.some((mail) => mail.to === newEmail)).toBe(false);
+    await owner
+      .post('/api/auth/email-otp/change-email')
+      .send({ newEmail, otp: '000000' })
+      .expect(400);
+    await owner.post('/api/auth/sign-out').send({}).expect(200);
+    await signInWithOtp(owner, fixture.owner.email, application);
+    expect(
+      (await owner.get('/api/auth/get-session').expect(200)).body.user,
+    ).toMatchObject({ id: fixture.owner.id, email: fixture.owner.email });
   });
 
   it('creates a verified user from the same OTP sign-in endpoint and consumes the code only once', async () => {

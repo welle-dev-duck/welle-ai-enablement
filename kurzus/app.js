@@ -2,7 +2,7 @@
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q))
 const main=$('main'), dialog=$('dialog')
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const modules=['Mielőtt elkezdjük','Alapfogalmak','Ismerkedés a Claude Code-dal','Alapok','Az ügynök irányítása','Megvalósítás és átadás']
+const modules=['Mielőtt elkezdjük','Alapfogalmak','Ismerkedés a Claude Code-dal','Alapok','Az agent irányítása','Megvalósítás és átadás']
 const begin=[1,10,21,28,40,49,62], mod=id=>begin.findIndex(x=>x>id)-1
 const pad=x=>String(x).padStart(2,'0')
 const required=[29,31,32,33,35,41,43,47,51,52,53,58,61]
@@ -66,7 +66,7 @@ function home(overview=false){
  ${overview?'':`<section class="hero"><div>
  <div class="eyebrow">Welle Engineering &nbsp; / &nbsp; Interaktív kurzus</div>
  <h1>Fejlesztés<br><em>AI-val.</em></h1>
- <p>Fejleszd a Cadence kurzusplatformot egy AI-ügynökkel. A csillagos értékeléstől az oktatói statisztikákig végigköveted, hogyan lesz egy ötletből tesztelt funkció.</p>
+ <p>Fejleszd a Cadence kurzusplatformot egy AI-agenttel. A csillagos értékeléstől az oktatói statisztikákig végigköveted, hogyan lesz egy ötletből tesztelt funkció.</p>
  <div class="actions">${!resume&&!state.last&&!tested(0)&&!state.exams[1].length?anchor('exam/0',state.exams[0].length?'Előmérés folytatása':'Előmérés')+anchor('lesson/1','Első lecke','link'):(resume?anchor('quiz/'+resume,'Folytatás · '+resume+'. fejezet kvíze'):anchor('lesson/'+last,state.last?'Folytatás · '+pad(last)+'. lecke':'Első lecke'))+anchor(tested(0)||state.exams[1].length?'results':'exam/0',tested(0)||state.exams[1].length?'Eredményeim':'Előmérés','link')}<a class="link" href="#notes">Képes jegyzetek</a></div>
  </div><div class="art"><svg viewBox="0 0 600 380" aria-hidden="true"><path d="M8 334H155Q180 334 180 309V247Q180 222 205 222H350Q375 222 375 197V115Q375 90 400 90H680"/><circle cx="8" cy="334" r="6"/><circle cx="180" cy="268" r="6"/></svg><img alt="" src="../landing/assets/plane.webp"></div></section>`}
  <div class="outline${overview?' overview':''}"><section><div class="row">${overview?'<h1>Összes fejezet</h1>':'<h2>Tanmenet</h2>'}<span class="muted">6 fejezet · 61 lecke</span></div>
@@ -121,8 +121,7 @@ function connectPlayer(f){
  follow.checked=state.follow!==false
  const smaller=$('#fontDown'),larger=$('#fontUp'),resetSize=$('#fontSize')
  function applySize(){
-  const normal=Math.max(18,Math.min(28,2*Math.round(innerWidth*.0165/2)))
-  const size=Number.isInteger(state.slideFont)?Math.max(14,Math.min(48,state.slideFont)):normal
+  const size=Number.isInteger(state.slideFont)?Math.max(14,Math.min(48,state.slideFont)):18
   pane.style.setProperty('--slide-font',size+'px')
   resetSize.textContent=size+' px'
   resetSize.setAttribute('aria-label','Betűméret '+size+' képpont. Alapméret visszaállítása')
@@ -271,7 +270,6 @@ function connectPlayer(f){
   if(!pane.isConnected)return
   measureBars()
   if(!presenting())return
-  applySize()
   if(old>=0&&follow.checked)sync(true)
  })
  for(const el of [toolbar,dock,pane])playerResize.observe(el,{box:'border-box'})

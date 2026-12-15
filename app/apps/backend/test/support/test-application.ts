@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { ConfigService } from '@nestjs/config';
-import { webOrigins } from '../../src/config/web-origins.js';
+import { trustedOrigins } from '../../src/config/web-origins.js';
 import { parseQuery } from '../../src/common/utils/parse-query.js';
 import { ValidationPipe } from '@nestjs/common';
 import { NodeAdapter } from '@nestjs/platform-node';
@@ -57,7 +57,7 @@ export async function createTestApplication(database: TestDatabase) {
     { bodyParser: false },
   );
   app.enableCsrfProtection({
-    trustedOrigins: webOrigins(app.get(ConfigService)),
+    trustedOrigins: trustedOrigins(app.get(ConfigService)),
   });
   app.useGlobalPipes(
     new ValidationPipe({
@@ -71,6 +71,12 @@ export async function createTestApplication(database: TestDatabase) {
     app,
     emails,
     database,
+    async importCatalog(input: unknown) {
+      const { CatalogService } = await production(
+        'api/catalog/services/catalog.service.js',
+      );
+      return app.get(CatalogService).synchronize(input);
+    },
     async flushJobs(kind?: string) {
       const deadline = Date.now() + 15000;
       while (Date.now() < deadline) {

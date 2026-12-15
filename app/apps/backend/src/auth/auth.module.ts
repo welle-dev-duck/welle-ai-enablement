@@ -1,11 +1,29 @@
+import { NoticesModule } from '../api/notices/notices.module.js';
+import { InvitationsModule } from './invitations.module.js';
+import { InvitationService } from './services/invitation.service.js';
+import { OwnershipController } from './controllers/ownership.controller.js';
+import { MembershipService } from './services/membership.service.js';
+import { DatabaseModule } from '../database/database.module.js';
+import { JoinController } from './controllers/join.controller.js';
+
+import { JoinService } from './services/join.service.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { getDrizzleToken } from '@nestjs/drizzle';
 import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { APIError } from 'better-auth/api';
-import { pilotEnabled, webOrigins } from '../config/web-origins.js';
+import {
+  APIError,
+  createAuthMiddleware,
+  getSessionFromCtx,
+} from 'better-auth/api';
+import {
+  authBaseUrl,
+  pilotEnabled,
+  signInOrigin,
+  trustedOrigins,
+} from '../config/web-origins.js';
 import {
   admin,
   emailOTP,
@@ -61,31 +79,39 @@ import {
 } from './types/email-otp.types.js';
 
 @Module({
+  controllers: [OwnershipController, JoinController],
   imports: [
+    NoticesModule,
+    DatabaseModule,
     AuthPersistenceModule,
     BetterAuthModule.forRootAsync({
       imports: [
         AuthPersistenceModule,
         AuthHooksModule,
         ConfigModule,
+        InvitationsModule,
         NotificationsModule,
         RateLimitStorageModule,
       ],
       inject: [
         getDrizzleToken(),
         ConfigService,
+        InvitationService,
         EMAIL_NOTIFIER,
         SharedRateLimitService,
         AuthAccessRepository,
+        MembershipService,
       ],
       useFactory: (
         database: NodePgDatabase<typeof schema>,
         config: ConfigService,
+        invitations: InvitationService,
         emailNotifications: EmailNotifier,
         rateLimit: SharedRateLimitService,
         access: AuthAccessRepository,
+        membership: MembershipService,
       ) => {
-        const webUrl = config.getOrThrow<string>('WEB_URL');
+        const invitationOrigin = signInOrigin(config);
         const activity = async (
           organizationId: string,
           userId: string,
@@ -118,13 +144,8 @@ import {
                 ),
               },
             },
-            baseURL: config.getOrThrow<string>('AUTH_BASE_URL'),
-            trustedOrigins: [
-              ...webOrigins(config),
-              ...(config.get<string>('APPLE_CLIENT_ID')
-                ? ['https://appleid.apple.com']
-                : []),
-            ],
+            baseURL: authBaseUrl(config),
+            trustedOrigins: trustedOrigins(config),
             disabledPaths: [...RetiredPasswordPaths],
             socialProviders: {
               ...(config.get<string>('GOOGLE_CLIENT_ID') &&
@@ -152,17 +173,105 @@ import {
             },
             session: {
               cookieCache: {
-                enabled: true,
+                enabled: !pilotEnabled(config),
                 maxAge: 60,
               },
             },
             databaseHooks: {},
+            hooks: {
+              before: createAuthMiddleware(async (ctx) => {
+                const accept = ctx.path === '/organization/accept-invitation';
+                const change = ctx.path === '/organization/update-member-role';
+                const leave = ctx.path === '/organization/leave';
+                const remove = ctx.path === '/organization/remove-member';
+                if (
+                  ctx.path !== '/organization/invite-member' &&
+                  !(
+                    pilotEnabled(config) &&
+                    (leave || remove || change || accept)
+                  )
+                )
+                  return;
+                if (!ctx.body || (leave && !ctx.body.organizationId))
+                  throw new APIError('BAD_REQUEST');
+                const current = await getSessionFromCtx(ctx, {
+                  disableCookieCache: true,
+                });
+                if (!current) throw new APIError('UNAUTHORIZED');
+                if (accept)
+                  return ctx.json(
+                    await invitations.accept(
+                      ctx.body.invitationId,
+                      current.user.id,
+                      current.session.id,
+                    ),
+                  );
+                const org = current.session.activeOrganizationId;
+                if (
+                  !org ||
+                  (ctx.body.organizationId &&
+                    org !== ctx.body.organizationId) ||
+                  ctx.body.resend
+                )
+                  throw new APIError('FORBIDDEN');
+                if (change) {
+                  const updated = await membership.setRole(
+                    org,
+                    current.user.id,
+                    current.session.id,
+                    ctx.body.memberId,
+                    ctx.body.role,
+                  );
+                  return ctx.json(updated);
+                }
+                if (leave || remove) {
+                  const reference = ctx.body.memberIdOrEmail;
+                  if (remove && (typeof reference !== 'string' || !reference))
+                    throw new APIError('BAD_REQUEST');
+                  const departed = await membership.depart(
+                    org,
+                    current.user.id,
+                    current.session.id,
+                    leave ? undefined : reference,
+                  );
+                  return ctx.json(leave ? departed : { member: departed });
+                }
+                if (pilotEnabled(config))
+                  return ctx.json(
+                    await invitations.create(
+                      org,
+                      current.user.id,
+                      current.session.id,
+                      ctx.body.email,
+                      ctx.body.role,
+                    ),
+                  );
+                const actor = await access.membership(
+                  org,
+                  current.user.id,
+                  current.session.id,
+                );
+                if (
+                  !actor ||
+                  !(
+                    (ctx.body.role === OrgRole.MEMBER &&
+                      (actor.role === OrgRole.OWNER ||
+                        actor.role === OrgRole.ADMIN)) ||
+                    (ctx.body.role === OrgRole.ADMIN &&
+                      actor.role === OrgRole.OWNER)
+                  )
+                )
+                  throw new APIError('FORBIDDEN');
+              }),
+            },
             rateLimit: {
               enabled: true,
               customStorage: rateLimit.auth,
               ...BetterAuthRateLimitPolicy.DEFAULT,
               customRules: {
                 '/get-session': BetterAuthRateLimitPolicy.SESSION_READ,
+                '/one-time-token/verify':
+                  BetterAuthRateLimitPolicy.SESSION_TRANSFER,
                 '/sign-in/email-otp': BetterAuthRateLimitPolicy.SIGN_IN,
                 '/email-otp/send-verification-otp':
                   BetterAuthRateLimitPolicy.EMAIL_DELIVERY,
@@ -207,7 +316,17 @@ import {
               organization({
                 schema: organizationCountrySchema,
                 // Organization routes do not run additional-field input validators.
+                requireEmailVerificationOnInvitation: true,
                 organizationHooks: {
+                  beforeAcceptInvitation: async ({ invitation, user }) => {
+                    if (
+                      !(await access.verifiedRecipient(
+                        user.id,
+                        invitation.email,
+                      ))
+                    )
+                      throw new APIError('FORBIDDEN');
+                  },
                   afterCreateOrganization: async ({
                     organization,
                     member,
@@ -321,11 +440,14 @@ import {
                 },
                 async sendInvitationEmail(data) {
                   const messages = await emailMessages(data.email);
-                  await emailNotifications.send({
+                  const href = invitationOrigin + '/auth/invitation/' + data.id;
+                  const mail = {
                     to: data.email,
-                    subject: `${messages.inviteSubject}: ${data.organization.name}`,
-                    text: `${messages.inviteText} ${webUrl}/auth/invitation/${data.id}`,
-                  });
+                    subject:
+                      messages.inviteSubject + ': ' + data.organization.name,
+                    text: messages.inviteText + ' ' + href,
+                  };
+                  await emailNotifications.send(mail);
                 },
                 creatorRole: OrgRole.OWNER,
                 disableOrganizationDeletion: true,
@@ -342,6 +464,7 @@ import {
     }),
   ],
   providers: [
+    JoinService,
     ActiveOrganizationGuard,
     OrganizationIdentitiesRepository,
     { provide: AUTH_ACCESS, useExisting: AuthAccessRepository },

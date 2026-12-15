@@ -1,0 +1,1 @@
+export const LEARNING_SUMMARIES = Symbol('LEARNING_SUMMARIES');

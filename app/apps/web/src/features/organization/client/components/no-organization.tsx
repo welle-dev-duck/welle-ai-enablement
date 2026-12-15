@@ -12,13 +12,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
 import {
   Field,
   FieldError,
@@ -53,48 +47,61 @@ export function NoOrganization() {
       );
     },
   });
+  const [creating, setCreating] = useState(false);
+  const choices = invitations.data ?? [];
   return (
-    <EntryShell showLanguage={false}>
-      <div className="flex flex-col gap-8">
-        {Boolean(invitations.data?.length) && (
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                {t("app.features.organization.no-organization.joinTeam")}
-              </CardTitle>
-              <CardDescription>
-                {t(
-                  "app.features.organization.no-organization.alreadyHaveInvitationJoin",
-                )}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {invitations.data?.map((invitation) => (
-                <Button
-                  key={invitation.id}
-                  variant="outline"
-                  className="w-full"
-                  nativeButton={false}
-                  render={<Link href={`/auth/invitation/${invitation.id}`} />}
-                >
-                  {invitation.organizationName}
-                </Button>
-              ))}
-            </CardContent>
-          </Card>
-        )}
-        <Card>
-          <CardHeader className="text-center">
-            <CardTitle>
-              {t("app.common.interface.createOrganization")}
-            </CardTitle>
-            <CardDescription>{t("authFlow.organizationIntro")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <CreateOrganizationForm />
-          </CardContent>
-        </Card>
-      </div>
+    <EntryShell>
+      {invitations.isPending ? (
+        <div role="status">
+          {t("authFlow.inviteChecking")}
+          <div className="entry-loading" />
+        </div>
+      ) : creating || !choices.length ? (
+        <>
+          <h1>{t("authFlow.newTeam")}</h1>
+          <p className="entry-intro">{t("authFlow.organizationIntro")}</p>
+          {invitations.isError && (
+            <>
+              <p className="entry-warning" role="alert">
+                {t("authFlow.inviteLoadError")}
+              </p>
+              <button
+                className="entry-link"
+                onClick={() => void invitations.refetch()}
+              >
+                {t("app.common.actions.retry")}
+              </button>
+            </>
+          )}
+          <CreateOrganizationForm />
+          {choices.length > 0 && (
+            <button className="entry-link" onClick={() => setCreating(false)}>
+              {t("authFlow.cancel")}
+            </button>
+          )}
+        </>
+      ) : (
+        <>
+          <h1>{t("authFlow.teamChoice")}</h1>
+          <p className="entry-intro">{t("authFlow.teamIntro")}</p>
+          <div className="space-y-3">
+            {choices.map((i) => (
+              <Link
+                className="entry-choice"
+                key={i.id}
+                href={"/auth/invitation/" + i.id}
+              >
+                {i.organizationName}
+              </Link>
+            ))}
+          </div>
+          <div className="entry-or">{t("authFlow.or")}</div>
+          <button className="entry-primary" onClick={() => setCreating(true)}>
+            {t("authFlow.createTeam")}
+            <ArrowRight />
+          </button>
+        </>
+      )}
     </EntryShell>
   );
 }
@@ -274,7 +281,7 @@ export function CreateOrganizationForm({
         </details>
         <Button
           type="submit"
-          className="w-full"
+          className={onCreated ? "w-full" : "entry-primary"}
           disabled={
             pending ||
             sessionPending ||
@@ -287,6 +294,7 @@ export function CreateOrganizationForm({
         >
           {pending ? <Spinner data-icon="inline-start" /> : null}
           {t("app.common.interface.createOrganization")}
+          {!onCreated && <ArrowRight />}
         </Button>
       </FieldGroup>
     </form>

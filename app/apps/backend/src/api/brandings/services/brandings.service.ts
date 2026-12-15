@@ -54,7 +54,7 @@ export class BrandingsService implements DocumentBrandingReader {
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
     @Inject(BOUNDED_ASSET_READER) private readonly assets: BoundedAssetReader,
     @Inject(ORGANIZATION_IDENTITIES)
-    private readonly identities: OrganizationIdentities,
+    private readonly identities: Pick<OrganizationIdentities, 'lock'>,
   ) {}
 
   async get(organizationId: string): Promise<Branding> {

@@ -1,33 +1,27 @@
 "use client";
-import { ErrorToast } from "@/components/ui/error-toast";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useNavigationBoundary } from "@/providers/navigation-boundary";
 import { useTranslations } from "next-intl";
 import { useT } from "@/i18n/use-t";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import type { z } from "zod";
 import { ProfileInputSchema } from "../../shared/settings.schemas";
 
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Required } from "@/components/ui/required";
-import { SettingsSaveBar } from "./settings-save-bar";
-import { SettingsSection } from "@/features/settings/client/components/settings-section";
 import { authClient } from "@/features/auth/client/auth-client";
 
 export function ProfileForm({
   firstName,
   lastName,
+  learner = false,
 }: {
+  learner?: boolean;
   firstName: string;
   lastName: string;
 }) {
@@ -116,133 +110,118 @@ export function ProfileForm({
     [register, unchanged, save, discard],
   );
 
+  const Title = learner ? "h1" : "h2";
   return (
-    <form noValidate onSubmit={onSubmit} className="workspace-settings-content">
-      {error ? <ErrorToast message={t.dynamic(error ?? "")} /> : null}
-      {saved ? (
-        <p role="status">
+    <form
+      className={
+        learner ? "entry-profile" : "entry-panel entry-workspace entry-profile"
+      }
+      noValidate
+      onSubmit={onSubmit}
+    >
+      <Title>{t("authFlow.profileTitle")}</Title>
+      <p className="entry-intro">
+        {t("app.features.settings.profile-form.howYourProfileAppears")}
+      </p>
+      <div className="entry-fields">
+        <Field>
+          <FieldLabel htmlFor="last-name">
+            <Required text={t("app.features.settings.profile-form.lastName")} />
+          </FieldLabel>
+          <Input
+            id="last-name"
+            name="lastName"
+            placeholder={t("app.features.settings.profile-form.mustermann")}
+            autoComplete="family-name"
+            required
+            maxLength={40}
+            aria-invalid={Boolean(fieldErrors.lastName)}
+            aria-describedby={
+              fieldErrors.lastName ? "last-name-error" : undefined
+            }
+            disabled={pending}
+            value={familyName}
+            onChange={(event) => setFamilyName(event.target.value)}
+          />
+          {fieldErrors.lastName && (
+            <FieldError id="last-name-error">{fieldErrors.lastName}</FieldError>
+          )}
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="first-name">
+            <Required
+              text={t("app.features.settings.profile-form.firstName")}
+            />
+          </FieldLabel>
+          <Input
+            id="first-name"
+            name="firstName"
+            placeholder={t("app.features.settings.profile-form.max")}
+            autoComplete="given-name"
+            required
+            maxLength={40}
+            aria-invalid={Boolean(fieldErrors.firstName)}
+            aria-describedby={
+              fieldErrors.firstName ? "first-name-error" : undefined
+            }
+            disabled={pending}
+            value={givenName}
+            onChange={(event) => setGivenName(event.target.value)}
+          />
+          {fieldErrors.firstName && (
+            <FieldError id="first-name-error">
+              {fieldErrors.firstName}
+            </FieldError>
+          )}
+        </Field>
+      </div>
+      {error && (
+        <p className="entry-warning" role="alert">
+          {t.dynamic(error)}
+        </p>
+      )}
+      {saved && unchanged && (
+        <p className="entry-note" role="status">
           {t("app.features.settings.profile-form.profileSaved")}
         </p>
-      ) : null}
-      <SettingsSection
-        title={t("app.features.auth.sign-up-form.name")}
-        description={t(
-          "app.features.settings.profile-form.howYourProfileAppears",
-        )}
-      >
-        <FieldGroup className="gap-6">
-          <div className="flex items-center gap-4">
-            <Avatar className="size-8 rounded-md border">
-              <AvatarFallback className="rounded-md bg-card text-xs text-muted-foreground">
-                {(givenName[0] ?? "") + (familyName[0] ?? "")}
-              </AvatarFallback>
-            </Avatar>
-            <div>
-              <p className="font-heading text-base font-semibold">
-                {[givenName, familyName].filter(Boolean).join(" ")}
-              </p>
-            </div>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <Field>
-              <FieldLabel htmlFor="first-name">
-                <Required
-                  text={t("app.features.settings.profile-form.firstName")}
-                />
-              </FieldLabel>
-              <Input
-                id="first-name"
-                name="firstName"
-                placeholder={t("app.features.settings.profile-form.max")}
-                autoComplete="given-name"
-                required
-                maxLength={40}
-                aria-invalid={Boolean(fieldErrors.firstName)}
-                aria-describedby={
-                  fieldErrors.firstName ? "first-name-error" : undefined
-                }
-                disabled={pending}
-                value={givenName}
-                onChange={(event) => setGivenName(event.target.value)}
-              />
-              {fieldErrors.firstName && (
-                <FieldError id="first-name-error">
-                  {fieldErrors.firstName}
-                </FieldError>
-              )}
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="last-name">
-                <Required
-                  text={t("app.features.settings.profile-form.lastName")}
-                />
-              </FieldLabel>
-              <Input
-                id="last-name"
-                name="lastName"
-                placeholder={t("app.features.settings.profile-form.mustermann")}
-                autoComplete="family-name"
-                required
-                maxLength={40}
-                aria-invalid={Boolean(fieldErrors.lastName)}
-                aria-describedby={
-                  fieldErrors.lastName ? "last-name-error" : undefined
-                }
-                disabled={pending}
-                value={familyName}
-                onChange={(event) => setFamilyName(event.target.value)}
-              />
-              {fieldErrors.lastName && (
-                <FieldError id="last-name-error">
-                  {fieldErrors.lastName}
-                </FieldError>
-              )}
-            </Field>
-          </div>
-        </FieldGroup>
-      </SettingsSection>
-      <SettingsSection
-        title={t("app.features.auth.forgot-password-form.email")}
-        description={t(
-          "app.features.settings.account-form.usedSignReceiveAccount",
-        )}
-      >
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm">{session?.user.email}</span>
-            {session?.user.emailVerified && (
-              <span className="text-[11px] text-amber-700 dark:text-amber-300">
-                <span aria-hidden="true">• </span>
-                {t("app.features.settings.profile-form.verified")}
-              </span>
-            )}
-          </div>
-          <Link
-            href="/app/settings/account"
-            className="workspace-settings-link"
-          >
-            {t("app.features.settings.profile-form.changeEmailAddress")}
-          </Link>
-        </div>
-      </SettingsSection>
-      {organization && (
-        <SettingsSection
-          title={copy("yourWorkspace")}
-          description={copy("organization")}
-        >
-          <Link href="/app/business" className="workspace-settings-link">
-            {organization.name}
-          </Link>
-        </SettingsSection>
       )}
-      <SettingsSaveBar
-        count={
-          Number(givenName.trim() !== savedName.firstName) +
-          Number(familyName.trim() !== savedName.lastName)
-        }
-        pending={pending}
-        onDiscard={discard}
-      />
+      <button
+        type="submit"
+        className="entry-primary"
+        disabled={pending || unchanged}
+      >
+        {copy(pending ? "saving" : "save")}
+        <ArrowRight />
+      </button>
+      {!unchanged && (
+        <button
+          type="button"
+          className="entry-link"
+          disabled={pending}
+          onClick={discard}
+        >
+          {copy("discard")}
+        </button>
+      )}
+      {session?.user.email && (
+        <p className="entry-terms">
+          {session.user.email}{" "}
+          {session.user.emailVerified && (
+            <span> · {t("app.features.settings.profile-form.verified")}</span>
+          )}
+        </p>
+      )}
+      <Link
+        className="entry-link"
+        href={learner ? "/settings" : "/app/settings/account"}
+      >
+        {t("app.features.settings.profile-form.changeEmailAddress")}
+      </Link>
+      {!learner && organization && (
+        <Link href="/app/business" className="entry-link">
+          {copy("yourWorkspace")} · {organization.name}
+        </Link>
+      )}
     </form>
   );
 }

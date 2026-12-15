@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="hu">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; form-action 'none'; base-uri 'none'"
+  />
+  <title>Welle · Belépési tervek</title>
+  <link rel="stylesheet" href="../../../apps/web/src/app/site-frame.css" />
+  <style>
+    @font-face {
+      font-family: Albert;
+      src: url(../../../apps/web/public/assets/albert.ttf);
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: Instrument;
+      src: url(../../../apps/web/public/assets/instrument.ttf);
+      font-style: italic;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #101522;
+      --blue: #254df1;
+      --copy: #445673;
+      --line: #d6deed;
+      --paper: #f4f6fa;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        500 17px/1.5 Albert,
+        Arial,
+        sans-serif;
+      letter-spacing: -0.021em;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body,
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+    a,
+    button {
+      font: inherit;
+      color: inherit;
+      letter-spacing: inherit;
+      text-decoration: none;
+    }
+    button {
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    a:hover,
+    button:hover {
+      color: var(--blue);
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #ed823f;
+      outline-offset: 4px;
+    }
+    svg {
+      display: block;
+      flex: none;
+      width: 1.26em;
+      height: 1.26em;
+    }
+    header,
+    footer,
+    .row,
+    .tag,
+    .nav,
+    .pill,
+    .choice,
+    .legal,
+    .chooser {
+      display: flex;
+      align-items: center;
+    }
+    header,
+    footer,
+    .row {
+      justify-content: space-between;
+    }
+    header {
+      height: var(--header-height);
+      flex: none;
+    }
+    .chooser {
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 630;
+      border: 1px solid #c7d2e6;
+      border-radius: 60px;
+      padding: 11px 20px;
+      background: #ffffff80;
+    }
+    .chooser span {
+      color: var(--copy);
+      font-variant-numeric: tabular-nums;
+      font-weight: 510;
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.13fr) minmax(425px, 1fr);
+      column-gap: 7%;
+      align-items: center;
+      padding: clamp(20px, 3vh, 70px) 0 clamp(50px, 7vh, 120px);
+    }
+    .story {
+      position: relative;
+      align-self: center;
+      isolation: isolate;
+    }
+    .tag {
+      gap: 12px;
+      color: #234679;
+      font-size: clamp(15px, 1.16vw, 19px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    .tag:before {
+      content: "";
+      width: 2em;
+      height: 2px;
+      background: var(--blue);
+    }
+    .slogan {
+      font-size: clamp(66px, 7.3vw, 124px);
+      line-height: 0.98;
+      font-weight: 590;
+      letter-spacing: -0.078em;
+      margin: 24px 0 0;
+    }
+    em {
+      display: block;
+      font:
+        italic 1.12em/0.95 Instrument,
+        serif;
+      color: var(--blue);
+      letter-spacing: -0.048em;
+    }
+    .art {
+      position: relative;
+      width: 100%;
+      height: clamp(220px, 25vw, 400px);
+      margin-top: 0.7vw;
+      background: var(--paper);
+      z-index: -1;
+    }
+    .art img {
+      position: absolute;
+      height: 100%;
+      width: auto;
+      right: 7%;
+      top: 0;
+      mix-blend-mode: multiply;
+    }
+    .art svg {
+      position: absolute;
+      inset: 23% auto auto -4%;
+      width: 94%;
+      height: auto;
+      color: #6383df;
+      z-index: -1;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #dce3f0;
+      border-radius: clamp(24px, 2.4vw, 36px);
+      padding: clamp(34px, 3.8vw, 64px);
+      width: 100%;
+      max-width: 575px;
+      justify-self: end;
+      box-shadow: 0 12px 48px #1c3c7507;
+    }
+    h1 {
+      font-size: clamp(39px, 3.7vw, 62px);
+      font-weight: 625;
+      line-height: 1.04;
+      letter-spacing: -0.063em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+    h1:focus {
+      outline: none;
+    }
+    h1:after {
+      content: ".";
+      color: var(--blue);
+    }
+    .intro {
+      color: var(--copy);
+      margin: 16px 0 30px;
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+    strong {
+      font-weight: 690;
+      color: var(--ink);
+    }
+    .field {
+      font-size: 15px;
+      display: block;
+      font-weight: 650;
+      margin: 20px 0;
+    }
+    .field span,
+    .cell {
+      display: flex;
+      align-items: center;
+      border: 1px solid #c5d0e3;
+      border-radius: 14px;
+      background: #f9fbfe;
+      color: var(--ink);
+      font-weight: 500;
+      min-height: 56px;
+      padding: 12px 17px;
+      margin-top: 8px;
+      font-size: 17px;
+      gap: 12px;
+      overflow-wrap: anywhere;
+    }
+    .field svg {
+      color: #597199;
+    }
+    .pill,
+    .choice {
+      justify-content: center;
+      gap: 12px;
+      border-radius: 80px;
+      font-weight: 650;
+      min-height: 54px;
+      padding: 14px 18px;
+      font-size: 16px;
+      width: 100%;
+      line-height: 1.23;
+    }
+    .pill {
+      background: var(--blue);
+      color: white;
+      justify-content: space-between;
+      padding-inline: 24px;
+      text-align: left;
+    }
+    .pill:hover {
+      background: #1739c4;
+      color: white;
+    }
+    .choice {
+      background: white;
+      border: 1px solid #c5d0e3;
+      min-height: 50px;
+    }
+    .choice:hover {
+      border-color: var(--blue);
+    }
+    .or {
+      margin: 23px 0;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--copy);
+      font-size: 14px;
+    }
+    .or:before,
+    .or:after {
+      content: "";
+      height: 1px;
+      background: var(--line);
+      flex: 1;
+    }
+    .social,
+    .digits {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .digits {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 12px 0 26px;
+    }
+    .cell {
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      font-size: 26px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .terms {
+      margin: 24px auto 0;
+      color: var(--copy);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .terms a,
+    .textlink {
+      color: #2544b6;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .textlink {
+      display: block;
+      margin: 22px auto 0;
+      font-weight: 590;
+      font-size: 15px;
+      text-align: center;
+    }
+    .hint,
+    .warning {
+      font-size: 15px;
+      margin: 20px 0;
+      padding: 16px 18px;
+      background: #e9f0ff;
+      border-radius: 14px;
+      color: #294777;
+    }
+    .warning {
+      color: #972d30;
+      background: #fff0ee;
+    }
+    .mini {
+      font-size: 14px;
+      color: var(--copy);
+      margin: 20px 0 0;
+    }
+    .loading {
+      height: 5px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--blue) 0 56%, #dce7ff 56%);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 23px 0;
+      gap: 16px;
+      color: var(--copy);
+      font-size: 14px;
+    }
+    .nav {
+      gap: 14px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .nav button {
+      border: 1px solid #c5d0e3;
+      background: white;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+    dialog {
+      inset: 0 0 0 auto;
+      margin: 0;
+      width: min(460px, 100%);
+      height: 100dvh;
+      max-height: none;
+      max-width: none;
+      border: 0;
+      background: #fff;
+      color: inherit;
+      padding: 0 30px 32px;
+    }
+    dialog::backdrop {
+      background: #0b153652;
+    }
+    dialog .row {
+      background: white;
+      position: sticky;
+      top: 0;
+      padding: 25px 0 16px;
+    }
+    h2 {
+      font-size: 30px;
+      font-weight: 625;
+      letter-spacing: -0.053em;
+    }
+    dialog p {
+      font-size: 14px;
+      color: var(--copy);
+    }
+    dialog h3 {
+      margin: 28px 0 6px;
+      font-size: 14px;
+      color: #294477;
+    }
+    dialog a {
+      display: flex;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding: 12px 4px;
+      font-weight: 580;
+      font-size: 16px;
+    }
+    dialog a[aria-current] {
+      color: var(--blue);
+    }
+    dialog a span {
+      color: var(--copy);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    dialog button {
+      font-size: 26px;
+      width: 40px;
+      height: 40px;
+    }
+    @media (min-width: 901px) and (max-height: 795px) {
+      .art {
+        height: clamp(200px, 32vh, 275px);
+      }
+      .slogan {
+        font-size: clamp(66px, 6.6vw, 88px);
+      }
+      main {
+        padding: 10px 0 34px;
+      }
+      .card {
+        padding: 32px 38px;
+      }
+      .intro {
+        margin-bottom: 20px;
+      }
+      .terms {
+        margin-top: 18px;
+      }
+      .or {
+        margin: 17px 0;
+      }
+      footer {
+        padding: 12px 0;
+      }
+    }
+    @media (max-width: 1050px) {
+      main {
+        column-gap: 4%;
+        grid-template-columns: minmax(0, 1fr) minmax(415px, 1.2fr);
+      }
+      .slogan {
+        font-size: 6.7vw;
+      }
+      .art img {
+        height: auto;
+        max-height: 100%;
+        width: 88%;
+        object-fit: contain;
+        right: 0;
+        top: 0;
+      }
+      .card {
+        padding: 32px;
+      }
+    }
+    @media (max-width: 850px) {
+      .story {
+        display: none;
+      }
+      main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 0 46px;
+      }
+      .card {
+        max-width: 510px;
+      }
+      footer {
+        flex-wrap: wrap;
+      }
+      .chooser {
+        padding: 9px 14px;
+        gap: 9px;
+      }
+    }
+    @media (max-width: 560px) {
+      .card {
+        padding: 0;
+        background: none;
+        border: none;
+        box-shadow: none;
+      }
+      .choice,
+      .cell,
+      .field span {
+        background: white;
+      }
+      .chooser {
+        font-size: 14px;
+        background: transparent;
+      }
+      .chooser span {
+        display: none;
+      }
+      .intro {
+        margin-bottom: 24px;
+      }
+      main {
+        padding: 32px 0 42px;
+        align-items: flex-start;
+      }
+      h1 {
+        font-size: clamp(38px, 10.6vw, 52px);
+      }
+      footer {
+        font-size: 13px;
+        gap: 12px;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+      .nav {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .field span {
+        min-height: 54px;
+      }
+      .cell {
+        min-height: 50px;
+      }
+      .digits {
+        gap: 5px;
+      }
+      .pill {
+        padding-inline: 19px;
+      }
+      .terms {
+        text-align: left;
+      }
+      .slogan {
+        font-size: 13vw;
+      }
+    }
+    @media (max-width: 360px) {
+      .chooser {
+        font-size: 13px;
+        padding: 9px;
+      }
+      .social {
+        gap: 8px;
+      }
+      .pill {
+        font-size: 15px;
+      }
+      .choice {
+        padding: 12px 8px;
+        gap: 6px;
+      }
+    }
+  </style>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="#belepes" aria-label="Welle · kezdőterv"
+        ><img src="../../../apps/web/public/assets/welle.svg" alt="" />Welle</a
+      >
+      <button class="chooser" aria-haspopup="dialog" onclick="openMenu()">
+        Tervek <span id="counter"></span
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+    </header>
+    <main class="wrap">
+      <aside class="story" aria-hidden="true">
+        <p class="tag">Welle Framework</p>
+        <p class="slogan">AI a napi<em>munkában.</em></p>
+        <div class="art">
+          <svg
+            viewBox="0 0 550 280"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              d="M25 210 C89 224 125 218 143 185 C177 123 67 106 88 164 C112 223 236 214 270 109 Q282 68 309 63"
+              stroke-dasharray="6 7"
+            />
+            <circle cx="25" cy="210" r="5" fill="#254df1" stroke="none" /></svg
+          ><img src="../../../apps/web/public/assets/bird.webp" alt="" />
+        </div>
+      </aside>
+      <section class="card" aria-live="polite" id="screen"></section>
+    </main>
+    <footer class="wrap">
+      <span>Látványterv · Mintaadatokkal, küldés nélkül</span>
+      <div class="nav">
+        <button aria-label="Előző terv" onclick="move(-1)">←</button
+        ><span id="current"></span
+        ><button aria-label="Következő terv" onclick="move(1)">→</button>
+      </div>
+    </footer>
+    <dialog id="menu" aria-labelledby="menu-title">
+      <div class="row">
+        <h2 id="menu-title">Képernyőtervek</h2>
+        <button aria-label="Bezárás" onclick="this.closest('dialog').close()">
+          ×
+        </button>
+      </div>
+      <p>
+        A gombok helyi mintanézeteket nyitnak. A tervek között a billentyűzet
+        nyilaival is lépkedhetsz.
+      </p>
+      <div id="list"></div>
+    </dialog>
+    <script>
+      const arrow =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+      const mail =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>';
+      const go = (id, label, style = "pill") =>
+        '<a class="' +
+        style +
+        '" href="#' +
+        id +
+        '">' +
+        label +
+        (style === "pill" ? arrow : "") +
+        "</a>";
+      const alt = (id, label) => go(id, label, "textlink");
+      const note = (s, kind = "hint") =>
+        '<p class="' + kind + '">' + s + "</p>";
+      const fail = (s) => note(s, "warning");
+      const field = (label, value) =>
+        '<div class="field">' +
+        label +
+        "<span>" +
+        (value.includes("@") ? mail : "") +
+        value +
+        "</span></div>";
+      const person = "Nagy Anna",
+        address = "anna@example.com",
+        next = "anna.uj@example.com";
+      const social =
+        '<div class="or">vagy</div><div class="social">' +
+        go(
+          "atadas",
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"> <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" fill="currentColor" /> </svg> Apple',
+          "choice",
+        ) +
+        go(
+          "atadas",
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"> <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" fill="currentColor" /> </svg> Google',
+          "choice",
+        ) +
+        "</div>";
+      const legal =
+        '<p class="terms">A folytatással elfogadod a ' +
+        go("feltetelek", "felhasználási feltételeket", "textlink-inline") +
+        " és az " +
+        go("adatvedelem", "adatkezelési tájékoztatót", "textlink-inline") +
+        ".</p>";
+      function enter(target = "kod", message = "", value = address) {
+        return (
+          field("E-mail-cím", value) +
+          message +
+          go(target, "Folytatás e-mail-címmel") +
+          social.replaceAll(
+            "#atadas",
+            target === "meghivo-kod" ? "#csatlakozas" : "#atadas",
+          ) +
+          legal
+        );
+      }
+      const digits = (s = "2 8 4 3 6 1") =>
+        '<div class="digits" aria-label="Hatjegyű mintakód">' +
+        s
+          .split(" ")
+          .map((n) => '<span class="cell">' + n + "</span>")
+          .join("") +
+        "</div>";
+      function code(
+        target = "atadas",
+        error = false,
+        again = false,
+        back = "belepes",
+      ) {
+        return (
+          digits(error ? "1 2 3 4 5 6" : undefined) +
+          (error
+            ? fail(
+                "A kód hibás vagy lejárt. Ellenőrizd a legutóbbi leveledet, vagy kérj új kódot.",
+              )
+            : "") +
+          go(target, "Kód ellenőrzése") +
+          (again
+            ? note(
+                "Új kódot küldtünk. A következőt 60 másodperc múlva kérheted.",
+                "mini",
+              )
+            : alt("ujrakuldes", "Új kódot kérek")) +
+          alt(back, "Másik e-mail-címet használok")
+        );
+      }
+      const sent =
+        "Erre a címre küldtük a hatjegyű kódot<br><strong>" +
+        address +
+        "</strong>";
+      const cases = [];
+      function add(group, id, label, title, description, content) {
+        cases.push({ group, id, label, title, description, content });
+      }
+      const login = "Belépés és azonosítás";
+      add(
+        login,
+        "belepes",
+        "Belépés",
+        "Belépés",
+        "Az első belépéskor létrehozzuk a Welle-fiókodat.",
+        enter(),
+      );
+      add(
+        login,
+        "email-hiba",
+        "Cím ellenőrzése",
+        "Belépés",
+        "Az első belépéskor létrehozzuk a Welle-fiókodat.",
+        enter(
+          "belepes",
+          fail("Hiányzik az e-mail-cím vége. Ellenőrizd a @ utáni részt."),
+          "anna@",
+        ),
+      );
+      add(
+        login,
+        "kuldes-hiba",
+        "Küldési hiba",
+        "Belépés",
+        "Ellenőrizd a címed, mielőtt újra próbálkozol.",
+        enter(
+          "kod",
+          fail("Nem tudtuk elküldeni a kódot. Próbáld újra néhány perc múlva."),
+        ),
+      );
+      add(login, "kod", "E-mailes kód", "Nézd meg a leveleidet", sent, code());
+      add(
+        login,
+        "hibas-kod",
+        "Hibás vagy lejárt kód",
+        "Kód ellenőrzése",
+        sent,
+        code("kod", true),
+      );
+      add(
+        login,
+        "ujrakuldes",
+        "Újraküldés",
+        "Új kód érkezett",
+        sent,
+        code("atadas", false, true),
+      );
+      add(
+        login,
+        "kulso",
+        "Megszakított belépés",
+        "Belépés",
+        "Folytathatod e-mailben is.",
+        fail("A külső bejelentkezés megszakadt. Válassz újra belépési módot.") +
+          enter(),
+      );
+      add(
+        login,
+        "ujra",
+        "Újbóli azonosítás",
+        "Lépj be újra",
+        "A folytatáshoz megerősítésre van szükség. Belépés után visszaviszünk az előző oldalra.",
+        enter(),
+      );
+      const invite = "Csapatmeghívó";
+      add(
+        invite,
+        "meghivo",
+        "Meghívó érkezett",
+        "Csapatmeghívó",
+        "Lépj be azzal az e-mail-címmel, amelyre a meghívót kaptad. Utána dönthetsz a csatlakozásról.",
+        go("meghivo-belepes", "Belépés a meghívóhoz"),
+      );
+      add(
+        invite,
+        "meghivo-belepes",
+        "Belépés meghívóval",
+        "Belépés",
+        "A meghívó megnyitásához használd azt a címet, amelyre a levél érkezett.",
+        enter("meghivo-kod"),
+      );
+      add(
+        invite,
+        "meghivo-kod",
+        "Kód a meghívóhoz",
+        "Nézd meg a leveleidet",
+        sent,
+        code("csatlakozas", false, false, "meghivo-belepes").replace(
+          "#ujrakuldes",
+          "#meghivo-ujra",
+        ),
+      );
+      add(
+        invite,
+        "meghivo-ujra",
+        "Meghívó · új kód",
+        "Új kód érkezett",
+        sent,
+        code("csatlakozas", false, true, "meghivo-belepes"),
+      );
+      add(
+        invite,
+        "betoltes",
+        "Meghívó betöltése",
+        "Meghívó ellenőrzése",
+        "Megnézzük, hogy ezzel a fiókkal elfogadhatod-e a meghívót.",
+        '<div class="loading"></div>' + alt("csatlakozas", "Tovább a mintában"),
+      );
+      const invitation =
+        "Kovács Márk (mark@example.com) meghívott a <strong>Mintastúdió</strong> csapatába. A szerepköröd <strong>csapattag</strong> lesz.";
+      const join =
+        note(
+          "A csapattagság önmagában nem ad kurzust. A hozzáférést a csapat kezelője oszthatja ki.",
+        ) +
+        go("csapat", "Meghívó elfogadása") +
+        alt("atadas", "Meghívó elutasítása");
+      add(
+        invite,
+        "csatlakozas",
+        "Csatlakozás",
+        "Csapatmeghívó",
+        invitation,
+        join,
+      );
+      add(
+        invite,
+        "nev",
+        "Hiányzó név",
+        "Hogyan szólítsunk?",
+        invitation,
+        field("Teljes név", person) + join,
+      );
+      add(
+        invite,
+        "masik-fiok",
+        "Fiókváltás",
+        "Másik fiók szükséges",
+        "Jelenleg ezzel a címmel vagy belépve<br><strong>" +
+          address +
+          "</strong>",
+        fail(
+          "Ezzel a fiókkal nem tudtuk megnyitni a meghívót. Ha másik címre kaptad, válts fiókot.",
+        ) +
+          go("meghivo-belepes", "Belépés másik fiókkal") +
+          alt("atadas", "Vissza a tanulmányaimhoz"),
+      );
+      add(
+        invite,
+        "ervenytelen",
+        "Érvénytelen meghívó",
+        "A link nem működik",
+        "A meghívó érvénytelen vagy lejárt. Kérj új meghívót a csapat kezelőjétől.",
+        go("belepes", "Vissza a belépéshez"),
+      );
+      const redirect = "Visszatérés";
+      const progress =
+        '<div role="status" class="loading" aria-label="Betöltés"></div>' +
+        alt("belepes", "Minta újrakezdése");
+      add(
+        redirect,
+        "atadas",
+        "Átirányítás",
+        "Sikeres belépés",
+        "Mindjárt megnyitjuk a tanulmányaidat.",
+        progress,
+      );
+      add(
+        redirect,
+        "csapat",
+        "Csapat megnyitása",
+        "Csatlakoztál",
+        "Megnyitjuk a Mintastúdió csapatoldalát. Itt ellenőrizheted, melyik kurzushoz van már hozzáférésed.",
+        progress,
+      );
+      add(
+        redirect,
+        "atadas-hiba",
+        "Továbbítási hiba",
+        "Nem sikerült továbblépni",
+        "A kurzus megnyitásához jelentkezz be újra.",
+        go("ujra", "Újbóli belépés"),
+      );
+      add(
+        redirect,
+        "oldalhiba",
+        "Oldalbetöltési hiba",
+        "Az oldal nem érhető el",
+        "Nem sikerült betölteni az oldalt. Próbáld újra néhány perc múlva.",
+        go("belepes", "Újrapróbálkozás"),
+      );
+      const extra = "Kapcsolódó fióknézetek";
+      add(
+        extra,
+        "csapat-nelkul",
+        "Csapatválasztás",
+        "A csapatod",
+        "Fogadj el egy meglévő meghívót, vagy hozz létre saját csapatot.",
+        go("csatlakozas", "Mintastúdió · meghívó", "choice") +
+          '<div class="or">vagy</div>' +
+          go("uj-csapat", "Saját csapat létrehozása"),
+      );
+      add(
+        extra,
+        "uj-csapat",
+        "Csapat létrehozása",
+        "Új csapat",
+        "Ezt a nevet látják majd a csapattagok.",
+        field("Teljes név", person) +
+          field("Csapat neve", "Mintastúdió") +
+          field("Ország", "Magyarország") +
+          "<details><summary>Speciális beállítások</summary>" +
+          field("Csapatazonosító", "mintastudio") +
+          "</details><br>" +
+          go("csapat", "Létrehozás") +
+          alt("csapat-nelkul", "Mégse"),
+      );
+      add(
+        extra,
+        "profil",
+        "Profil",
+        "Profilod",
+        "A neved a tanúsítványodon is megjelenhet.",
+        field("Vezetéknév", "Nagy") +
+          field("Keresztnév", "Anna") +
+          go("mentes", "Mentés") +
+          alt("csere", "E-mail-cím módosítása"),
+      );
+      add(
+        extra,
+        "csere",
+        "E-mail-cím módosítása",
+        "Új e-mail-cím",
+        "Először a jelenlegi címedet, majd az új címet erősíted meg.",
+        field("Jelenlegi cím", address) +
+          field("Új e-mail-cím", next) +
+          go("regi-kod", "Kód küldése a jelenlegi címre") +
+          alt("profil", "Mégse"),
+      );
+      add(
+        extra,
+        "regi-kod",
+        "Jelenlegi cím",
+        "Jelenlegi címed",
+        "Első lépés a kettőből. Add meg a <strong>" +
+          address +
+          "</strong> címre küldött kódot.",
+        digits() + go("uj-kod", "Megerősítés") + alt("csere", "Mégse"),
+      );
+      add(
+        extra,
+        "uj-kod",
+        "Új cím",
+        "Új címed",
+        "Utolsó lépés. Add meg a <strong>" +
+          next +
+          "</strong> címre küldött kódot.",
+        digits("9 1 4 0 3 7") +
+          go("mentes", "Új cím megerősítése") +
+          alt("csere", "Ellenőrzés újrakezdése"),
+      );
+      add(
+        extra,
+        "mentes",
+        "Mentés",
+        "Elmentettük",
+        "A módosításaidat a fiókodban találod.",
+        go("profil", "Vissza a profilhoz"),
+      );
+      for (const [id, title] of [
+        ["feltetelek", "Felhasználási feltételek"],
+        ["adatvedelem", "Adatkezelési tájékoztató"],
+      ]) {
+        add(
+          "Jogi hivatkozások",
+          id,
+          title,
+          title,
+          "A végleges oldalon a meglévő, teljes dokumentum nyílik meg, a Welle közös fejlécével.",
+          note(
+            "A prototípus csak a visszatérést mutatja. A jogi szöveg változatlan.",
+          ) + alt("belepes", "Vissza a belépéshez"),
+        );
+      }
+      const byId = (id) => document.getElementById(id);
+      const menu = byId("menu");
+      let index = 0,
+        backFromLegal = "belepes";
+      function number(n) {
+        return String(n + 1).padStart(2, "0");
+      }
+      function render() {
+        index = Math.max(
+          0,
+          cases.findIndex((c) => c.id === location.hash.slice(1)),
+        );
+        const s = cases[index];
+        if (!["feltetelek", "adatvedelem"].includes(s.id)) backFromLegal = s.id;
+        document.title = "Welle · " + s.label + " · Terv";
+        byId("counter").textContent = number(index) + " / " + cases.length;
+        byId("current").textContent = s.label;
+        byId("screen").innerHTML =
+          '<h1 tabindex="-1">' +
+          s.title +
+          '</h1><p class="intro">' +
+          s.description +
+          "</p>" +
+          (s.group === "Jogi hivatkozások"
+            ? s.content.replace("#belepes", "#" + backFromLegal)
+            : s.content);
+        byId("list").innerHTML = cases
+          .map(
+            (item, i) =>
+              (cases[i - 1]?.group === item.group
+                ? ""
+                : "<h3>" + item.group + "</h3>") +
+              '<a href="#' +
+              item.id +
+              '" ' +
+              (index === i ? 'aria-current="page"' : "") +
+              "><span>" +
+              number(i) +
+              "</span>" +
+              item.label +
+              "</a>",
+          )
+          .join("");
+        window.scrollTo(0, 0);
+      }
+      function openMenu() {
+        menu.showModal();
+        menu
+          .querySelector("[aria-current]")
+          .scrollIntoView({ block: "nearest" });
+      }
+      function move(step) {
+        index = Math.max(
+          0,
+          cases.findIndex((c) => c.id === location.hash.slice(1)),
+        );
+        location.hash = cases[(index + step + cases.length) % cases.length].id;
+      }
+      menu.addEventListener("click", (e) => {
+        if (e.target.closest("a")) menu.close();
+      });
+      window.addEventListener("hashchange", () => {
+        render();
+        document.querySelector("h1").focus({ preventScroll: true });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (menu.open || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "ArrowRight") move(1);
+        if (e.key === "ArrowLeft") move(-1);
+      });
+      render();
+    </script>
+  </body>
+</html>

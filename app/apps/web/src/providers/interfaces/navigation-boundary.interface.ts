@@ -2,7 +2,7 @@ import type { NavigationAction } from "../navigation.types";
 
 export interface NavigationBlocker {
   hasUnsaved: boolean;
-  save: () => Promise<boolean>;
+  save?: () => Promise<boolean>;
   recoverable?: boolean;
   discard?: () => void;
 }

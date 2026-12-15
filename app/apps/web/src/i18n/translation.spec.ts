@@ -11,7 +11,7 @@ describe("Hungarian messages", () => {
   });
   it("translates known keys and protects dynamic labels", () => {
     const t = createTranslator(defaultMessage, isMessageKey);
-    expect(t("authFlow.title")).toBe("Üdv a Welle felületén!");
+    expect(t("authFlow.title")).toBe("Belépés");
     expect(t.dynamic("app.missing")).toBe(
       defaultMessage("errors.api.internal"),
     );

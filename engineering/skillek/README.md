@@ -8,7 +8,7 @@ Ezek az eredeti, angol nyelvű fájlok a [mattpocock/skills rögzített változa
 
 A kiválasztott skill teljes könyvtárát vedd át a kapcsolódó fájlokkal együtt. Az eszközöd által kezelt skillmappába a mattpocock/skills/engineering és mattpocock/skills/productivity alatti almappák kerüljenek közvetlenül, mindegyik a saját SKILL.md fájljával. Ha már telepítetted Matt Pocock bővítményét, ellenőrizd a verziót, és kerüld a dupla telepítést. Az [eredeti telepítési leírás](https://github.com/mattpocock/skills/tree/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e#installation-30-second-setup) eszközönként mutatja a lehetőségeket.
 
-A kurzushoz hozz létre saját, elkülönített gyakorlómappát a ticket.md, a rendeles.mjs, a rendeles.test.mjs és a munkalap.md másolatával. A megoldást tartsd külön. A verziókezeléshez saját helyi Git-repót használj, mentett kiinduló állapottal. A setup módosíthatja a projekt leírását. A specifikáció és a ticketek céljaként helyi fájlokat válassz. Az implement helyi commitot hozhat létre és review-t indíthat. A teljes munkamenethez fájlokat kezelő, skilleket meghívó fejlesztői eszköz szükséges. A code-review párhuzamos alügynökökre is támaszkodik. Ha az eszköz nem támogatja ezt, a kurzus önálló kérdéseivel kézzel is ellenőrizheted a megoldást.
+A kurzushoz hozz létre saját, elkülönített gyakorlómappát a ticket.md, a rendeles.mjs, a rendeles.test.mjs és a munkalap.md másolatával. A megoldást tartsd külön. A verziókezeléshez saját helyi Git-repót használj, mentett kiinduló állapottal. A setup módosíthatja a projekt leírását. A specifikáció és a ticketek céljaként helyi fájlokat válassz. Az implement helyi commitot hozhat létre és review-t indíthat. A teljes munkamenethez fájlokat kezelő, skilleket meghívó fejlesztői eszköz szükséges. A code-review párhuzamos subagentekre is támaszkodik. Ha az eszköz nem támogatja ezt, a kurzus önálló kérdéseivel kézzel is ellenőrizheted a megoldást.
 
 ## A hét fő lépés
 
@@ -24,7 +24,7 @@ A kurzushoz hozz létre saját, elkülönített gyakorlómappát a ticket.md, a 
 
 ## Mit ad hozzá a grill-with-docs?
 
-A `/grill-me` kérdésekkel segít pontosítani a feladatot. A `/grill-with-docs` közben a projekt szókincsét is gondozza. A `grilling` a már eldönthető kérdéseket gyűjti össze, a `domain-modeling` pedig összeveti a válaszokat a kóddal és a meglévő fogalomtárral. Ha kétféleképpen használod ugyanazt a szót, az ügynök konkrét esetet hoz, és megvárja a döntésedet.
+A `/grill-me` kérdésekkel segít pontosítani a feladatot. A `/grill-with-docs` közben a projekt szókincsét is gondozza. A `grilling` a már eldönthető kérdéseket gyűjti össze, a `domain-modeling` pedig összeveti a válaszokat a kóddal és a meglévő fogalomtárral. Ha kétféleképpen használod ugyanazt a szót, az agent konkrét esetet hoz, és megvárja a döntésedet.
 
 A WEL-17-ben például két hálózati kérés érkezik azonos kulccsal. Ez két rendelés? Mit jelent az ismétlés, ha az első mentés még folyamatban van? És ha mentés nélkül hibázott? A tisztázott fogalmak rögtön bekerülhetnek a `GLOSSARY.md` fájlba.
 

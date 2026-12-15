@@ -66,7 +66,7 @@ test('61 lecke, 12 külön megoldás, 87 forráskérdés és 27 kiegészítő k�
   assert.equal(f.blocks.at(-1)[0],'recap')
   for(const q of f.questions)assert.ok(q.length>=3&&q.every(x=>x.trim()))
  }
- assert.doesNotMatch(source+read('app.js'),/ágens|Welle Orders|Képprompt|rendeléskezel/iu)
+ assert.doesNotMatch(source+read('app.js')+read('notebook.js')+read('notebook-lessons.js')+read('glossary.js'),/ügynök|ágens|Welle Orders|Képprompt|rendeléskezel/iu)
 })
 test('Hat fejezetzáró kvíz, minden régi kérdés az eredeti mentési kulcsával',()=>{
  const starts=[1,10,21,28,40,49,62]
@@ -118,6 +118,7 @@ test('A lecke és a megoldás külön, ismétlés nélküli szójegyzéket kap',
   assert.ok(terms(f.blocks).length,f.title)
   if(f.solution.length)assert.ok(terms(f.solution).length,f.title)
  }
+ assert.ok(terms(course[0].blocks).includes('agent'))
  assert.equal(terms(course[16].blocks).filter(x=>x==='Knowledge cutoff').length,1)
  assert.ok(terms(course[32].solution).includes('smoke test'))
  assert.ok(terms(course[50].solution).includes('test seam'))

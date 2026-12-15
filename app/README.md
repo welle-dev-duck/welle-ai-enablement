@@ -12,7 +12,7 @@ Submitting the form requires the API and PostgreSQL. Migration `0022_welle_inqui
 
 The [Welle Courses specification and roadmap](.scratch/welle-courses/spec.md) describe the planned platform. The [course licensing decision](docs/adr/0002-course-licenses.md) defines personal purchases, team orders and access after leaving a team.
 
-The authenticated routes under `/app` retain the customer, project, calculation, quote and PDF examples as references for future course resources. The backend uses Better Auth, the native Nest NodeAdapter, Drizzle, PostgreSQL, BullMQ with Redis, and private local or S3 storage.
+The development server retains the customer, project, calculation, quote and PDF examples under `/app`. The API omits these modules outside development and isolated tests, including private pilot deployments. Production web builds exclude their routes and navigation. Set `WELLE_EXAMPLES=false` in both environments before starting development or building to exercise the learner deployment. Set `WELLE_PILOT=true` for both processes when running the private pilot. Restart both processes after changing these settings. Run `pnpm --filter web exec playwright test` with `WELLE_EXAMPLES=false` to check the learner build separately from the development suite. The backend uses Better Auth, the native Nest NodeAdapter, Drizzle, PostgreSQL, BullMQ with Redis, and private local or S3 storage.
 
 ## Existing installations
 
@@ -38,13 +38,29 @@ After seeding, sign in as demo@welle.local, or SEED_USER_EMAIL, using the code w
 
 ## Local course pilot
 
-Run the setup above through migration `0023_course_licenses`. Set `WELLE_PILOT=true` in `apps/backend/.env.local` and use the same `WEB_URL=http://localhost:3001` in both apps. Keep Next.js on the loopback interface for this private preview. From `app/`, start `pnpm --filter backend dev` and `pnpm --filter web exec next dev -H 127.0.0.1 -p 3001` in separate terminals. The pilot API binds to 127.0.0.1 and refuses course access in production mode. Leave the flag off outside local development.
+Apply all checked-in migrations, through `0040_notice_read_state`. Set `WELLE_PILOT=true` in both `apps/backend/.env.local` and `apps/web/.env.local` and use the same `WEB_URL=http://localhost:3001` in both apps. Keep Next.js on the loopback interface for this private preview. From `app/`, start `pnpm --filter backend dev` and `pnpm --filter web exec next dev -H 127.0.0.1 -p 3001` in separate terminals. The pilot API binds to 127.0.0.1 and refuses course access in production mode. Leave the flag off outside local development.
 
-Open [Kurzusok](http://courses.localhost:3001/courses). Sign in through [Welle Auth](http://auth.localhost:3001) with a code from the backend email log. A short-lived, single-use token transfers the session by form POST. The learner can buy either sample course without creating an organization. All purchases are simulated.
+Edit [the Hungarian catalog](apps/backend/src/api/catalog/courses.hu.ts) in Git. Keep course, chapter, lesson and assessment IDs when renaming or moving content. Generate new item IDs with Node's `randomUUIDv7()`. Increment the catalog version once per release and restart the pilot backend. It publishes the two courses atomically. PostgreSQL serves the highest valid version. Replaying a version leaves it immutable. Validation errors leave the last working version available and stop initial startup if no version exists. To revert content, publish it under a higher version.
+
+Open [Kurzusok](http://courses.localhost:3001/courses). Sign in through [Welle Auth](http://auth.localhost:3001) with a code from the backend email log. A short-lived, single-use token transfers the session by form POST. The learner can buy either pilot course without creating an organization. All purchases are simulated.
+
+Open **Fiókom** to edit the profile or change the sign-in address under **Fiókbeállítások**. Verify both the current and replacement addresses. Sign in with the new address to return to the same library and receipts.
+
+Migration `0026_order_receipts` preserves existing amounts and links historical orders to their original grants. New simulated orders capture the course title, buyer email, selected team name, status and catalog version at confirmation. If the connection drops, reload the checkout page to retrieve the matching receipt. A failed or canceled simulation appears in purchase history without granting access. Start a new checkout to try again.
+
+The pilot sends new invitations to the auth subdomain of `WEB_URL`. For Google or Apple sign-in, register `/api/auth/callback/google` or `/api/auth/callback/apple` on that same host with the provider. The isolated browser suite uses local provider doubles and requires no provider credentials.
 
 To try team distribution, select **Csapatnak vásárolok**, choose or create a team as its owner and confirm five seats. In **Csapatom**, copy the link and open it in a separate browser profile. Sign in as a different person. The seat count changes only after **Kurzus aktiválása**. The learner keeps the license independently of membership. Replacing a link preserves the remaining quantity.
 
-Each course includes one protected sample lesson. The standalone player, narration and complete Engineering material remain in `../kurzus/`. Progress synchronization, assessments, certificates, reporting and staff workflows are still on the roadmap.
+With migration `0027_team_seat_requests`, administrators can request seats on a course page. The owner opens **Csapatom → Függő helyigények**, checks the current price and confirms the requested quantity. Only owners see the selected team's purchase history. Buying more creates a separate link and leaves previous batches intact.
+
+Each course includes a protected player with structured lessons. Open **Tanulmányaim**, choose the course and use the outline to copy a stable lesson address. Links use the course and lesson UUIDs so that title and slug changes preserve access. The player synchronizes the last lesson and passage, voice position, private Markdown notes and bookmarks across devices. The library separates new work from previous completions. A diagnostic does not count towards completion. The player lists the remaining requirements for the current course. After meeting them, open **Fiókom** to download the dated PDF. A blank profile name delays issuance. The QR address verifies an issued certificate without granting access to the private PDF.
+
+Keep the standalone course at `../kurzus/` alongside `app/`. Check out the Git LFS audio before starting the pilot. The backend streams those files after checking the learner’s license. To refresh the private Engineering import from trusted repository content, run `node apps/backend/scripts/import-engineering.mjs 20`, then repeat with `39` and `61`, review the generated files and increment the catalog version. This leaves the public offer and offline workshop unchanged. The 24-lesson beginner course includes about 23 minutes of recorded speech. Its 90–120 minute estimate includes guided work, exercises and quizzes.
+
+In **Csapatom**, manage invitations, join requests and team membership separately from seat activation. Team managers can export a filtered CSV of current members. External and former members count toward consumed capacity without sharing private study activity. A stale report link requires a reload after a team switch.
+
+Use the [admin host](http://admin.localhost:3001/admin) for staff support, complimentary access, audit history, account controls and private offer settings. See [module ownership](apps/backend/docs/module-ownership.md) for initial Super Admin provisioning. Staff permissions are separate from team roles. Invitations, purchases, activations, decisions, completions and certificate issuance use the notification outbox. The bell beside **Fiókom** shows the five most recent notices. **Összes értesítés** opens the full inbox. Opening the preview or an inbox page marks only its notices as read. The dot stays visible while any other notice is unread.
 
 ## Included
 

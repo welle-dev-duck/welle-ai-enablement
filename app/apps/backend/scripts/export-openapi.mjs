@@ -73,6 +73,7 @@ async function controllers(directory) {
 }
 const exportedControllers = [
   ...(await controllers(resolve(backend, 'dist/api'))),
+  ...(await controllers(resolve(backend, 'dist/auth'))),
   ...(await controllers(resolve(backend, 'dist/storage'))),
 ];
 class OpenApiExportModule {}

@@ -1,5 +1,9 @@
+import { StaffModule } from './api/staff/staff.module.js';
+import { ReportingModule } from './api/reporting/reporting.module.js';
+import { LearningModule } from './api/learning/learning.module.js';
+import { developmentExamples } from './config/development-examples.js';
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConditionalModule, ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER } from '@nestjs/core';
 import { DrizzleModule } from '@nestjs/drizzle';
 import { drizzle } from 'drizzle-orm/node-postgres';
@@ -44,9 +48,12 @@ import { RateLimitModule } from './rate-limit/rate-limit.module.js';
     OrganizationsModule,
     InquiriesModule,
     OrdersModule,
-    CustomersModule,
-    ProjectsModule,
-    QuotesModule,
+    LearningModule,
+    ReportingModule,
+    StaffModule,
+    ConditionalModule.registerWhen(CustomersModule, developmentExamples),
+    ConditionalModule.registerWhen(ProjectsModule, developmentExamples),
+    ConditionalModule.registerWhen(QuotesModule, developmentExamples),
   ],
 })
 export class AppModule {}

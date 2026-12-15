@@ -60,6 +60,208 @@
         ],
         "type": "object"
       },
+      "AssessmentDto": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "diagnostic",
+              "quiz",
+              "final"
+            ],
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/AssessmentQuestionDto"
+            },
+            "type": "array"
+          },
+          "requestId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "threshold": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "requestId",
+          "title",
+          "kind",
+          "threshold",
+          "questions"
+        ],
+        "type": "object"
+      },
+      "AssessmentHistoryDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AssessmentResultDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "AssessmentInputDto": {
+        "properties": {
+          "answers": {
+            "items": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          },
+          "requestId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requestId",
+          "version",
+          "answers"
+        ],
+        "type": "object"
+      },
+      "AssessmentQuestionDto": {
+        "properties": {
+          "milestone": {
+            "type": "boolean"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "milestone",
+          "prompt",
+          "options"
+        ],
+        "type": "object"
+      },
+      "AssessmentResultDto": {
+        "properties": {
+          "answers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "passed": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "score",
+          "passed",
+          "answers",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "AuditDto": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor",
+          "target",
+          "action",
+          "outcome",
+          "createdAt",
+          "id"
+        ],
+        "type": "object"
+      },
+      "AuditPageDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AuditDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
       "BasisEvidenceResponseDto": {
         "properties": {
           "id": {
@@ -89,10 +291,11 @@
       "BatchDto": {
         "properties": {
           "course": {
-            "enum": [
-              "llm-fundamentals",
-              "ai-engineering-crash-course"
-            ],
+            "type": "string"
+          },
+          "courseId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
             "type": "string"
           },
           "disabled": {
@@ -109,10 +312,15 @@
           },
           "remaining": {
             "type": "number"
+          },
+          "title": {
+            "type": "string"
           }
         },
         "required": [
           "course",
+          "courseId",
+          "title",
           "orderId",
           "link",
           "disabled",
@@ -387,12 +595,145 @@
         ],
         "type": "object"
       },
-      "CheckoutDto": {
+      "CertificateDto": {
         "properties": {
           "course": {
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "course",
+          "date",
+          "valid",
+          "ready",
+          "id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "CertificatePageDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/CertificateDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "CertificateQueryDto": {
+        "properties": {
+          "before": {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "credential": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "CertificateVerificationDto": {
+        "properties": {
+          "course": {
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "valid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "course",
+          "date",
+          "valid"
+        ],
+        "type": "object"
+      },
+      "CheckResultDto": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label",
+          "passed"
+        ],
+        "type": "object"
+      },
+      "CheckoutDto": {
+        "properties": {
+          "catalogVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "course": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "outcome": {
+            "default": "completed",
             "enum": [
-              "llm-fundamentals",
-              "ai-engineering-crash-course"
+              "completed",
+              "failed",
+              "canceled"
             ],
             "type": "string"
           },
@@ -404,8 +745,19 @@
         },
         "required": [
           "course",
+          "catalogVersion",
           "requestId"
         ],
+        "type": "object"
+      },
+      "ClaimDto": {
+        "properties": {
+          "account": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "ClaimPreviewDto": {
@@ -414,20 +766,43 @@
             "type": "boolean"
           },
           "course": {
-            "enum": [
-              "llm-fundamentals",
-              "ai-engineering-crash-course"
-            ],
             "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
           },
           "owned": {
             "type": "boolean"
+          },
+          "title": {
+            "type": "string"
           }
         },
         "required": [
           "course",
+          "title",
+          "disabled",
           "available",
           "owned"
+        ],
+        "type": "object"
+      },
+      "CloseTeamDto": {
+        "properties": {
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "teamId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "teamId",
+          "name"
         ],
         "type": "object"
       },
@@ -464,18 +839,76 @@
         ],
         "type": "object"
       },
+      "CompletionDto": {
+        "properties": {
+          "completedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "completedAt"
+        ],
+        "type": "object"
+      },
       "CourseAccessDto": {
         "properties": {
           "course": {
-            "enum": [
-              "llm-fundamentals",
-              "ai-engineering-crash-course"
-            ],
             "type": "string"
           }
         },
         "required": [
           "course"
+        ],
+        "type": "object"
+      },
+      "CourseProgressDto": {
+        "properties": {
+          "completed": {
+            "type": "integer"
+          },
+          "completion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CompletionDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/RequirementDto"
+            },
+            "type": "array"
+          },
+          "started": {
+            "type": "boolean"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requirements",
+          "completion",
+          "version",
+          "total",
+          "completed",
+          "started"
         ],
         "type": "object"
       },
@@ -487,28 +920,70 @@
             },
             "type": "array"
           },
+          "contentVersion": {
+            "type": "number"
+          },
+          "cover": {
+            "enum": [
+              "bird",
+              "plane"
+            ],
+            "type": "string"
+          },
           "description": {
             "type": "string"
           },
+          "duration": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "lessonCount": {
+            "type": "number"
+          },
           "level": {
+            "type": "string"
+          },
+          "listed": {
+            "type": "boolean"
+          },
+          "prerequisite": {
             "type": "string"
           },
           "price": {
             "type": "number"
           },
           "slug": {
-            "enum": [
-              "llm-fundamentals",
-              "ai-engineering-crash-course"
-            ],
             "type": "string"
           },
           "title": {
             "type": "string"
+          },
+          "version": {
+            "type": "number"
           }
         },
         "required": [
+          "id",
+          "lessonCount",
+          "listed",
+          "contentVersion",
+          "version",
           "slug",
+          "cover",
+          "label",
+          "duration",
+          "language",
+          "prerequisite",
           "title",
           "description",
           "price",
@@ -784,6 +1259,322 @@
         ],
         "type": "object"
       },
+      "GrantDto": {
+        "properties": {
+          "courseId": {
+            "enum": [
+              "01a2771e-2811-78af-a430-f3b95550aeeb",
+              "01a2771e-2811-7b07-a168-81136ee59e88"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "userId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "courseId",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "GuideFrameDto": {
+        "properties": {
+          "explanation": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number"
+          },
+          "screen": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "screen",
+          "explanation"
+        ],
+        "type": "object"
+      },
+      "InboxDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/NoticeDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "JoinCodeDto": {
+        "properties": {
+          "code": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "JoinDecisionDto": {
+        "properties": {
+          "approve": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "approve"
+        ],
+        "type": "object"
+      },
+      "JoinDto": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "declined"
+            ],
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "team",
+          "email",
+          "status",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "JoinInputDto": {
+        "properties": {
+          "code": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "JoinPageDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/JoinDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "LessonBlockDto": {
+        "properties": {
+          "emphasis": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/GuideFrameDto"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "heading",
+              "solution",
+              "tokens",
+              "context",
+              "approval",
+              "exercise",
+              "scenario",
+              "code",
+              "video",
+              "prompt",
+              "download",
+              "paragraph",
+              "example",
+              "diagram",
+              "question",
+              "explanation"
+            ],
+            "type": "string"
+          },
+          "practice": {
+            "$ref": "#/components/schemas/PracticeDto"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/TermDto"
+            },
+            "type": "array"
+          },
+          "text": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "type": "object"
+      },
+      "LessonOutlineDto": {
+        "properties": {
+          "added": {
+            "type": "boolean"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "chapterId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "chapterId",
+          "chapter",
+          "completed",
+          "added"
+        ],
+        "type": "object"
+      },
+      "LibraryEntryDto": {
+        "properties": {
+          "course": {
+            "type": "string"
+          },
+          "licenseId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course",
+          "licenseId"
+        ],
+        "type": "object"
+      },
+      "LookupDto": {
+        "properties": {
+          "before": {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "maxLength": 254,
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "type": "object"
+      },
+      "MaterialQueryDto": {
+        "properties": {
+          "expires": {
+            "pattern": "^\\d{13}$",
+            "type": "string"
+          },
+          "signature": {
+            "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expires",
+          "signature"
+        ],
+        "type": "object"
+      },
       "MemberActivityPageResponseDto": {
         "properties": {
           "data": {
@@ -853,13 +1644,62 @@
         ],
         "type": "object"
       },
+      "NoticeDto": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "unread": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "detail",
+          "href",
+          "unread",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "NoticeStatusDto": {
+        "properties": {
+          "hasUnread": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hasUnread"
+        ],
+        "type": "object"
+      },
       "OrderDto": {
         "properties": {
+          "buyerEmail": {
+            "nullable": true,
+            "type": "string"
+          },
           "course": {
-            "enum": [
-              "llm-fundamentals",
-              "ai-engineering-crash-course"
-            ],
+            "type": "string"
+          },
+          "courseTitle": {
+            "nullable": true,
             "type": "string"
           },
           "createdAt": {
@@ -869,10 +1709,42 @@
           "currency": {
             "type": "string"
           },
+          "fulfillmentId": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
           "id": {
             "type": "string"
           },
+          "personalWorkspaceId": {
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
           "quantity": {
+            "type": "number"
+          },
+          "requestId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed",
+              "canceled"
+            ],
+            "type": "string"
+          },
+          "teamName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "total": {
             "type": "number"
           },
           "unitPrice": {
@@ -881,6 +1753,14 @@
         },
         "required": [
           "id",
+          "requestId",
+          "buyerEmail",
+          "teamName",
+          "courseTitle",
+          "fulfillmentId",
+          "status",
+          "total",
+          "personalWorkspaceId",
           "course",
           "quantity",
           "unitPrice",
@@ -1276,7 +2156,17 @@
           "answer": {
             "type": "string"
           },
+          "chapterId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
           "example": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
             "type": "string"
           },
           "introduction": {
@@ -1290,11 +2180,227 @@
           }
         },
         "required": [
+          "id",
+          "chapterId",
           "title",
           "introduction",
           "example",
           "question",
           "answer"
+        ],
+        "type": "object"
+      },
+      "PlaybackDto": {
+        "properties": {
+          "lesson": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "rate": {
+            "type": "number"
+          },
+          "voice": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lesson",
+          "voice",
+          "rate",
+          "offset"
+        ],
+        "type": "object"
+      },
+      "PlayerDto": {
+        "properties": {
+          "added": {
+            "type": "boolean"
+          },
+          "assessments": {
+            "items": {
+              "$ref": "#/components/schemas/AssessmentDto"
+            },
+            "type": "array"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/LessonBlockDto"
+            },
+            "type": "array"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "chapterId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "outline": {
+            "items": {
+              "$ref": "#/components/schemas/LessonOutlineDto"
+            },
+            "type": "array"
+          },
+          "playback": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaybackDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "recordings": {
+            "items": {
+              "$ref": "#/components/schemas/RecordingDto"
+            },
+            "type": "array"
+          },
+          "sentences": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RequirementsDto"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "chapterId",
+          "chapter",
+          "completed",
+          "added",
+          "status",
+          "assessments",
+          "playback",
+          "recordings",
+          "sentences",
+          "position",
+          "version",
+          "outline",
+          "blocks"
+        ],
+        "type": "object"
+      },
+      "PlayerQueryDto": {
+        "properties": {
+          "lesson": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PracticeDto": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "latest": {
+            "$ref": "#/components/schemas/PracticeResultDto"
+          },
+          "mode": {
+            "enum": [
+              "sequence",
+              "spec"
+            ],
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "id",
+          "options"
+        ],
+        "type": "object"
+      },
+      "PracticeInputDto": {
+        "properties": {
+          "choice": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "choice"
+        ],
+        "type": "object"
+      },
+      "PracticeResultDto": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "choice": {
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "solution": {
+            "type": "string"
+          },
+          "tests": {
+            "items": {
+              "$ref": "#/components/schemas/CheckResultDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "choice",
+          "answer",
+          "solution",
+          "tests",
+          "passed"
         ],
         "type": "object"
       },
@@ -1846,6 +2952,36 @@
         ],
         "type": "object"
       },
+      "PublicationDto": {
+        "properties": {
+          "courseId": {
+            "enum": [
+              "01a2771e-2811-78af-a430-f3b95550aeeb",
+              "01a2771e-2811-7b07-a168-81136ee59e88"
+            ],
+            "type": "string"
+          },
+          "listed": {
+            "type": "boolean"
+          },
+          "price": {
+            "maximum": 10000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "courseId",
+          "version",
+          "price",
+          "listed"
+        ],
+        "type": "object"
+      },
       "PublicationResponseDto": {
         "properties": {
           "createdAt": {
@@ -2310,6 +3446,47 @@
         ],
         "type": "object"
       },
+      "ReadNoticesDto": {
+        "properties": {
+          "ids": {
+            "format": "uuid",
+            "items": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
+      "ReadingDto": {
+        "properties": {
+          "completed": {
+            "type": "boolean"
+          },
+          "lesson": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lesson",
+          "position",
+          "completed"
+        ],
+        "type": "object"
+      },
       "RecipientInputDto": {
         "properties": {
           "address": {
@@ -2379,6 +3556,245 @@
           "address",
           "phone",
           "vatId"
+        ],
+        "type": "object"
+      },
+      "RecordingDto": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "times": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "url": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "voice",
+          "label",
+          "url",
+          "times"
+        ],
+        "type": "object"
+      },
+      "ReplacedDto": {
+        "properties": {
+          "link": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "link"
+        ],
+        "type": "object"
+      },
+      "ReportPageDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ReportRowDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          },
+          "seats": {
+            "$ref": "#/components/schemas/SeatTotalsDto"
+          }
+        },
+        "required": [
+          "seats",
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "ReportQueryDto": {
+        "properties": {
+          "before": {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "course": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "expectedTeam": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "new",
+              "started",
+              "completed"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ReportRowDto": {
+        "properties": {
+          "completedAt": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "course": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "lastActivity": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "progress": {
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "new",
+              "started",
+              "completed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "course",
+          "progress",
+          "status",
+          "lastActivity",
+          "completedAt"
+        ],
+        "type": "object"
+      },
+      "RequestSeatsDto": {
+        "properties": {
+          "catalogVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "course": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "quantity": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "requestId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "teamId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course",
+          "catalogVersion",
+          "requestId",
+          "teamId",
+          "quantity"
+        ],
+        "type": "object"
+      },
+      "RequirementDto": {
+        "properties": {
+          "exercise": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "satisfied": {
+            "type": "boolean"
+          },
+          "threshold": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "satisfied",
+          "exercise"
+        ],
+        "type": "object"
+      },
+      "RequirementsDto": {
+        "properties": {
+          "completion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CompletionDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/RequirementDto"
+            },
+            "type": "array"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requirements",
+          "completion",
+          "version"
         ],
         "type": "object"
       },
@@ -2478,6 +3894,35 @@
         ],
         "type": "object"
       },
+      "SavePlaybackDto": {
+        "properties": {
+          "lesson": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rate": {
+            "maximum": 2,
+            "minimum": 0.8,
+            "type": "number"
+          },
+          "voice": {
+            "maxLength": 64,
+            "type": "string"
+          }
+        },
+        "required": [
+          "lesson",
+          "voice",
+          "rate",
+          "offset"
+        ],
+        "type": "object"
+      },
       "SaveQuoteDto": {
         "properties": {
           "description": {
@@ -2539,21 +3984,396 @@
         ],
         "type": "object"
       },
-      "TeamCheckoutDto": {
+      "SaveReadingDto": {
+        "properties": {
+          "complete": {
+            "type": "boolean"
+          },
+          "lesson": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "position": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lesson",
+          "position"
+        ],
+        "type": "object"
+      },
+      "SeatRequestDto": {
         "properties": {
           "course": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "course",
+          "quantity",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "SeatRequestsPageDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/SeatRequestDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "SeatTotalsDto": {
+        "properties": {
+          "claimed": {
+            "type": "number"
+          },
+          "purchased": {
+            "type": "number"
+          },
+          "remaining": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "purchased",
+          "claimed",
+          "remaining"
+        ],
+        "type": "object"
+      },
+      "StaffAccessDto": {
+        "properties": {
+          "action": {
             "enum": [
-              "llm-fundamentals",
-              "ai-engineering-crash-course"
+              "support",
+              "super",
+              "revoke",
+              "suspend",
+              "restore"
+            ],
+            "type": "string"
+          },
+          "userId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "action"
+        ],
+        "type": "object"
+      },
+      "StaffDto": {
+        "properties": {
+          "role": {
+            "enum": [
+              "support",
+              "super"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "role"
+        ],
+        "type": "object"
+      },
+      "StudyEntryDto": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "note",
+              "bookmark"
+            ],
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "position",
+          "text"
+        ],
+        "type": "object"
+      },
+      "StudyLocationDto": {
+        "properties": {
+          "course": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "lesson": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course",
+          "lesson"
+        ],
+        "type": "object"
+      },
+      "StudyPageDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/StudyEntryDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "StudyTargetDto": {
+        "properties": {
+          "course": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "lesson": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course",
+          "lesson",
+          "id"
+        ],
+        "type": "object"
+      },
+      "SupportAccountDto": {
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/SupportClaimDto"
+            },
+            "type": "array"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "orders": {
+            "$ref": "#/components/schemas/SupportOrdersDto"
+          },
+          "role": {
+            "nullable": true,
+            "type": "string"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "teams": {
+            "items": {
+              "$ref": "#/components/schemas/SupportTeamDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "suspended",
+          "role",
+          "teams",
+          "claims",
+          "orders"
+        ],
+        "type": "object"
+      },
+      "SupportClaimDto": {
+        "properties": {
+          "claimedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "course": {
+            "type": "string"
+          },
+          "orderId": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderId",
+          "course",
+          "claimedAt"
+        ],
+        "type": "object"
+      },
+      "SupportOrderDto": {
+        "properties": {
+          "course": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "remaining": {
+            "nullable": true,
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "team": {
+            "nullable": true,
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "course",
+          "team",
+          "remaining",
+          "disabled",
+          "quantity",
+          "status",
+          "total",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "SupportOrdersDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/SupportOrderDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "SupportTeamDto": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      },
+      "TeamCheckoutDto": {
+        "properties": {
+          "catalogVersion": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "course": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "outcome": {
+            "default": "completed",
+            "enum": [
+              "completed",
+              "failed",
+              "canceled"
             ],
             "type": "string"
           },
           "quantity": {
             "maximum": 100,
             "minimum": 1,
-            "type": "number"
+            "type": "integer"
           },
           "requestId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "seatRequestId": {
             "format": "uuid",
             "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
             "type": "string"
@@ -2566,9 +4386,62 @@
         },
         "required": [
           "course",
+          "catalogVersion",
           "requestId",
           "teamId",
           "quantity"
+        ],
+        "type": "object"
+      },
+      "TeamOrdersPageDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/OrderDto"
+            },
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CursorPaginationMetadataResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
+      "TermDto": {
+        "properties": {
+          "definition": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "definition"
+        ],
+        "type": "object"
+      },
+      "TransferDto": {
+        "properties": {
+          "memberId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "teamId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "teamId",
+          "memberId"
         ],
         "type": "object"
       },
@@ -2754,6 +4627,31 @@
         },
         "required": [
           "version"
+        ],
+        "type": "object"
+      },
+      "WriteStudyDto": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "note",
+              "bookmark"
+            ],
+            "type": "string"
+          },
+          "position": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "text": {
+            "maxLength": 10000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "position",
+          "text"
         ],
         "type": "object"
       }
@@ -2945,6 +4843,8 @@
             "description": ""
           }
         },
+        "security": [],
+        "summary": "",
         "tags": [
           "Courses"
         ]
@@ -3026,6 +4926,134 @@
         ]
       }
     },
+    "/api/courses/certificates": {
+      "get": {
+        "operationId": "CertificateController_list",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "credential",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CertificatePageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/certificates/{id}": {
+      "get": {
+        "operationId": "CertificateController_verify",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CertificateVerificationDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [],
+        "summary": "",
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/certificates/{id}/pdf": {
+      "get": {
+        "operationId": "CertificateController_download",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
     "/api/courses/claims/{link}": {
       "get": {
         "operationId": "LicensingController_preview",
@@ -3067,6 +5095,16 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClaimDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
@@ -3087,6 +5125,221 @@
         ]
       }
     },
+    "/api/courses/joins": {
+      "get": {
+        "operationId": "JoinController_mine",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "request",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Membership"
+        ]
+      },
+      "post": {
+        "operationId": "JoinController_apply",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinInputDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Membership"
+        ]
+      }
+    },
+    "/api/courses/joins/code": {
+      "post": {
+        "operationId": "JoinController_code",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinCodeDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Membership"
+        ]
+      }
+    },
+    "/api/courses/joins/team": {
+      "get": {
+        "operationId": "JoinController_team",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "request",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Membership"
+        ]
+      }
+    },
+    "/api/courses/joins/{id}": {
+      "post": {
+        "operationId": "JoinController_decide",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinDecisionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Membership"
+        ]
+      }
+    },
     "/api/courses/library": {
       "get": {
         "operationId": "LicensingController_library",
@@ -3097,7 +5350,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/CourseAccessDto"
+                    "$ref": "#/components/schemas/LibraryEntryDto"
                   },
                   "type": "array"
                 }
@@ -3108,6 +5361,130 @@
         },
         "tags": [
           "Courses"
+        ]
+      }
+    },
+    "/api/courses/library/offers": {
+      "get": {
+        "operationId": "LicensingController_offers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CourseSummaryDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/notices": {
+      "get": {
+        "operationId": "NoticesController_inbox",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Notices"
+        ]
+      }
+    },
+    "/api/courses/notices/read": {
+      "post": {
+        "operationId": "NoticesController_markRead",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadNoticesDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Notices"
+        ]
+      }
+    },
+    "/api/courses/notices/status": {
+      "get": {
+        "operationId": "NoticesController_status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoticeStatusDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Notices"
         ]
       }
     },
@@ -3124,6 +5501,61 @@
                     "$ref": "#/components/schemas/OrderDto"
                   },
                   "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/orders/history": {
+      "get": {
+        "operationId": "OrdersController_historyForBuyer",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamOrdersPageDto"
                 }
               }
             },
@@ -3162,7 +5594,170 @@
         ]
       }
     },
+    "/api/courses/orders/receipt/{requestId}": {
+      "get": {
+        "operationId": "OrdersController_receipt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "requestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/orders/requests": {
+      "get": {
+        "operationId": "OrdersController_pending",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeatRequestsPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      },
+      "post": {
+        "operationId": "OrdersController_requestSeats",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestSeatsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
     "/api/courses/orders/team": {
+      "get": {
+        "operationId": "OrdersController_history",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamOrdersPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      },
       "post": {
         "operationId": "OrdersController_team",
         "parameters": [],
@@ -3189,6 +5784,634 @@
         ]
       }
     },
+    "/api/courses/ownership/close": {
+      "post": {
+        "operationId": "OwnershipController_close",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseTeamDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Membership"
+        ]
+      }
+    },
+    "/api/courses/ownership/transfer": {
+      "post": {
+        "operationId": "OwnershipController_transfer",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Membership"
+        ]
+      }
+    },
+    "/api/courses/reports": {
+      "get": {
+        "operationId": "ReportingController_list",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "expectedTeam",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "course",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "new",
+                "started",
+                "completed"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Team reporting"
+        ]
+      }
+    },
+    "/api/courses/reports/csv": {
+      "get": {
+        "operationId": "ReportingController_download",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "expectedTeam",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "course",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "new",
+                "started",
+                "completed"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Team reporting"
+        ]
+      }
+    },
+    "/api/courses/staff": {
+      "get": {
+        "operationId": "StaffController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Staff"
+        ]
+      }
+    },
+    "/api/courses/staff/access": {
+      "post": {
+        "operationId": "StaffController_access",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffAccessDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Staff"
+        ]
+      }
+    },
+    "/api/courses/staff/audit": {
+      "get": {
+        "operationId": "StaffController_audit",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Staff"
+        ]
+      }
+    },
+    "/api/courses/staff/catalog": {
+      "get": {
+        "operationId": "StaffController_offers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CourseSummaryDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Staff"
+        ]
+      },
+      "post": {
+        "operationId": "StaffController_publish",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Staff"
+        ]
+      }
+    },
+    "/api/courses/staff/grant": {
+      "post": {
+        "operationId": "StaffController_grant",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrantDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Staff"
+        ]
+      }
+    },
+    "/api/courses/staff/lookup": {
+      "get": {
+        "operationId": "StaffController_lookup",
+        "parameters": [
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "format": "email",
+              "maxLength": 254,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportAccountDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Staff"
+        ]
+      }
+    },
+    "/api/courses/staff/replace/{id}": {
+      "post": {
+        "operationId": "StaffController_replace",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplacedDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Staff"
+        ]
+      }
+    },
+    "/api/courses/{course}/assessments/{task}": {
+      "get": {
+        "operationId": "AssessmentController_history",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "task",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentHistoryDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      },
+      "post": {
+        "operationId": "AssessmentController_submit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "task",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssessmentInputDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResultDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
     "/api/courses/{course}/lesson": {
       "get": {
         "operationId": "LicensingController_lesson",
@@ -3198,10 +6421,6 @@
             "name": "course",
             "required": true,
             "schema": {
-              "enum": [
-                "llm-fundamentals",
-                "ai-engineering-crash-course"
-              ],
               "type": "string"
             }
           }
@@ -3220,6 +6439,646 @@
         },
         "tags": [
           "Courses"
+        ]
+      }
+    },
+    "/api/courses/{course}/materials/{file}": {
+      "get": {
+        "operationId": "LearningController_material",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "expires",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{13}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "signature",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "audio/mpeg": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "video/webm": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          },
+          "206": {
+            "content": {
+              "audio/mpeg": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "video/webm": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Partial content"
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/{course}/playback": {
+      "put": {
+        "operationId": "LearningController_playback",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePlaybackDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaybackDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/{course}/player": {
+      "get": {
+        "operationId": "LearningController_player",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lesson",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/{course}/practice/{task}": {
+      "post": {
+        "operationId": "PracticeController_submit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "task",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PracticeInputDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PracticeResultDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/{course}/practice/{task}/{id}": {
+      "get": {
+        "operationId": "PracticeController_read",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "task",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PracticeResultDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/{course}/progress": {
+      "get": {
+        "operationId": "LearningController_progress",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseProgressDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      },
+      "put": {
+        "operationId": "LearningController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveReadingDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadingDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/{course}/study/{lesson}": {
+      "get": {
+        "operationId": "StudyController_list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "lesson",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the final record from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUIDv7 ID of the first record on the current page. Use this to fetch newer records.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      },
+      "post": {
+        "operationId": "StudyController_create",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "lesson",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WriteStudyDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyEntryDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      }
+    },
+    "/api/courses/{course}/study/{lesson}/{id}": {
+      "delete": {
+        "operationId": "StudyController_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "lesson",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      },
+      "get": {
+        "operationId": "StudyController_read",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "lesson",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyEntryDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Learning"
+        ]
+      },
+      "put": {
+        "operationId": "StudyController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "lesson",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WriteStudyDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyEntryDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Learning"
         ]
       }
     },

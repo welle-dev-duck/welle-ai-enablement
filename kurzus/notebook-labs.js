@@ -21,8 +21,8 @@ function labText(el,variants){
 guideLabs[3]={
  title:'Keresd meg a projekt fájlját',
  html:`<p>Most a saját mappádban állsz. A cél, hogy a képernyőn megjelenjen a <code>package.json</code> fájl neve. Válassz az ablak alatti gombok közül.</p>
- <div class="macShell"><div class="macBar"><i aria-hidden="true"></i>Terminal</div>
- <div class="macBody"><div class="nbPrompt"></div><pre></pre></div></div>
+ <figure class="macScene"><div class="macShell"><div class="macBar"><i aria-hidden="true"></i>Terminal</div>
+ <div class="macBody"><div class="nbPrompt"></div><pre></pre></div></div></figure>
  <div class="nbCommands"><button data-cmd="ls">Tartalom listázása</button>
  <button data-cmd="cd cadence">Belépés a cadence mappába</button>
  <button data-cmd="cd ..">Vissza egy szintet</button></div><output></output>`,
@@ -159,7 +159,7 @@ guideLabs[38]={
    ['Másik embernek vagy másik programnak adod át?', 'Átadás. Írd le a célt, a jelenlegi állapotot és a következő próbát.',1],
    ['Szükség lesz a mostani előzményre?',2,'Tiszta lap. Mentsd a kész munkát, majd új beszélgetésben kezdd a független feladatot.'],
    ['Van elég hely, és ugyanitt szeretnéd folytatni?','Folytatás. Maradj ebben a beszélgetésben, hogy a részletek kéznél legyenek.',3],
-   ['Önállóan elvégezhető a következő feladat külön is?','Alügynök. Adj pontos megbízást, és kérj rövid jelentést a végén.','Tömörítés. Rögzítsd a feltételeket, majd ellenőrizd a kivonatot, mielőtt továbblépsz.']
+   ['Önállóan elvégezhető a következő feladat külön is?','Subagent. Adj pontos megbízást, és kérj rövid jelentést a végén.','Tömörítés. Rögzítsd a feltételeket, majd ellenőrizd a kivonatot, mielőtt továbblépsz.']
   ]
   const path=[]
   const box=el.querySelector('.nbDecision')

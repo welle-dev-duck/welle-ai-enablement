@@ -1,27 +1,12 @@
 "use client";
-import { ErrorToast } from "@/components/ui/error-toast";
+import Link from "next/link";
+import { ArrowRight, Mail } from "lucide-react";
+import { entryQuery } from "../../shared/entry-query";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldSeparator,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Required } from "@/components/ui/required";
 import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "../auth-client";
 import { AuthCodeSchema, AuthEmailSchema } from "../../shared/auth.schemas";
@@ -36,15 +21,26 @@ import { EmailOtpField } from "./email-otp-field";
 export function SignInForm({
   redirectTo = "/app",
   invitationId,
+  providerInterrupted = false,
+  reauthenticate = false,
 }: {
   redirectTo?: string;
   invitationId?: string;
+  providerInterrupted?: boolean;
+  reauthenticate?: boolean;
 }) {
   const t = useTranslations("authFlow");
   const router = useRouter();
   const [step, setStep] = useState<AuthStep>(AuthStep.EMAIL);
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(
+    providerInterrupted ? t("providerInterrupted") : "",
+  );
+  const search = useSearchParams();
+  const links = entryQuery(search);
+  links.set("from", "sign-in");
+  const [resent, setResent] = useState(false);
+  const [editing, setEditing] = useState(false);
   const emailForm = useForm({
     resolver: zodResolver(AuthEmailSchema),
     defaultValues: { email: "" },
@@ -70,6 +66,7 @@ export function SignInForm({
         setError(t("sendError"));
         return;
       }
+      setResent(step === AuthStep.CODE);
       countdown.restart();
       codeForm.reset();
       setStep(AuthStep.CODE);
@@ -89,6 +86,8 @@ export function SignInForm({
         setError(t("verifyError"));
         return;
       }
+      // A verified code cannot be reused on the next sign-in in this tab.
+      countdown.clear();
       router.push(redirectTo);
       router.refresh();
     } catch {
@@ -102,7 +101,10 @@ export function SignInForm({
     setPending(true);
     setError("");
     try {
+      const retry = new URL("/auth/sign-in", window.location.origin);
+      retry.search = entryQuery(search).toString();
       const result = await authClient.signIn.social({
+        errorCallbackURL: retry.href,
         provider,
         callbackURL: new URL(redirectTo, window.location.origin).href,
       });
@@ -114,142 +116,148 @@ export function SignInForm({
     }
   }
 
+  const invalid = emailForm.formState.errors.email;
+  if (step === AuthStep.EMAIL)
+    return (
+      <>
+        <h1>{t(reauthenticate ? "reauthTitle" : "title")}</h1>
+        <p className="entry-intro">
+          {t(
+            invitationId
+              ? "invitationHint"
+              : reauthenticate
+                ? "reauthIntro"
+                : "intro",
+          )}
+        </p>
+        <form
+          noValidate
+          onSubmit={emailForm.handleSubmit(async () => {
+            if (countdown.remaining > 0) {
+              setError("");
+              setStep(AuthStep.CODE);
+            } else await sendCode();
+          })}
+        >
+          <label className="entry-label" htmlFor="email">
+            {t("email")}
+          </label>
+          <div className="entry-mail">
+            <Mail aria-hidden="true" size={21} strokeWidth={1.6} />
+            <input
+              {...emailForm.register("email")}
+              autoFocus={editing}
+              id="email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="anna@example.com"
+              aria-invalid={Boolean(invalid)}
+              aria-describedby={invalid || error ? "email-feedback" : undefined}
+              disabled={!emailForm.formState.isReady || pending}
+            />
+          </div>
+          {(invalid || error) && (
+            <p id="email-feedback" role="alert" className="entry-warning">
+              {invalid ? t("invalidEmail") : error}
+            </p>
+          )}
+          <button
+            type="submit"
+            className="entry-primary"
+            disabled={pending || !emailForm.formState.isReady}
+          >
+            {t("continueEmail")}
+            {pending ? <Spinner /> : <ArrowRight aria-hidden="true" />}
+          </button>
+        </form>
+        <div className="entry-or">{t("or")}</div>
+        <div className="entry-providers">
+          <button
+            type="button"
+            className="entry-choice"
+            aria-label={t("continueApple")}
+            disabled={pending}
+            onClick={() => void social(AuthProvider.APPLE)}
+          >
+            <AppleIcon aria-hidden="true" />
+            Apple
+          </button>
+          <button
+            type="button"
+            className="entry-choice"
+            aria-label={t("continueGoogle")}
+            disabled={pending}
+            onClick={() => void social(AuthProvider.GOOGLE)}
+          >
+            <GoogleIcon aria-hidden="true" />
+            Google
+          </button>
+        </div>
+        <p className="entry-terms">
+          {t.rich("legal", {
+            terms: (text) => <Link href={"/terms?" + links}>{text}</Link>,
+            privacy: (text) => <Link href={"/privacy?" + links}>{text}</Link>,
+          })}
+        </p>
+      </>
+    );
   return (
-    <div className="flex flex-col gap-6">
-      <Card>
-        <CardHeader className="text-center">
-          <CardTitle role="heading" aria-level={1}>
-            {t(step === AuthStep.EMAIL ? "title" : "codeTitle")}
-          </CardTitle>
-          <CardDescription>
-            {step === AuthStep.EMAIL
-              ? t("intro")
-              : t("codeDescription", { email })}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <FieldGroup>
-            {invitationId && (
-              <p className="workshop-notice text-xs">{t("invitationHint")}</p>
-            )}
-            {error && <ErrorToast message={error} />}
-            {step === AuthStep.EMAIL ? (
-              <>
-                <div className="entry-providers">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full"
-                    disabled={pending}
-                    onClick={() => void social(AuthProvider.APPLE)}
-                  >
-                    <AppleIcon data-icon="inline-start" />
-                    {t("continueApple")}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full"
-                    disabled={pending}
-                    onClick={() => void social(AuthProvider.GOOGLE)}
-                  >
-                    <GoogleIcon data-icon="inline-start" />
-                    {t("continueGoogle")}
-                  </Button>
-                </div>
-                <FieldSeparator className="my-3">{t("or")}</FieldSeparator>
-                <form
-                  noValidate
-                  className="space-y-5"
-                  onSubmit={emailForm.handleSubmit(async () => {
-                    if (countdown.remaining > 0) {
-                      setError("");
-                      setStep(AuthStep.CODE);
-                    } else await sendCode();
-                  })}
-                >
-                  <Field>
-                    <FieldLabel htmlFor="email">
-                      <Required text={t("email")} />
-                    </FieldLabel>
-                    <Input
-                      {...emailForm.register("email")}
-                      id="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      placeholder="name@example.com"
-                      aria-invalid={Boolean(emailForm.formState.errors.email)}
-                      disabled={pending}
-                    />
-                    {emailForm.formState.errors.email && (
-                      <FieldError>{t("invalidEmail")}</FieldError>
-                    )}
-                  </Field>
-                  <Button type="submit" className="w-full" disabled={pending}>
-                    {pending && <Spinner />}
-                    {t("continueEmail")}
-                  </Button>
-                </form>
-              </>
-            ) : (
-              <>
-                <form
-                  noValidate
-                  className="space-y-5"
-                  onSubmit={codeForm.handleSubmit(verify)}
-                >
-                  <Controller
-                    control={codeForm.control}
-                    name="otp"
-                    render={({ field, fieldState }) => (
-                      <EmailOtpField
-                        {...field}
-                        label={t("code")}
-                        error={
-                          fieldState.invalid ? t("invalidCode") : undefined
-                        }
-                        disabled={pending}
-                      />
-                    )}
-                  />
-                  <Button type="submit" className="w-full" disabled={pending}>
-                    {pending && <Spinner />}
-                    {t("verify")}
-                  </Button>
-                </form>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full"
-                  disabled={pending || countdown.remaining > 0}
-                  onClick={() => void sendCode()}
-                >
-                  {countdown.remaining > 0
-                    ? t("resendIn", { seconds: countdown.remaining })
-                    : t("resend")}
-                </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  disabled={pending}
-                  onClick={() => {
-                    setStep(AuthStep.EMAIL);
-                    codeForm.reset();
-                    setError("");
-                  }}
-                >
-                  {t("changeEmail")}
-                </Button>
-              </>
-            )}
-          </FieldGroup>
-        </CardContent>
-      </Card>
-      <p className="text-center text-xs text-balance text-muted-foreground">
-        {t("terms")}
+    <>
+      <h1>{t(resent ? "againTitle" : "codeTitle")}</h1>
+      <p className="entry-intro" role="status">
+        {t("codeSent")}
+        <br />
+        <strong>{email}</strong>
       </p>
-    </div>
+      <form noValidate onSubmit={codeForm.handleSubmit(verify)}>
+        <Controller
+          control={codeForm.control}
+          name="otp"
+          render={({ field, fieldState }) => (
+            <EmailOtpField
+              {...field}
+              label={t("code")}
+              incomplete={fieldState.invalid}
+              error={error}
+              disabled={pending}
+              onChange={(v) => {
+                setError("");
+                field.onChange(v);
+              }}
+            />
+          )}
+        />
+        <button className="entry-primary" type="submit" disabled={pending}>
+          {t("verify")}
+          {pending ? <Spinner /> : <ArrowRight aria-hidden="true" />}
+        </button>
+      </form>
+      <button
+        type="button"
+        className="entry-link"
+        disabled={pending || countdown.remaining > 0}
+        onClick={() => void sendCode()}
+      >
+        {countdown.remaining > 0
+          ? t("resendIn", { seconds: countdown.remaining })
+          : t("resend")}
+      </button>
+      <button
+        type="button"
+        className="entry-link"
+        disabled={pending}
+        onClick={() => {
+          setEditing(true);
+          setStep(AuthStep.EMAIL);
+          setResent(false);
+          codeForm.reset();
+          setError("");
+        }}
+      >
+        {t("changeAddress")}
+      </button>
+    </>
   );
 }
 

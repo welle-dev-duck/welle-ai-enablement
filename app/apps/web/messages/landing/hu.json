@@ -122,7 +122,7 @@
       {
         "title": "A feladat tisztázása",
         "time": "25 perc",
-        "description": "Beállítod a munkakörnyezetet, és rögzíted a feladat határait. Eldöntöd, mely kérdésekre kell választ kapnod, mielőtt az ügynök dolgozni kezd."
+        "description": "Beállítod a munkakörnyezetet, és rögzíted a feladat határait. Eldöntöd, mely kérdésekre kell választ kapnod, mielőtt az agent dolgozni kezd."
       },
       {
         "title": "Specifikáció",
@@ -137,7 +137,7 @@
       {
         "title": "Megvalósítás tesztekkel",
         "time": "65 perc",
-        "description": "Az ügynökkel kis lépésekben haladsz. Minden módosítás után megnézed, pontosan mi változott, és mit bizonyít a teszt eredménye."
+        "description": "Az agenttel kis lépésekben haladsz. Minden módosítás után megnézed, pontosan mi változott, és mit bizonyít a teszt eredménye."
       },
       {
         "title": "Független kódellenőrzés",

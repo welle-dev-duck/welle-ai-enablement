@@ -1,3 +1,4 @@
+import { ApiOperation } from '@nestjs/swagger';
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
@@ -12,6 +13,7 @@ export class CatalogController {
   constructor(private readonly catalog: CatalogService) {}
 
   @AllowAnonymous()
+  @ApiOperation({ security: [] })
   @Get()
   @ApiOkResponse({ type: [CourseSummaryDto] })
   list() {
