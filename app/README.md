@@ -60,7 +60,7 @@ Keep the standalone course at `../kurzus/` alongside `app/`. Check out the Git L
 
 In **Csapatom**, manage invitations, join requests and team membership separately from seat activation. Team managers can export a filtered CSV of current members. External and former members count toward consumed capacity without sharing private study activity. A stale report link requires a reload after a team switch.
 
-Use the [admin host](http://admin.localhost:3001/admin) for staff support, complimentary access, audit history, account controls and private offer settings. See [module ownership](apps/backend/docs/module-ownership.md) for initial Super Admin provisioning. Staff permissions are separate from team roles. Invitations, purchases, activations, decisions, completions and certificate issuance use the notification outbox. Signed-in learners open their inbox from the bell beside **Fiókom**. The dot stays visible until all pages containing unread notices have been viewed. Only notices on the opened page are marked as read.
+Use the [admin host](http://admin.localhost:3001/admin) for staff support, complimentary access, audit history, account controls and private offer settings. See [module ownership](apps/backend/docs/module-ownership.md) for initial Super Admin provisioning. Staff permissions are separate from team roles. Invitations, purchases, activations, decisions, completions and certificate issuance use the notification outbox. The bell beside **Fiókom** shows the five most recent notices. **Összes értesítés** opens the full inbox. Opening the preview or an inbox page marks only its notices as read. The dot stays visible while any other notice is unread.
 
 ## Included
 

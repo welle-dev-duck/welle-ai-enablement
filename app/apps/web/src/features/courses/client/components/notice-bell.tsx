@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Bell } from "lucide-react";
+import { ArrowRight, Bell } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  InboxDtoSchema,
   NoticeStatusDtoSchema,
   ReadNoticesDtoSchema,
 } from "@/generated/api.schemas";
 import { apiJson, apiRequest } from "@/lib/api-client";
 import { useT } from "@/i18n/use-t";
+import { HeaderDropdown } from "./header-dropdown";
+import { NoticeList } from "./notice-list";
 
 const queryKey = ["courses", "notices", "status"] as const;
 
@@ -26,17 +29,60 @@ export function NoticeBell({ inInbox }: { inInbox: boolean }) {
   });
   const label = data?.hasUnread ? t("courses.inboxUnread") : t("courses.inbox");
   return (
-    <Link
-      className="noticeBell"
-      href="/inbox"
-      prefetch={false}
-      aria-label={label}
-      title={label}
-      aria-current={inInbox ? "page" : undefined}
-      data-unread={data?.hasUnread}
+    <HeaderDropdown
+      className="noticeDropdown"
+      trigger={
+        <summary
+          className="noticeBell"
+          role="button"
+          aria-label={label}
+          title={label}
+          data-active={inInbox}
+          data-unread={data?.hasUnread}
+        >
+          <Bell size={21} strokeWidth={1.8} aria-hidden="true" />
+        </summary>
+      }
     >
-      <Bell size={21} strokeWidth={1.8} aria-hidden="true" />
-    </Link>
+      <div className="noticePanel">
+        <strong className="noticeHeading">{t("courses.inbox")}</strong>
+        <RecentNotices />
+        <Link className="noticeAll" href="/inbox" prefetch={false}>
+          {t("courses.allNotices")} <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+      </div>
+    </HeaderDropdown>
+  );
+}
+
+function RecentNotices() {
+  const t = useT();
+  const { data, isPending } = useQuery({
+    queryKey: ["courses", "notices", "recent"],
+    queryFn: ({ signal }) =>
+      apiJson("/api/courses/notices?limit=5", InboxDtoSchema, { signal }),
+    gcTime: 0,
+    retry: 1,
+  });
+  const unreadIds = useMemo(
+    () => data?.data.filter((item) => item.unread).map((item) => item.id) ?? [],
+    [data],
+  );
+  if (!data || !data.data.length)
+    return (
+      <p className="noticeMessage" role="status">
+        {isPending
+          ? t("courses.loadingNotices")
+          : data
+            ? t("courses.emptyInbox")
+            : t("courses.noticesFailed")}
+      </p>
+    );
+  return (
+    <>
+      <NoticeList items={data.data} compact />
+      <ReadNotices ids={unreadIds} />
+    </>
   );
 }
 

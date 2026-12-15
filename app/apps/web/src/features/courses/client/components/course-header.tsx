@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { HeaderDropdown } from "./header-dropdown";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -93,40 +94,16 @@ export function AccountMenu({
   const t = useT();
   const path = usePathname();
   const router = useRouter();
-  const menu = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const element = menu.current!;
-    const dismiss = (event: Event) => {
-      if (element.open && !element.contains(event.target as Node))
-        element.open = false;
-    };
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("focusin", dismiss);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("focusin", dismiss);
-    };
-  }, []);
   return (
-    <details
+    <HeaderDropdown
       className="account"
-      ref={menu}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && event.currentTarget.open) {
-          event.currentTarget.open = false;
-          event.currentTarget.querySelector("summary")?.focus();
-        }
-      }}
+      trigger={
+        <summary>
+          {t("courses.account")} <ChevronDown size={16} />
+        </summary>
+      }
     >
-      <summary>
-        {t("courses.account")} <ChevronDown size={16} />
-      </summary>
-      <div
-        onClick={(event) => {
-          if ((event.target as Element).closest("a, button"))
-            menu.current!.open = false;
-        }}
-      >
+      <div>
         <strong>{email}</strong>
         <Link
           aria-current={path === "/profile" ? "page" : undefined}
@@ -159,6 +136,6 @@ export function AccountMenu({
           {t("courses.signOut")}
         </button>
       </div>
-    </details>
+    </HeaderDropdown>
   );
 }

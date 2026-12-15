@@ -39,12 +39,30 @@ test("verified email replacement preserves the buyer, order and course after sig
     ]);
     const header = page.locator("header.bar");
     const account = header.locator("summary", { hasText: "Fiókom" });
-    const bell = header.getByRole("link", { name: /Értesítések/ });
+    const bell = header.getByRole("button", { name: /Értesítések/ });
     await expect(bell).toBeInViewport({ ratio: 1 });
     await expect(bell).toHaveAttribute("data-unread", "true");
     await expect(bell).toHaveAccessibleName(/olvasatlan/);
     await expect(header.locator("details a[href='/inbox']")).toHaveCount(0);
+    const lessonUrl = page.url();
+    const panel = header.locator(".noticePanel");
     await bell.click();
+    await expect(panel.locator("li")).toHaveCount(2);
+    await expect(page).toHaveURL(lessonUrl);
+    await expect(panel).toBeInViewport({ ratio: 1 });
+    await expect(
+      panel.getByRole("link", { name: "A kurzusod elérhető" }),
+    ).toHaveAttribute("href", /^\/learn\//);
+    await expect(bell).toHaveAttribute("data-unread", "false");
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(bell).toBeFocused();
+    await bell.click();
+    await account.click();
+    await expect(panel).toBeHidden();
+    await bell.click();
+    await expect(header.locator(".account[open]")).toHaveCount(0);
+    await panel.getByRole("link", { name: "Összes értesítés" }).click();
     await expect(page.locator("#inbox h1")).toHaveText("Értesítések");
     await expect(page.locator(".noticeList a")).toHaveCount(2);
     await expect(page.locator(".noticeList time").first()).toBeVisible();
@@ -69,6 +87,10 @@ test("verified email replacement preserves the buyer, order and course after sig
       "Tanulmányaim",
       "Csapatom",
     ]);
+    await bell.click();
+    await expect(panel.locator("li")).toHaveCount(2);
+    await page.locator("#first-name").click();
+    await expect(panel).toBeHidden();
     await page.locator("#first-name").fill("Anna");
     await page.locator("#last-name").fill("Nagy");
     await page.getByRole("button", { name: "Mentés", exact: true }).click();

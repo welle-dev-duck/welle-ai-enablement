@@ -52,11 +52,18 @@
   outline-offset: 3px;
 }
 .bar .accountActions {
+  position: relative;
+  z-index: 8;
   display: flex;
   align-items: center;
   gap: clamp(6px, 1vw, 16px);
 }
+.bar .noticeDropdown[open] .noticeBell,
+.bar .noticeBell[data-active="true"] {
+  color: #254df1;
+}
 .bar .noticeBell {
+  cursor: pointer;
   display: grid;
   place-items: center;
   position: relative;
@@ -75,28 +82,114 @@
   background: #e33143;
   box-shadow: 0 0 0 2px #f4f6fa;
 }
-.bar .account {
-  position: relative;
-  z-index: 8;
-}
-.bar .account summary::-webkit-details-marker {
+.bar .accountActions summary::-webkit-details-marker {
   display: none;
 }
 .bar .account[open] summary svg {
   transform: rotate(180deg);
 }
+.bar .noticePanel,
 .bar .account div {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
   display: grid;
-  padding: 8px;
   background: white;
   border: 1px solid #dbe0eb;
   border-radius: 16px;
-  width: min(290px, 88vw);
   overflow-wrap: anywhere;
   box-shadow: 0 12px 30px #18285814;
+}
+.bar .account div {
+  padding: 8px;
+  width: min(290px, 88vw);
+}
+.bar .noticePanel {
+  width: min(400px, 88vw);
+  max-height: calc(100dvh - var(--header-height) / 2 - 46px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.bar .noticeHeading {
+  padding: 17px 20px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 670;
+  letter-spacing: -0.035em;
+  border-bottom: 1px solid #dbe0eb;
+}
+.bar .noticeMessage {
+  margin: 0;
+  padding: 26px 20px;
+  color: #41506a;
+  text-align: center;
+}
+.bar .recentNotices {
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.bar .recentNotices li + li {
+  border-top: 1px solid #e8ecf4;
+}
+.bar .recentNotices a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 5px 12px;
+  padding: 15px 18px;
+}
+.bar .recentNotices .noticeIcon {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #edf2ff;
+  color: #254df1;
+}
+.bar .noticeIcon svg {
+  width: 19px;
+  height: 19px;
+}
+.bar .recentNotices .noticeText {
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #41506a;
+}
+.bar .recentNotices strong {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #101522;
+}
+.bar .recentNotices time {
+  grid-column: 2;
+  color: #536380;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.bar .noticeAll {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 14px;
+  color: #254df1;
+  font-weight: 650;
+  border-top: 1px solid #dbe0eb;
+}
+.bar .noticePanel a:is(:hover, :focus-visible) {
+  background: #f4f7ff;
+  outline-offset: -3px;
+}
+.bar .recentNotices a:is(:hover, :focus-visible) strong {
+  color: #254df1;
 }
 .bar .account strong {
   padding: 10px 12px 14px;
