@@ -1123,80 +1123,39 @@
 #outline .chapterQuiz:hover {
   text-decoration: underline;
 }
-/* The Engineering reader uses the header and chapter navigation from kurzus/index.html. */
-body:has(.engineeringHeader) {
-  display: flex;
-  flex-direction: column;
-}
-body:has(.engineeringHeader) main.wrap {
-  order: -1;
-  margin-inline: auto;
-  padding-bottom: 50px;
-}
-body:has(.engineeringHeader) > .bar {
-  border-top: 1px solid var(--stroke);
-  border-bottom: 0;
-}
-/* Keep the single signed-in menu in the top row even when the site links move below the reader. */
-body:has(.engineeringHeader) > .bar .account {
-  position: absolute;
-  top: calc(var(--header-height) / 2);
-  right: max(var(--edge), (100% - var(--frame-width)) / 2);
-  transform: translateY(-50%);
-}
-body:has(.engineeringHeader) > .bar .brand {
-  font-size: 20px;
-}
-body:has(.engineeringHeader) > .bar .brand img {
-  display: none;
-}
-body:has(.engineeringHeader) > footer.wrap {
-  margin-top: 0;
-}
 .engineeringHeader {
   display: flex;
   align-items: center;
-  position: relative;
-  padding-right: 92px;
+  gap: clamp(12px, 2vw, 28px);
+  border-bottom: 1px solid var(--stroke);
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--muted);
 }
-.engineeringHeader::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: var(--stroke);
-  box-shadow: 0 0 0 100vw var(--stroke);
-  clip-path: inset(0 -100vw);
-  pointer-events: none;
-}
-.engineeringHeader .brand small {
-  margin-left: 10px;
-  padding-left: 17px;
-  border-left: 1px solid #adb8c9;
-  font-size: 16px;
-  letter-spacing: -0.028em;
-  line-height: 1.55;
-  font-weight: 550;
-}
-.engineeringHeader nav {
+.engineeringHeader :is(a, button) {
   display: flex;
   align-items: center;
-}
-.engineeringHeader nav a {
-  padding: 10px 0;
+  min-height: 46px;
   text-decoration: none;
 }
-.engineeringHeader nav a:hover {
+.engineeringHeader button {
+  justify-content: center;
+  margin-left: auto;
+  width: 44px;
+}
+.engineeringHeader :is(a, button):hover {
   color: var(--blue);
 }
-.engineeringHeader button {
-  background: var(--ink);
-  color: white;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+@media (max-width: 480px) {
+  .engineeringHeader {
+    font-size: clamp(12px, 3.4vw, 14px);
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .engineeringHeader button {
+    margin-left: 0;
+    width: 34px;
+  }
 }
 #results {
   scroll-margin-top: calc(var(--tools) + var(--dock) + 22px);
@@ -1245,42 +1204,6 @@ body:has(.engineeringHeader) > footer.wrap {
   scrollbar-color: #879bc6 #f1f4fb;
   overflow-anchor: none;
   scroll-padding-block: 20px;
-}
-@media (min-width: 761px) and (max-width: 980px) {
-  .engineeringHeader .brand small {
-    display: none;
-  }
-}
-@media (max-width: 760px) {
-  .engineeringHeader {
-    flex-wrap: wrap;
-    padding-right: 0;
-  }
-  .engineeringHeader .brand {
-    min-height: var(--header-height);
-  }
-  .engineeringHeader .brand small {
-    font-size: 13px;
-    padding-left: 10px;
-    margin-left: 4px;
-  }
-  .engineeringHeader button {
-    width: 38px;
-    height: 38px;
-    margin-right: 92px;
-  }
-  .engineeringHeader nav {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: space-between;
-    gap: 4px;
-    font-size: 14px;
-  }
-}
-@media (max-width: 420px) {
-  .engineeringHeader .brand small {
-    display: none;
-  }
 }
 @media (max-width: 740px) {
   .lessonPlayer[data-engineering="true"] #outline {

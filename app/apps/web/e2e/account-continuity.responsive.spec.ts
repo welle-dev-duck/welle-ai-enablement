@@ -37,9 +37,31 @@ test("verified email replacement preserves the buyer, order and course after sig
     expect(licenses).toMatchObject([
       { licenseId: expect.any(String), course: "llm-fundamentals" },
     ]);
-    await page.locator("summary", { hasText: "Fiókom" }).click();
+    const header = page.locator("header.bar");
+    const account = header.locator("summary", { hasText: "Fiókom" });
+    await account.click();
+    await header.getByRole("link", { name: "Értesítések" }).click();
+    await expect(page.locator("#inbox h1")).toHaveText("Értesítések");
+    await expect(page.locator(".noticeList a")).toHaveCount(2);
+    await expect(page.locator(".noticeList time").first()).toBeVisible();
+    await expect(header.locator("details")).not.toHaveAttribute("open", "");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await account.click();
+    await page.keyboard.press("Escape");
+    await expect(account).toBeFocused();
+    await account.click();
     await page.getByRole("link", { name: "Profil", exact: true }).click();
     await expect(page.locator("#first-name")).toHaveValue("Test");
+    await expect(account).toBeVisible();
+    await expect(header.locator("nav a")).toHaveText([
+      "Kurzusok",
+      "Tanulmányaim",
+      "Csapatom",
+    ]);
     await page.locator("#first-name").fill("Anna");
     await page.locator("#last-name").fill("Nagy");
     await page.getByRole("button", { name: "Mentés", exact: true }).click();

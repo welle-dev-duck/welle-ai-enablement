@@ -4,9 +4,6 @@ body:has(.lessonPlayer, .courseOverview) {
   --stroke: #cfd6e2;
   overflow-x: clip;
 }
-body:has(.lessonPlayer, .courseOverview) .account {
-  z-index: 8;
-}
 .courseHero .eyebrow:before {
   display: none;
 }

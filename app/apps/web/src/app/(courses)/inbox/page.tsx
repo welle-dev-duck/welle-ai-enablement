@@ -1,9 +1,37 @@
 import { pageCursor } from "@/features/courses/server/cursor";
 import Link from "next/link";
+import {
+  Award,
+  Bell,
+  BookOpen,
+  ChevronRight,
+  ReceiptText,
+  Users,
+} from "lucide-react";
+import "./inbox.css";
 import { getT } from "@/i18n/server";
 import { InboxDtoSchema } from "@/generated/api.schemas";
 import { courseRead, requireLearner } from "@/features/courses/server";
 import { Paging } from "@/features/courses/server/components/receipts";
+
+const noticeDate = new Intl.DateTimeFormat("hu-HU", {
+  timeZone: "Europe/Budapest",
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+function noticeIcon(href: string) {
+  if (href.startsWith("/learn/")) return BookOpen;
+  if (href.startsWith("/orders")) return ReceiptText;
+  if (href.startsWith("/library")) return Award;
+  if (href.startsWith("/team") || href.includes("/auth/invitation/"))
+    return Users;
+  return Bell;
+}
+
 export default async function Inbox({
   searchParams,
 }: {
@@ -18,23 +46,42 @@ export default async function Inbox({
     <section id="inbox">
       <h1>{t("courses.inbox")}</h1>
       {inbox?.data.length ? (
-        inbox.data.map((item) => (
-          <article key={item.id} className="box">
-            <time dateTime={item.createdAt}>
-              {new Date(item.createdAt).toLocaleString("hu-HU", {
-                timeZone: "Europe/Budapest",
-              })}
-            </time>
-            <h2>
-              <Link prefetch={false} href={item.href}>
-                {item.subject}
-              </Link>
-            </h2>
-            <p>{item.detail}</p>
-          </article>
-        ))
+        <ul className="noticeList">
+          {inbox.data.map((item) => {
+            const Icon = noticeIcon(item.href);
+            return (
+              <li key={item.id}>
+                <Link
+                  prefetch={false}
+                  href={item.href}
+                  aria-labelledby={"notice-" + item.id}
+                  aria-describedby={"detail-" + item.id}
+                >
+                  <span className="noticeIcon">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <span className="noticeText">
+                    <strong id={"notice-" + item.id}>{item.subject}</strong>
+                    <span id={"detail-" + item.id}>{item.detail}</span>
+                  </span>
+                  <time dateTime={item.createdAt}>
+                    {noticeDate.format(new Date(item.createdAt))}
+                  </time>
+                  <ChevronRight
+                    className="noticeArrow"
+                    size={19}
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       ) : (
-        <p>{t("courses.emptyInbox")}</p>
+        <p className="noticeEmpty">
+          <Bell size={24} aria-hidden="true" />
+          {t("courses.emptyInbox")}
+        </p>
       )}
       {inbox && <Paging section="inbox" page={inbox.pagination} />}
     </section>

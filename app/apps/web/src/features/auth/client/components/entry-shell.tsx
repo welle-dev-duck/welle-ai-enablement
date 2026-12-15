@@ -37,7 +37,7 @@ export function EntryShell({
   const t = useTranslations("workshop.auth");
   return (
     <div className="entry-shell">
-      <EntryHeader>{header}</EntryHeader>
+      {header ?? <EntryHeader />}
       <main className="wrap entry-body">
         <aside className="entry-story" aria-hidden="true">
           <p className="entry-tag">{t("eyebrow")}</p>

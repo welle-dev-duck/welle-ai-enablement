@@ -1,14 +1,11 @@
 "use client";
-import {
-  useConfirmation,
-  useSignOutGuard,
-} from "./client/components/confirmation";
+import { useConfirmation } from "./client/components/confirmation";
 import { Invite } from "./client/components/invite";
 import { useT } from "@/i18n/use-t";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { authClient } from "@/features/auth/client/auth-client";
 import { hasOrgRole, OrgRole } from "@/features/auth/shared/org-role.types";
 import {
@@ -28,37 +25,6 @@ import {
 } from "./courses.types";
 import { organizationSlugFromName } from "@/features/organization/client/slug";
 
-export function Account({ email }: { email: string }) {
-  const t = useT();
-  const allowSignOut = useSignOutGuard();
-
-  const router = useRouter();
-  return (
-    <details className="account">
-      <summary>
-        {t("courses.account")} <ChevronDown size={16} />
-      </summary>
-      <div>
-        <strong>{email}</strong>
-        <Link href="/inbox">{t("courses.inbox")}</Link>
-        <Link href="/profile">{t("courses.profile")}</Link>
-        <Link href="/library#certificates">{t("courses.certificates")}</Link>
-        <Link href="/settings">{t("courses.settings")}</Link>
-        <Link href="/orders">{t("courses.orders")}</Link>
-        <button
-          onClick={async () => {
-            if (!(await allowSignOut())) return;
-            await authClient.signOut();
-            router.replace("/courses");
-            router.refresh();
-          }}
-        >
-          {t("courses.signOut")}{" "}
-        </button>
-      </div>
-    </details>
-  );
-}
 class TeamError extends Error {}
 function useAction() {
   const t = useT();

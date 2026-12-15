@@ -4,12 +4,12 @@ import { BrowserNavigation } from "@/providers/browser-navigation";
 import { getT } from "@/i18n/server";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { getSession } from "@/features/auth/server/get-session";
 import { homeUrl, signInUrl } from "@/lib/course-hosts";
-import { Account } from "@/features/courses/actions";
+import {
+  CourseHeader,
+  CourseAccount,
+} from "@/features/courses/client/components/course-header";
 import "../site-frame.css";
 import "./courses.css";
 import "./academy.css";
@@ -43,39 +43,9 @@ export default async function CoursesLayout({
               ])}
             >
               <ConfirmationProvider>
-                <header className="bar">
-                  <div className="wrap">
-                    <a
-                      className="brand"
-                      href={homeUrl}
-                      aria-label={t("courses.homeLogo")}
-                    >
-                      <Image
-                        alt=""
-                        width={42}
-                        height={36}
-                        src="/assets/welle.svg"
-                      />
-                      Welle
-                    </a>
-                    <nav aria-label={t("courses.menu")}>
-                      <Link href="/courses">{t("courses.catalog")}</Link>
-                      {session && (
-                        <>
-                          <Link href="/library">{t("courses.library")}</Link>
-                          <Link href="/team">{t("courses.myTeam")}</Link>
-                        </>
-                      )}
-                    </nav>
-                    {session ? (
-                      <Account email={session.user.email} />
-                    ) : (
-                      <a className="cta ink" href={signInUrl("/library")}>
-                        {t("courses.login")} <ArrowUpRight size={18} />
-                      </a>
-                    )}
-                  </div>
-                </header>
+                <CourseHeader home={homeUrl} login={signInUrl("/library")}>
+                  {session && <CourseAccount email={session.user.email} />}
+                </CourseHeader>
                 <main className="wrap">{children}</main>
                 <footer className="wrap">
                   <span>Welle</span>

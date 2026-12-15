@@ -69,14 +69,11 @@ select:focus-visible {
   outline: 3px solid #df771a;
   outline-offset: 3px;
 }
-.bar .wrap,
-.bar nav,
 .cta,
 .back,
 .cardFoot,
 .cardFoot span,
 .row,
-.account summary,
 .courseMeta,
 .check,
 .total,
@@ -84,63 +81,14 @@ footer {
   display: flex;
   align-items: center;
 }
-.brand,
 .cta,
 .back,
-.bar nav a,
-.courseCard,
-.account a {
+.courseCard {
   text-decoration: none;
 }
-.bar {
-  border-bottom: 1px solid var(--stroke);
-}
-.bar .wrap,
-.engineeringHeader {
-  min-height: var(--header-height);
-  justify-content: space-between;
-}
-.bar nav,
-.engineeringHeader nav {
-  gap: clamp(14px, 2vw, 40px);
-  font-weight: 560;
-  font-size: clamp(15px, 1.15vw, 19px);
-}
-.bar nav a:hover,
-.account summary:hover,
 .textButton,
-.back:hover,
-.account button:hover,
-.account a:hover {
+.back:hover {
   color: var(--blue);
-}
-.account {
-  position: relative;
-  font-size: 15px;
-  z-index: 2;
-}
-.account summary {
-  min-height: 44px;
-  font-weight: 650;
-  gap: 8px;
-}
-.account div {
-  position: absolute;
-  top: calc(100% + 15px);
-  right: 0;
-  display: grid;
-  gap: 14px;
-  background: white;
-  padding: 22px;
-  border: 1px solid var(--stroke);
-  border-radius: 18px;
-  width: max-content;
-  max-width: 82vw;
-  overflow-wrap: anywhere;
-  box-shadow: 0 12px 30px #18285814;
-}
-.account button {
-  text-align: left;
 }
 main {
   padding-block: clamp(42px, 5vw, 84px) 90px;
@@ -493,13 +441,6 @@ footer span:first-child {
   font-weight: 730;
   letter-spacing: -0.06em;
 }
-@media (max-width: 1040px) {
-  .bar nav,
-  .engineeringHeader nav {
-    gap: 12px;
-    font-size: 13px;
-  }
-}
 @media (max-width: 850px) {
   .courseIntro {
     align-items: start;
@@ -524,29 +465,6 @@ footer span:first-child {
   }
   .coverArt img {
     left: 10%;
-  }
-}
-@media (max-width: 760px) {
-  .bar .cta {
-    padding: 10px 14px;
-    gap: 8px;
-    font-size: 14px;
-  }
-  .bar nav {
-    font-size: 14px;
-  }
-  .bar:has(.account) .wrap {
-    flex-wrap: wrap;
-  }
-  .bar:has(.account) .brand {
-    min-height: var(--header-height);
-  }
-  .bar:has(.account) nav {
-    order: 3;
-    flex: 1 0 100%;
-    padding-bottom: 12px;
-    justify-content: space-between;
-    gap: 8px;
   }
 }
 @media (max-width: 720px) {
@@ -589,10 +507,6 @@ footer span:first-child {
   }
 }
 @media (max-width: 355px) {
-  .bar .cta {
-    padding-inline: 10px;
-    gap: 4px;
-  }
   .cardBody {
     padding: 18px;
   }

@@ -139,12 +139,20 @@ test("navigate both licensed courses and return to a stable lesson address", asy
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       ).toBe(true);
-      const header = page.locator(
-        slug === "llm-fundamentals" ? "header.bar" : ".engineeringHeader",
-      );
+      const header = page.locator("header.bar");
+      await expect(page.locator("header")).toHaveCount(1);
       if (slug === "ai-engineering-crash-course") {
-        expect(await horizontalBounds(header)).toEqual(landing);
+        await expect(
+          page.getByRole("link", { name: "Engineering · Tanmenet" }),
+        ).toHaveAttribute("href", "/learn/" + slug + "?view=outline#tanmenet");
       }
+      await expect(header).toBeInViewport({ ratio: 1 });
+      await expect(header.locator("nav a")).toHaveText([
+        "Kurzusok",
+        "Tanulmányaim",
+        "Csapatom",
+      ]);
+      expect(await horizontalBounds(header.locator(".wrap"))).toEqual(landing);
       await expect(header.locator(`nav a[href="${home}"]`)).toHaveCount(0);
       await expect(account).toBeInViewport({ ratio: 1 });
       await account.click();

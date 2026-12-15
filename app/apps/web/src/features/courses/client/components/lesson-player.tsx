@@ -1,7 +1,6 @@
 "use client";
 import { useReading } from "../use-reading";
 import Link from "next/link";
-import Image from "next/image";
 import { useCourseProgress, finalAvailable } from "../use-course-progress";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -31,7 +30,6 @@ import type { Notebook as NotebookData } from "../../shared/notebook.types";
 import { modes } from "../../shared/reading.types";
 export function LessonPlayer({
   course,
-  homeUrl,
   slug,
   notebook,
   quizId,
@@ -40,7 +38,6 @@ export function LessonPlayer({
   lesson,
 }: {
   course: string;
-  homeUrl: string;
   slug: string;
   notebook?: NotebookData;
   quizId?: string;
@@ -237,34 +234,31 @@ export function LessonPlayer({
   return (
     <>
       {notebook && (
-        <header className="engineeringHeader">
-          <a
-            className="brand"
-            href={homeUrl}
-            aria-label={t("courses.homeLogo")}
+        <nav
+          className="engineeringHeader"
+          aria-label={t("courses.lectureMenu")}
+        >
+          <Link
+            href={"/learn/" + slug + "?view=outline#tanmenet"}
+            title={t("courses.syllabusTitle")}
+            aria-label={"Engineering · " + t("courses.syllabusTitle")}
           >
-            <Image src="/assets/welle.svg" width={43} height={36} alt="" />
-            Welle <small>Engineering</small>
+            Engineering
+          </Link>
+          <a
+            href="#results"
+            onClick={() => {
+              if (inNotebook) changeMode("reading");
+              requestAnimationFrame(() =>
+                document
+                  .getElementById("results")
+                  ?.scrollIntoView({ block: "start" }),
+              );
+            }}
+          >
+            {t("courses.lectureResults")}
           </a>
-          <nav aria-label={t("courses.lectureMenu")}>
-            <Link href={"/learn/" + slug + "?view=outline#tanmenet"}>
-              {t("courses.syllabusTitle")}
-            </Link>
-            <a
-              href="#results"
-              onClick={() => {
-                if (inNotebook) changeMode("reading");
-                requestAnimationFrame(() =>
-                  document
-                    .getElementById("results")
-                    ?.scrollIntoView({ block: "start" }),
-                );
-              }}
-            >
-              {t("courses.lectureResults")}
-            </a>
-            <Link href="/team#report">{t("courses.lectureReport")}</Link>
-          </nav>
+          <Link href="/team#report">{t("courses.lectureReport")}</Link>
           {lesson.recordings.length > 0 && (
             <button
               title={t("courses.voiceSettings")}
@@ -274,7 +268,7 @@ export function LessonPlayer({
               <Headphones size={22} strokeWidth={1.8} />
             </button>
           )}
-        </header>
+        </nav>
       )}
       <article
         className="lessonPlayer"

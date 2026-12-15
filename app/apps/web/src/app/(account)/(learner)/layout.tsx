@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { getSession } from "@/features/auth/server/get-session";
+import { homeUrl, signInUrl } from "@/lib/course-hosts";
+import { CourseHeader } from "@/features/courses/client/components/course-header";
+import { SettingsAccount } from "./settings-account";
 import { EntryShell } from "@/features/auth/client/components/entry-shell";
 import { NavigationBoundary } from "@/providers/navigation-boundary";
 import { QueryCacheProvider } from "@/providers/query-cache-provider";
@@ -15,19 +18,15 @@ export default async function LearnerSettings({
 }: {
   children: React.ReactNode;
 }) {
-  const t = await getT();
+  const [t, session] = await Promise.all([getT(), getSession()]);
   return (
     <QueryCacheProvider>
       <NavigationBoundary>
         <EntryShell
           header={
-            <Link
-              href="/library"
-              className="entry-back inline-flex items-center gap-2"
-            >
-              <ArrowLeft size={17} />
-              {t("courses.library")}
-            </Link>
+            <CourseHeader home={homeUrl} login={signInUrl("/library")}>
+              {session && <SettingsAccount email={session.user.email} />}
+            </CourseHeader>
           }
         >
           <nav className="entry-tabs" aria-label={t("courses.account")}>

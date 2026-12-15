@@ -14,7 +14,6 @@ import {
 } from "@/features/courses/server/notebook/guides";
 import { LessonPlayer } from "@/features/courses/client/components/lesson-player";
 import { ChapterQuiz } from "@/features/courses/client/components/chapter-quiz";
-import { homeUrl } from "@/lib/course-hosts";
 
 export default async function Lesson({
   params,
@@ -74,7 +73,6 @@ export default async function Lesson({
   return (
     <LessonPlayer
       key={player.id + (notes ? "-notes" : "")}
-      homeUrl={homeUrl}
       notebook={notebookFor(player)}
       quizId={quizId}
       startAtTop={lesson !== undefined}
