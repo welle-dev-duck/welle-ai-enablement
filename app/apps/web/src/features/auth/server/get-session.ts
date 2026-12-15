@@ -12,7 +12,7 @@ const readSession = cache(async (): Promise<SessionReadResult> => {
   if (!cookie) return { status: SessionStatus.ANONYMOUS, session: null };
   try {
     const response = await fetch(
-      `${process.env.BACKEND_URL ?? "http://localhost:3000/api"}/auth/get-session`,
+      `${process.env.BACKEND_URL ?? "http://localhost:3000/api"}/auth/get-session?disableCookieCache=true`,
       {
         headers: { cookie },
         cache: "no-store",

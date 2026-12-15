@@ -1,3 +1,5 @@
+import { coursePath, authOrigin } from "@/lib/course-hosts";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { SignInForm } from "@/features/auth/client/components/sign-in-form";
@@ -17,14 +19,21 @@ export default async function SignInPage({
   searchParams,
 }: {
   searchParams: Promise<{
+    course?: string;
     callback?: string;
     invitation?: string;
     reauth?: string;
   }>;
 }) {
-  const { callback, invitation, reauth } = await searchParams;
-  const next =
-    invitationPath(invitation) ?? invitationCallback(callback) ?? "/app";
+  const { course, callback, invitation, reauth } = await searchParams;
+  const courseLogin =
+    (await headers()).get("host") === new URL(authOrigin).host &&
+    !invitation &&
+    !callback;
+  const next = courseLogin
+    ? "/auth/course-return?to=" +
+      encodeURIComponent(coursePath(course ?? "/library"))
+    : (invitationPath(invitation) ?? invitationCallback(callback) ?? "/app");
   const session = await getSession();
 
   if (session?.user && reauth !== "1") {

@@ -5,6 +5,7 @@ process.env.E2E_RUN_ID ??= randomUUIDv7();
 const environment = {
   ...process.env,
   E2E_BUILD: "1",
+  WEB_URL: "http://localhost:4301",
   NODE_ENV: "test",
   BACKEND_URL: "http://127.0.0.1:4300/api",
 };

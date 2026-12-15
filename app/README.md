@@ -36,11 +36,21 @@ Existing checkouts can keep their original local data by retaining the backend e
 
 After seeding, sign in as demo@welle.local, or SEED_USER_EMAIL, using the code written to the backend's email log. The seed creates a business, a customer, a project, and two editable calculations. Repeating it preserves edits.
 
+## Local course pilot
+
+Run the setup above through migration `0023_course_licenses`. Set `WELLE_PILOT=true` in `apps/backend/.env.local` and use the same `WEB_URL=http://localhost:3001` in both apps. Keep Next.js on the loopback interface for this private preview. From `app/`, start `pnpm --filter backend dev` and `pnpm --filter web exec next dev -H 127.0.0.1 -p 3001` in separate terminals. The pilot API binds to 127.0.0.1 and refuses course access in production mode. Leave the flag off outside local development.
+
+Open [Kurzusok](http://courses.localhost:3001/courses). Sign in through [Welle Auth](http://auth.localhost:3001) with a code from the backend email log. A short-lived, single-use token transfers the session by form POST. The learner can buy either sample course without creating an organization. All purchases are simulated.
+
+To try team distribution, select **Csapatnak vásárolok**, choose or create a team as its owner and confirm five seats. In **Csapatom**, copy the link and open it in a separate browser profile. Sign in as a different person. The seat count changes only after **Kurzus aktiválása**. The learner keeps the license independently of membership. Replacing a link preserves the remaining quantity.
+
+Each course includes one protected sample lesson. The standalone player, narration and complete Engineering material remain in `../kurzus/`. Progress synchronization, assessments, certificates, reporting and staff workflows are still on the roadmap.
+
 ## Included
 
 - One email-code flow for sign-in and first-time account creation; optional Google/Apple providers; verified email changes.
 - Business onboarding/switching, owner/admin/member roles, team invitations, profile/account/preferences, business settings and document branding.
-- The existing display-only Billing page. There is no payment provider, subscription persistence or checkout.
+- The existing display-only Billing page. The separate course pilot simulates checkout. There is no live payment provider or subscription persistence.
 - Organization-scoped customer, project and quote CRUD, optimistic versions, archive/bulk actions, independent recipients and unknown commercial values preserved as null.
 - The dashboard at `/app` shows workspace totals, monthly offer activity, an offer stage breakdown, and a recent offers table with direct links to each calculation.
 - Create a calculation in a sheet. Open it from the dashboard or offers list to edit quantities, prices, and VAT. Continue to offer preparation to select a project and customer or publish a customer link.
