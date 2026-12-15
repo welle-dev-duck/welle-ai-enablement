@@ -10,6 +10,8 @@
 
 | Module | Tables |
 | --- | --- |
+| Orders | `course_order` |
+| Licensing | `course_batch`, `course_license` |
 | Inquiries | `inquiry` |
 | Customers | `customer` |
 | Projects | `project`, `project_customer`, `project_audit`, `estimating_work` |

@@ -162,6 +162,13 @@
       "when": 1797274817745,
       "tag": "0022_welle_inquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797292050256,
+      "tag": "0023_course_licenses",
+      "breakpoints": true
     }
   ]
 }

@@ -7,4 +7,6 @@ export * from '../../api/customers/models/customer.schema.js';
 export * from '../../api/projects/models/project.schema.js';
 export * from '../../api/projects/models/project-work.schema.js';
 export * from '../../api/quotes/models/quote.schema.js';
+export * from '../../api/orders/models/order.schema.js';
+export * from '../../api/licensing/models/license.schema.js';
 export * from '../../api/inquiries/models/inquiry.schema.js';

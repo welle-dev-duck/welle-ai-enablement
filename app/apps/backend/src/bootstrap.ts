@@ -1,3 +1,4 @@
+import { pilotEnabled, webOrigins } from './config/web-origins.js';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
@@ -22,7 +23,7 @@ export async function startApplication() {
   );
   app.enableCsrfProtection({
     trustedOrigins: [
-      new URL(app.get(ConfigService).getOrThrow<string>('WEB_URL')).origin,
+      ...webOrigins(app.get(ConfigService)),
       ...(app.get(ConfigService).get<string>('APPLE_CLIENT_ID')
         ? ['https://appleid.apple.com']
         : []),
@@ -54,6 +55,8 @@ export async function startApplication() {
     },
   );
 
-  await app.listen(Number(config.get<string>('PORT') ?? 3000));
+  const port = Number(config.get<string>('PORT') ?? 3000);
+  if (pilotEnabled(config)) await app.listen(port, '127.0.0.1');
+  else await app.listen(port);
   return app;
 }

@@ -199,6 +199,25 @@ export class TestDatabase {
           ],
         ],
       );
+      const pilot = await client.query(
+        "SELECT to_regclass('course_order') AS orders",
+      );
+      if (pilot.rows[0].orders) {
+        const owned =
+          'SELECT id FROM course_order WHERE buyer_id=ANY($1::text[])';
+        await client.query(
+          'DELETE FROM course_license WHERE order_id IN (' + owned + ')',
+          [users],
+        );
+        await client.query(
+          'DELETE FROM course_batch WHERE order_id IN (' + owned + ')',
+          [users],
+        );
+        await client.query(
+          'DELETE FROM course_order WHERE buyer_id=ANY($1::text[])',
+          [users],
+        );
+      }
       const { rows: schema } = await client.query<{ examples: boolean }>(
         "SELECT to_regclass('project_audit') IS NOT NULL AS examples",
       );

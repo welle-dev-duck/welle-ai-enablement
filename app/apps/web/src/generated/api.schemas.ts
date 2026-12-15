@@ -49,6 +49,17 @@ export const BasisEvidenceResponseDtoSchema = z.object({
   title: z.string(),
   version: z.number(),
 });
+export const BatchDtoSchema = z.object({
+  course: z.union([
+    z.literal("llm-fundamentals"),
+    z.literal("ai-engineering-crash-course"),
+  ]),
+  disabled: z.boolean(),
+  link: z.string(),
+  orderId: z.string(),
+  quantity: z.number(),
+  remaining: z.number(),
+});
 export const BrandingLogoUploadDtoSchema = z.object({
   content_type: z.union([
     z.literal("image/jpeg"),
@@ -152,6 +163,28 @@ export const CaptureIntentResponseDtoSchema = z.object({
     .uuid(),
   language: z.union([z.literal("de"), z.literal("en")]),
 });
+export const CheckoutDtoSchema = z.object({
+  course: z.union([
+    z.literal("llm-fundamentals"),
+    z.literal("ai-engineering-crash-course"),
+  ]),
+  requestId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const ClaimPreviewDtoSchema = z.object({
+  available: z.boolean(),
+  course: z.union([
+    z.literal("llm-fundamentals"),
+    z.literal("ai-engineering-crash-course"),
+  ]),
+  owned: z.boolean(),
+});
 export const CommercialLineResponseDtoSchema = z.object({
   description: z.string(),
   quantity: z.number().nullable(),
@@ -159,6 +192,23 @@ export const CommercialLineResponseDtoSchema = z.object({
   unit: z.string(),
   unitPrice: z.number().nullable(),
   vatRate: z.number(),
+});
+export const CourseAccessDtoSchema = z.object({
+  course: z.union([
+    z.literal("llm-fundamentals"),
+    z.literal("ai-engineering-crash-course"),
+  ]),
+});
+export const CourseSummaryDtoSchema = z.object({
+  chapters: z.array(z.string()),
+  description: z.string(),
+  level: z.string(),
+  price: z.number(),
+  slug: z.union([
+    z.literal("llm-fundamentals"),
+    z.literal("ai-engineering-crash-course"),
+  ]),
+  title: z.string(),
 });
 export const CreateInquiryDtoSchema = z.object({
   email: z.string().max(254).email(),
@@ -275,6 +325,17 @@ export const MoveQuoteDtoSchema = z.object({
     )
     .uuid(),
   version: z.number().int().min(1),
+});
+export const OrderDtoSchema = z.object({
+  course: z.union([
+    z.literal("llm-fundamentals"),
+    z.literal("ai-engineering-crash-course"),
+  ]),
+  createdAt: z.string().datetime({ offset: true }),
+  currency: z.string(),
+  id: z.string(),
+  quantity: z.number(),
+  unitPrice: z.number(),
 });
 export const OrganizationProfileInputDtoSchema = z.object({
   address: z.string().max(500),
@@ -393,6 +454,13 @@ export const PatchRecipientDtoSchema = z.object({
   phone: z.string().max(80).optional(),
   vatId: z.string().max(80).optional(),
   version: z.number().int().min(1),
+});
+export const PilotLessonDtoSchema = z.object({
+  answer: z.string(),
+  example: z.string(),
+  introduction: z.string(),
+  question: z.string(),
+  title: z.string(),
 });
 export const PrepareQuoteDtoSchema = z.object({
   newProjectName: z.string().min(1).max(200).optional(),
@@ -830,6 +898,29 @@ export const SaveQuoteDtoSchema = z.object({
   site: z.string().max(2000),
   title: z.string().max(200),
   version: z.number().int().min(1),
+});
+export const TeamCheckoutDtoSchema = z.object({
+  course: z.union([
+    z.literal("llm-fundamentals"),
+    z.literal("ai-engineering-crash-course"),
+  ]),
+  quantity: z.number().min(1).max(100),
+  requestId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  teamId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
 });
 export const UpdateCustomerDtoSchema = z.object({
   address: z.string().max(2000).optional(),

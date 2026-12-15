@@ -48,6 +48,166 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/courses": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["CatalogController_list"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/{course}/lesson": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["LicensingController_lesson"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/batches": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["BatchesController_list"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/batches/{link}/disable": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["BatchesController_disable"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/batches/{link}/replace": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["BatchesController_replace"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/claims/{link}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["LicensingController_preview"];
+    put?: never;
+    post: operations["LicensingController_claim"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/library": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["LicensingController_library"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/orders": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["OrdersController_list"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/orders/personal": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["OrdersController_personal"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/orders/team": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["OrdersController_team"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/customers": {
     parameters: {
       query?: never;
@@ -607,6 +767,15 @@ export interface components {
       title: string;
       version: number;
     };
+    BatchDto: {
+      /** @enum {string} */
+      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      disabled: boolean;
+      link: string;
+      orderId: string;
+      quantity: number;
+      remaining: number;
+    };
     BrandingLogoUploadDto: {
       /** @enum {string} */
       content_type: "image/jpeg" | "image/png" | "image/webp";
@@ -679,6 +848,18 @@ export interface components {
       /** @enum {string} */
       language: "de" | "en";
     };
+    CheckoutDto: {
+      /** @enum {string} */
+      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      /** Format: uuid */
+      requestId: string;
+    };
+    ClaimPreviewDto: {
+      available: boolean;
+      /** @enum {string} */
+      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      owned: boolean;
+    };
     CommercialLineResponseDto: {
       description: string;
       quantity: number | null;
@@ -686,6 +867,19 @@ export interface components {
       unit: string;
       unitPrice: number | null;
       vatRate: number;
+    };
+    CourseAccessDto: {
+      /** @enum {string} */
+      course: "llm-fundamentals" | "ai-engineering-crash-course";
+    };
+    CourseSummaryDto: {
+      chapters: string[];
+      description: string;
+      level: string;
+      price: number;
+      /** @enum {string} */
+      slug: "llm-fundamentals" | "ai-engineering-crash-course";
+      title: string;
     };
     CreateInquiryDto: {
       /** Format: email */
@@ -772,6 +966,16 @@ export interface components {
       /** Format: uuid */
       projectId: string;
       version: number;
+    };
+    OrderDto: {
+      /** @enum {string} */
+      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      /** Format: date-time */
+      createdAt: string;
+      currency: string;
+      id: string;
+      quantity: number;
+      unitPrice: number;
     };
     OrganizationProfileInputDto: {
       address: string;
@@ -861,6 +1065,13 @@ export interface components {
       phone?: string;
       vatId?: string;
       version: number;
+    };
+    PilotLessonDto: {
+      answer: string;
+      example: string;
+      introduction: string;
+      question: string;
+      title: string;
     };
     PrepareQuoteDto: {
       newProjectName?: string;
@@ -1211,6 +1422,15 @@ export interface components {
       title: string;
       version: number;
     };
+    TeamCheckoutDto: {
+      /** @enum {string} */
+      course: "llm-fundamentals" | "ai-engineering-crash-course";
+      quantity: number;
+      /** Format: uuid */
+      requestId: string;
+      /** Format: uuid */
+      teamId: string;
+    };
     UpdateCustomerDto: {
       address?: string;
       /** Format: email */
@@ -1395,6 +1615,260 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["ApiErrorResponseDto"];
         };
+      };
+    };
+  };
+  CatalogController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CourseSummaryDto"][];
+        };
+      };
+    };
+  };
+  LicensingController_lesson: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        course: "llm-fundamentals" | "ai-engineering-crash-course";
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PilotLessonDto"];
+        };
+      };
+    };
+  };
+  BatchesController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BatchDto"][];
+        };
+      };
+    };
+  };
+  BatchesController_disable: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        link: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  BatchesController_replace: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        link: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  LicensingController_preview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        link: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ClaimPreviewDto"];
+        };
+      };
+    };
+  };
+  LicensingController_claim: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        link: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CourseAccessDto"];
+        };
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  LicensingController_library: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CourseAccessDto"][];
+        };
+      };
+    };
+  };
+  OrdersController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderDto"][];
+        };
+      };
+    };
+  };
+  OrdersController_personal: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CheckoutDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  OrdersController_team: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TeamCheckoutDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded. Retry after the response delay. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

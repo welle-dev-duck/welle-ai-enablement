@@ -5,14 +5,24 @@ import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { APIError } from 'better-auth/api';
-import { admin, emailOTP, organization } from 'better-auth/plugins';
+import { pilotEnabled, webOrigins } from '../config/web-origins.js';
+import {
+  admin,
+  emailOTP,
+  organization,
+  oneTimeToken,
+} from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { randomUUIDv7 } from 'node:crypto';
 import {
   organizationCountrySchema,
   organizationSettingsSchema,
 } from '../common/types/country.types.js';
-import { preferredLocaleField, localeSchema, Locale } from '../common/types/locale.types.js';
+import {
+  preferredLocaleField,
+  localeSchema,
+  Locale,
+} from '../common/types/locale.types.js';
 import { readTrustedProxies } from '../config/environment.js';
 import * as schema from './models/auth.schema.js';
 import type { EmailNotifier } from '../notifications/interfaces/email-notifier.interface.js';
@@ -92,7 +102,9 @@ import {
           );
         const emailMessages = async (email: string) => {
           const locale = await access.preferredLocale(email);
-          return authEmailMessages[localeSchema.safeParse(locale).data ?? Locale.HUNGARIAN];
+          return authEmailMessages[
+            localeSchema.safeParse(locale).data ?? Locale.HUNGARIAN
+          ];
         };
 
         const options = {
@@ -108,7 +120,7 @@ import {
             },
             baseURL: config.getOrThrow<string>('AUTH_BASE_URL'),
             trustedOrigins: [
-              webUrl,
+              ...webOrigins(config),
               ...(config.get<string>('APPLE_CLIENT_ID')
                 ? ['https://appleid.apple.com']
                 : []),
@@ -167,6 +179,9 @@ import {
               additionalFields: { preferredLocale: preferredLocaleField },
             },
             plugins: [
+              ...(pilotEnabled(config)
+                ? [oneTimeToken({ expiresIn: 1, storeToken: 'hashed' })]
+                : []),
               emailOTP({
                 otpLength: EmailOtpPolicy.LENGTH,
                 expiresIn: EmailOtpPolicy.EXPIRES_IN_SECONDS,

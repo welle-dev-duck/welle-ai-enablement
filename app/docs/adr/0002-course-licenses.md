@@ -1,6 +1,6 @@
 # Give each learner a permanent license when they claim a seat
 
-Accepted on 14 December 2026 for the design of [Welle Courses](../../.scratch/welle-courses/spec.md). Implementation is pending.
+Accepted on 14 December 2026 for the design of [Welle Courses](../../.scratch/welle-courses/spec.md). The local pilot implements simulated fulfillment and permanent claims.
 
 ## Context
 

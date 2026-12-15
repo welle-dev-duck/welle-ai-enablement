@@ -1,4 +1,6 @@
 import 'reflect-metadata';
+import { ConfigService } from '@nestjs/config';
+import { webOrigins } from '../../src/config/web-origins.js';
 import { parseQuery } from '../../src/common/utils/parse-query.js';
 import { ValidationPipe } from '@nestjs/common';
 import { NodeAdapter } from '@nestjs/platform-node';
@@ -21,6 +23,7 @@ export async function createTestApplication(database: TestDatabase) {
     AUTH_BASE_URL: TestSettings.BACKEND_ORIGIN + '/api/auth',
     AUTH_TRUSTED_PROXIES: '127.0.0.1',
     WEB_URL: TestSettings.WEB_ORIGIN,
+    WELLE_PILOT: 'true',
     CACHE_DRIVER: 'memory',
     STORAGE_DRIVER: 'local',
     STORAGE_LOCAL_ROOT: database.storageRoot,
@@ -53,7 +56,9 @@ export async function createTestApplication(database: TestDatabase) {
     }),
     { bodyParser: false },
   );
-  app.enableCsrfProtection({ trustedOrigins: [TestSettings.WEB_ORIGIN] });
+  app.enableCsrfProtection({
+    trustedOrigins: webOrigins(app.get(ConfigService)),
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

@@ -86,6 +86,41 @@
         ],
         "type": "object"
       },
+      "BatchDto": {
+        "properties": {
+          "course": {
+            "enum": [
+              "llm-fundamentals",
+              "ai-engineering-crash-course"
+            ],
+            "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "link": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "remaining": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "course",
+          "orderId",
+          "link",
+          "disabled",
+          "quantity",
+          "remaining"
+        ],
+        "type": "object"
+      },
       "BrandingLogoUploadDto": {
         "properties": {
           "content_type": {
@@ -352,6 +387,50 @@
         ],
         "type": "object"
       },
+      "CheckoutDto": {
+        "properties": {
+          "course": {
+            "enum": [
+              "llm-fundamentals",
+              "ai-engineering-crash-course"
+            ],
+            "type": "string"
+          },
+          "requestId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course",
+          "requestId"
+        ],
+        "type": "object"
+      },
+      "ClaimPreviewDto": {
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "course": {
+            "enum": [
+              "llm-fundamentals",
+              "ai-engineering-crash-course"
+            ],
+            "type": "string"
+          },
+          "owned": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "course",
+          "available",
+          "owned"
+        ],
+        "type": "object"
+      },
       "CommercialLineResponseDto": {
         "properties": {
           "description": {
@@ -382,6 +461,59 @@
           "specification",
           "unit",
           "vatRate"
+        ],
+        "type": "object"
+      },
+      "CourseAccessDto": {
+        "properties": {
+          "course": {
+            "enum": [
+              "llm-fundamentals",
+              "ai-engineering-crash-course"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "course"
+        ],
+        "type": "object"
+      },
+      "CourseSummaryDto": {
+        "properties": {
+          "chapters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "slug": {
+            "enum": [
+              "llm-fundamentals",
+              "ai-engineering-crash-course"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "description",
+          "price",
+          "level",
+          "chapters"
         ],
         "type": "object"
       },
@@ -718,6 +850,42 @@
         "required": [
           "version",
           "projectId"
+        ],
+        "type": "object"
+      },
+      "OrderDto": {
+        "properties": {
+          "course": {
+            "enum": [
+              "llm-fundamentals",
+              "ai-engineering-crash-course"
+            ],
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unitPrice": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "course",
+          "quantity",
+          "unitPrice",
+          "currency",
+          "createdAt"
         ],
         "type": "object"
       },
@@ -1100,6 +1268,33 @@
         },
         "required": [
           "version"
+        ],
+        "type": "object"
+      },
+      "PilotLessonDto": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "example": {
+            "type": "string"
+          },
+          "introduction": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "introduction",
+          "example",
+          "question",
+          "answer"
         ],
         "type": "object"
       },
@@ -2344,6 +2539,39 @@
         ],
         "type": "object"
       },
+      "TeamCheckoutDto": {
+        "properties": {
+          "course": {
+            "enum": [
+              "llm-fundamentals",
+              "ai-engineering-crash-course"
+            ],
+            "type": "string"
+          },
+          "quantity": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "requestId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "teamId": {
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course",
+          "requestId",
+          "teamId",
+          "quantity"
+        ],
+        "type": "object"
+      },
       "UpdateCustomerDto": {
         "properties": {
           "address": {
@@ -2695,6 +2923,303 @@
         },
         "tags": [
           "Brandings"
+        ]
+      }
+    },
+    "/api/courses": {
+      "get": {
+        "operationId": "CatalogController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CourseSummaryDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/batches": {
+      "get": {
+        "operationId": "BatchesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BatchDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/batches/{link}/disable": {
+      "post": {
+        "operationId": "BatchesController_disable",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/batches/{link}/replace": {
+      "post": {
+        "operationId": "BatchesController_replace",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/claims/{link}": {
+      "get": {
+        "operationId": "LicensingController_preview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimPreviewDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      },
+      "post": {
+        "operationId": "LicensingController_claim",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseAccessDto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/library": {
+      "get": {
+        "operationId": "LicensingController_library",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CourseAccessDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/orders": {
+      "get": {
+        "operationId": "OrdersController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/orders/personal": {
+      "post": {
+        "operationId": "OrdersController_personal",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/orders/team": {
+      "post": {
+        "operationId": "OrdersController_team",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamCheckoutDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the response delay."
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
+      }
+    },
+    "/api/courses/{course}/lesson": {
+      "get": {
+        "operationId": "LicensingController_lesson",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course",
+            "required": true,
+            "schema": {
+              "enum": [
+                "llm-fundamentals",
+                "ai-engineering-crash-course"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PilotLessonDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Courses"
         ]
       }
     },

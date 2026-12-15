@@ -5,6 +5,7 @@ import { DrizzleModule } from '@nestjs/drizzle';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { resolve } from 'node:path';
 import { BrandingsModule } from './api/brandings/brandings.module.js';
+import { OrdersModule } from './api/orders/orders.module.js';
 import { InquiriesModule } from './api/inquiries/inquiries.module.js';
 import { CustomersModule } from './api/customers/customers.module.js';
 import { OrganizationsModule } from './api/organizations/organizations.module.js';
@@ -42,6 +43,7 @@ import { RateLimitModule } from './rate-limit/rate-limit.module.js';
     BrandingsModule,
     OrganizationsModule,
     InquiriesModule,
+    OrdersModule,
     CustomersModule,
     ProjectsModule,
     QuotesModule,
