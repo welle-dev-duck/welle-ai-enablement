@@ -89,16 +89,21 @@ test("navigate both licensed courses and return to a stable lesson address", asy
       await expect(
         page.getByRole("button", { name: "Hang bekapcsolása" }),
       ).toBeVisible();
-      if (await page.evaluate(() => document.fullscreenEnabled)) {
-        await page
-          .getByRole("button", { name: "Teljes képernyő", exact: true })
-          .click();
-        await expect(page.locator(".reading:fullscreen")).toBeVisible();
-        await page
-          .getByRole("button", { name: "Kilépés a teljes képernyőről" })
-          .click();
-        await expect(page.locator(".reading:fullscreen")).toHaveCount(0);
-      }
+      const standard = await horizontalBounds(article.locator(".reading"));
+      await page.getByRole("button", { name: "Tananyag nagyítása" }).click();
+      await expect(article.locator(".lessonTools")).toBeHidden();
+      await expect(page.locator("header.bar")).toBeHidden();
+      await expect(page.locator("#outline")).toBeHidden();
+      expect(await page.evaluate(() => document.fullscreenElement)).toBeNull();
+      const large = await horizontalBounds(article.locator(".reading"));
+      expect(large.right - large.left).toBeGreaterThan(
+        standard.right - standard.left,
+      );
+      await page.keyboard.press("Escape");
+      await expect(article.locator(".lessonTools")).toBeVisible();
+      expect(await horizontalBounds(article.locator(".reading"))).toEqual(
+        standard,
+      );
       await article.getByText("Magyarázat", { exact: true }).click();
       await expect(article.locator("details p").first()).toBeVisible();
       await page.getByRole("link", { name: "Következő lecke" }).click();
@@ -138,6 +143,13 @@ test("navigate both licensed courses and return to a stable lesson address", asy
         expect(await horizontalBounds(header)).toEqual(landing);
       }
       await expect(header.locator(`nav a[href="${home}"]`)).toHaveCount(0);
+      const account = page.locator("summary", { hasText: "Fiókom" });
+      await expect(account).toBeInViewport({ ratio: 1 });
+      await account.click();
+      await expect(
+        page.getByRole("link", { name: "Tanúsítványaim" }),
+      ).toBeInViewport({ ratio: 1 });
+      await account.click();
       await header.getByRole("link", { name: "Welle főoldal" }).click();
       await expect(page).toHaveURL(home);
     }

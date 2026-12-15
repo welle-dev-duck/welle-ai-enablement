@@ -1,5 +1,11 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   Play,
   Pause,
@@ -84,17 +90,52 @@ export function Narration({
   }, [track, volume]);
   const [expanded, setExpanded] = useState(false);
   const dock = useRef<HTMLElement>(null);
+  const anchor = useRef<HTMLElement | null>(null);
+  const expandLabel = t(
+    expanded ? "courses.restoreLesson" : "courses.enlargeLesson",
+  );
   const end = track.times.at(-1)!;
   const sentence = sentenceAt(track.times, offset);
 
   useEffect(() => {
     onSentence(trackSentence && (offset > 0 || playing) ? sentence : -1);
   }, [onSentence, offset, playing, sentence, trackSentence]);
+  const toggleSize = useCallback(() => {
+    const bar = dock.current;
+    const reading = bar?.closest(".reading");
+    if (!bar || !reading) return;
+    const top = bar.getBoundingClientRect().bottom;
+    anchor.current = lecture
+      ? bar
+      : (Array.from(
+          reading.querySelectorAll<HTMLElement>(
+            ".transcript h1, .passage:not([hidden])",
+          ),
+        ).find((el) => el.getBoundingClientRect().bottom > top) ?? bar);
+    setExpanded((value) => !value);
+  }, [lecture]);
+  useLayoutEffect(() => {
+    const target = anchor.current;
+    if (!target) return;
+    anchor.current = null;
+    if (target === dock.current || target.matches("h1")) {
+      if (expanded) window.scrollTo(0, 0);
+      else target.closest(".lessonPlayer")?.scrollIntoView({ block: "start" });
+    } else target.scrollIntoView({ block: "start" });
+  }, [expanded]);
   useEffect(() => {
-    const change = () => setExpanded(Boolean(document.fullscreenElement));
-    document.addEventListener("fullscreenchange", change);
-    return () => document.removeEventListener("fullscreenchange", change);
-  }, []);
+    if (!expanded) return;
+    function escape(event: KeyboardEvent) {
+      if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !document.querySelector("dialog[open]")
+      )
+        toggleSize();
+    }
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [expanded, toggleSize]);
   function seek(ms: number) {
     setTrackSentence(true);
     setOffset(ms);
@@ -348,20 +389,10 @@ export function Narration({
       </div>
       <button
         className="expandReading"
-        ref={(button) => {
-          if (button) button.hidden = !document.fullscreenEnabled;
-        }}
-        aria-label={t(
-          expanded ? "courses.exitFullscreen" : "courses.fullscreen",
-        )}
-        onClick={() => {
-          if (document.fullscreenElement) void document.exitFullscreen();
-          else
-            void dock.current
-              ?.closest(".reading")
-              ?.requestFullscreen?.()
-              .catch(() => setExpanded(false));
-        }}
+        aria-label={expandLabel}
+        title={expandLabel}
+        aria-pressed={expanded}
+        onClick={toggleSize}
       >
         {expanded ? <Minimize /> : <Maximize />}
       </button>

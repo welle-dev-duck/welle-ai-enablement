@@ -1,9 +1,10 @@
 :root {
   --edge: clamp(22px, 6.6vw, 140px);
+  --frame-width: 1510px;
   --header-height: clamp(95px, 7.6vw, 136px);
 }
 .wrap {
-  width: min(calc(100% - var(--edge) * 2), 1510px);
+  width: min(calc(100% - var(--edge) * 2), var(--frame-width));
   margin-inline: auto;
 }
 .brand {

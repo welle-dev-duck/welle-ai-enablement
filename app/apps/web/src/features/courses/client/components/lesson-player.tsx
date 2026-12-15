@@ -252,6 +252,18 @@ export function LessonPlayer({
     if (rect.top < top + 8 || rect.bottom > window.innerHeight - 32)
       line.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [follow, spoken, mode, lecture, lesson.sentences.length]);
+  const heading = (
+    <h1>
+      {sentence === lesson.title ? <mark>{lesson.title}</mark> : lesson.title}
+    </h1>
+  );
+  const text = !inNotebook && (
+    <div className="passages">
+      <TermNumbers.Provider value={numbers}>
+        {renderPassages(body)}
+      </TermNumbers.Provider>
+    </div>
+  );
   return (
     <>
       {notebook && (
@@ -467,19 +479,20 @@ export function LessonPlayer({
                 />
               )}
 
-              <div
-                className="transcript"
-                role={lecture ? "region" : undefined}
-                aria-label={lecture ? t("courses.textWindow") : undefined}
-                tabIndex={lecture ? 0 : undefined}
-              >
-                <h1>
-                  {sentence === lesson.title ? (
-                    <mark>{lesson.title}</mark>
-                  ) : (
-                    lesson.title
-                  )}
-                </h1>
+              <div className={lecture ? "lectureBody" : "transcript"}>
+                {lecture ? (
+                  <div
+                    className="transcript"
+                    role="region"
+                    aria-label={t("courses.textWindow")}
+                    tabIndex={0}
+                  >
+                    {heading}
+                    {text}
+                  </div>
+                ) : (
+                  heading
+                )}
                 <StudyTools
                   key={lesson.id}
                   course={course}
@@ -488,13 +501,7 @@ export function LessonPlayer({
                   jump={showPassage}
                 />
 
-                {!inNotebook && (
-                  <div className="passages">
-                    <TermNumbers.Provider value={numbers}>
-                      {renderPassages(body)}
-                    </TermNumbers.Provider>
-                  </div>
-                )}
+                {!lecture && text}
               </div>
             </div>
             {notebook && !inNotebook && (

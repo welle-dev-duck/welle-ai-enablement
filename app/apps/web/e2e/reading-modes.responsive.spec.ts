@@ -70,6 +70,50 @@ test("a term returns focus to the same passage in all three views of each course
               el.scrollWidth <= el.clientWidth + 1,
           ),
         ).toBe(true);
+        const notes = article.getByRole("button", {
+          name: "Saját jegyzetek és könyvjelzők",
+        });
+        const belowText = async () => {
+          const text = await pane.boundingBox();
+          const button = await notes.boundingBox();
+          expect(button!.y).toBeGreaterThanOrEqual(text!.y + text!.height);
+        };
+        await pane.evaluate((el) => (el.scrollTop = el.scrollHeight));
+        await belowText();
+        await notes.click();
+        const draft = article.getByLabel("Saját szöveg");
+        await draft.fill("Jegyzet a prezentációhoz");
+        await article
+          .getByRole("button", { name: "Tananyag", exact: true })
+          .click();
+        await expect(draft).toHaveValue("Jegyzet a prezentációhoz");
+        await article
+          .getByRole("button", { name: "Prezentáció", exact: true })
+          .click();
+        await expect(draft).toHaveValue("Jegyzet a prezentációhoz");
+        await article
+          .getByRole("button", { name: "Mentés", exact: true })
+          .click();
+        await expect(article.locator(".studyEntry")).toContainText(
+          "Jegyzet a prezentációhoz",
+        );
+        await notes.click();
+        await article
+          .getByRole("button", { name: "Tananyag nagyítása" })
+          .click();
+        await expect(article.locator(".lessonTools")).toBeHidden();
+        expect(
+          await page.evaluate(() => document.fullscreenElement),
+        ).toBeNull();
+        await belowText();
+        await expect(notes).toBeInViewport({ ratio: 1 });
+        await notes.click();
+        await expect(draft).toBeVisible();
+        await notes.click();
+        await article
+          .getByRole("button", { name: "Normál nézet visszaállítása" })
+          .click();
+        await expect(article.locator(".lessonTools")).toBeVisible();
         await expect(
           article.getByRole("heading", { name: "Angol szakkifejezések" }),
         ).toBeVisible();
