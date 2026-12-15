@@ -48,6 +48,8 @@ test("team purchases keep separate links and prices when an owner claims and swi
     await page.getByRole("button", { name: "Kurzus aktiválása" }).click();
     await expect(page).toHaveURL(courses + "/learn/" + slug);
     await page.goto(details);
+    await expect(buy).toBeHidden();
+    await page.getByRole("button", { name: "Csapatnak vásárolok" }).click();
     await page.getByRole("spinbutton").fill("2");
     await buy.click();
     await expect(links).toHaveCount(2);

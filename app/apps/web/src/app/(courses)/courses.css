@@ -390,6 +390,72 @@ select {
   border-color: var(--blue);
   scroll-margin-top: 108px;
 }
+.courseDetails {
+  row-gap: 0;
+  grid-template-rows: auto 1fr;
+}
+.courseDetails > section {
+  margin-top: 16px;
+}
+.courseDetails > aside {
+  grid-area: 1 / 2 / 3 / 3;
+  min-width: 0;
+}
+.ownedCourse {
+  padding: clamp(22px, 2.5vw, 34px);
+}
+.ownership,
+.teamPurchaseToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.ownership {
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+.ownedCourse > .cta {
+  width: 100%;
+  gap: 12px;
+}
+.teamPurchaseToggle {
+  color: var(--muted);
+  width: 100%;
+  margin-top: 22px;
+  border-top: 1px solid var(--stroke);
+  padding-block: 18px 4px;
+  text-align: left;
+}
+.teamPurchaseToggle:hover,
+.teamPurchaseToggle[aria-expanded="true"] {
+  color: var(--blue);
+}
+.teamPurchaseToggle svg:last-child {
+  margin-left: auto;
+}
+.teamPurchaseToggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.ownedCourse .checkout {
+  padding-top: 22px;
+}
+@media (max-width: 850px) {
+  .courseDetails {
+    grid-template-rows: auto;
+  }
+  .courseDetails > aside {
+    grid-area: auto;
+  }
+  .courseDetails > aside:not(.ownedCourse) {
+    order: 1;
+    margin-top: 32px;
+  }
+  .ownedCourse + section {
+    margin-top: 34px;
+  }
+}
 .checkout .cta {
   width: 100%;
 }

@@ -33,6 +33,7 @@ test("a revised catalog preserves the buyer's library, unused link and historica
     await page.getByRole("button", { name: "Vásárlás szimulálása" }).click();
     await expect(page.locator("h1")).toHaveText("Mit lát a nyelvi modell?");
     await page.goto(courses + "/courses/llm-fundamentals");
+    await page.getByRole("button", { name: "Csapatnak vásárolok" }).click();
     await page.getByRole("button", { name: "Vásárlás szimulálása" }).click();
     const link = await page.getByLabel("Aktiválási hivatkozás").inputValue();
     expect(

@@ -58,7 +58,10 @@ test("a private purchase survives team creation and switching", async ({
     await expect(page.locator(".courseCard")).toHaveCount(1);
     expect(await readAccount(page, "courses/library")).toEqual(library);
     await page.goto(details);
-    await expect(page.getByRole("spinbutton")).toBeVisible();
+    await expect(page.getByRole("spinbutton")).toBeHidden();
+    await expect(
+      page.getByRole("button", { name: "Csapatnak vásárolok" }),
+    ).toBeVisible();
     await page.getByRole("link", { name: "Tanulás folytatása" }).click();
     await expect(page).toHaveURL(courses + "/learn/" + slug);
   } finally {

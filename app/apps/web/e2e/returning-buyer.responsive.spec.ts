@@ -4,6 +4,8 @@ import { courses, login, readAccount } from "./course-login";
 
 const details = courses + "/courses/llm-fundamentals";
 const lesson = courses + "/learn/llm-fundamentals";
+const teamPurchase = (page: Page) =>
+  page.getByRole("button", { name: "Csapatnak vásárolok", exact: true });
 const buy = (page: Page) =>
   page.getByRole("button", { name: "Vásárlás szimulálása" });
 
@@ -52,7 +54,8 @@ test("a second checkout tab cannot buy the same personal course again", async ({
     "Az adatok megváltoztak",
   );
   await other.getByRole("button", { name: "Rendelés ellenőrzése" }).click();
-  await expect(other.getByText("Megosztás a csapatoddal")).toBeVisible();
+  await expect(teamPurchase(other)).toHaveAttribute("aria-expanded", "false");
+  await expect(buy(other)).toBeHidden();
   await expect(
     other.getByRole("checkbox", { name: "Csapatnak vásárolok" }),
   ).toHaveCount(0);
@@ -71,7 +74,7 @@ test("a second checkout tab cannot buy the same personal course again", async ({
 
 test("a personal license leaves all newly purchased team seats available", async ({
   buyer,
-}) => {
+}, info) => {
   await buy(buyer).click();
   await expect(buyer).toHaveURL(lesson);
   await buyer.goto(courses + "/courses");
@@ -81,8 +84,41 @@ test("a personal license leaves all newly purchased team seats available", async
   await expect(
     buyer.getByRole("link", { name: "Tanulás folytatása" }),
   ).toHaveAttribute("href", "/learn/llm-fundamentals");
+  const toggle = teamPurchase(buyer);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(buyer.getByRole("spinbutton")).toBeHidden();
+  await expect(buy(buyer)).toBeHidden();
+  await buyer.evaluate(() => document.fonts.ready);
+  await expect(
+    buyer.getByRole("link", { name: "Tanulás folytatása" }),
+  ).toBeInViewport();
+  expect(
+    await buyer.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await buyer.screenshot({
+    path: info.outputPath("owned-course.png"),
+    fullPage: true,
+  });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(buyer.getByRole("checkbox")).toHaveCount(0);
   await buyer.getByRole("spinbutton").fill("2");
+  expect(
+    await buyer.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await buyer.screenshot({
+    path: info.outputPath("team-purchase.png"),
+    fullPage: true,
+  });
+  await toggle.press("Enter");
+  await expect(buyer.getByText(/Nettó összeg/)).toBeHidden();
+  await expect(buy(buyer)).toBeHidden();
+  await toggle.press("Space");
+  await expect(buyer.getByRole("spinbutton")).toHaveValue("2");
   await expect(buyer.locator(".checkout")).toContainText("19 800 Ft");
   await buy(buyer).click();
   await expect(buyer.getByText("2 szabad hely")).toBeVisible();
@@ -90,6 +126,9 @@ test("a personal license leaves all newly purchased team seats available", async
   await expect(buyer).toHaveURL(lesson);
   await buyer.goto(courses + "/team");
   await expect(buyer.getByText("2 szabad hely")).toBeVisible();
+  await buyer.getByRole("link", { name: "További helyek vásárlása" }).click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(buyer.getByRole("spinbutton")).toHaveValue("5");
   expect(await readAccount(buyer, "courses/library")).toMatchObject([
     { course: "llm-fundamentals" },
   ]);
@@ -285,11 +324,17 @@ test("signing back in from a personal offer shows existing access before any new
   await expect(buyer.getByRole("checkbox")).not.toBeChecked();
   await buyer.getByRole("link", { name: "Belépés a vásárláshoz" }).click();
   await login(buyer, fixture.owner.email, request, 1);
-  await expect(buyer.getByText("Megosztás a csapatoddal")).toBeVisible();
-  await expect(buyer.getByRole("checkbox")).toHaveCount(0);
-  await expect(buyer.getByRole("spinbutton")).toHaveValue("5");
-  await expect(buyer.locator(".checkout")).toContainText("49 500 Ft");
-  await buyer.getByRole("link", { name: "Tanulás folytatása" }).click();
+  const resume = buyer.getByRole("link", { name: "Tanulás folytatása" });
+  await expect(resume).toBeInViewport();
+  await expect(buyer.getByText("Már a tiéd", { exact: true })).toBeVisible();
+  await expect(teamPurchase(buyer)).toHaveAttribute("aria-expanded", "false");
+  await expect(buyer.getByRole("spinbutton")).toBeHidden();
+  await expect(buyer.getByText(/Ft/).filter({ visible: true })).toHaveCount(0);
+  await expect(buy(buyer)).toBeHidden();
+  await resume.focus();
+  await buyer.keyboard.press("Tab");
+  await expect(teamPurchase(buyer)).toBeFocused();
+  await resume.click();
   await expect(buyer).toHaveURL(lesson);
   expect(await readAccount(buyer, "courses/orders")).toEqual(original);
   expect(await readAccount(buyer, "courses/batches")).toEqual([]);
