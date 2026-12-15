@@ -1,56 +1,74 @@
 "use client";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { Brand } from "@/components/brand";
-import { LanguageSwitch } from "@/components/language-switch";
-import { appName } from "@/lib/app-identity";
+import { createContext, useContext } from "react";
 import Image from "next/image";
-import "./entry-shell.css";
+import { useTranslations } from "next-intl";
+import { LanguageSwitch } from "@/components/language-switch";
 
+const EntryHome = createContext<string>("/");
+export function EntryHomeProvider({
+  url,
+  children,
+}: {
+  url: string;
+  children: React.ReactNode;
+}) {
+  return <EntryHome.Provider value={url}>{children}</EntryHome.Provider>;
+}
+export function EntryHeader({ children }: { children?: React.ReactNode }) {
+  const home = useContext(EntryHome);
+  const t = useTranslations("courses");
+  return (
+    <header className="wrap entry-header">
+      <a className="brand" href={home} aria-label={t("homeLogo")}>
+        <Image src="/assets/welle.svg" alt="" width={52} height={46} />
+        Welle
+      </a>
+      {children ?? <LanguageSwitch />}
+    </header>
+  );
+}
 export function EntryShell({
   children,
-  showLanguage = true,
+  header,
 }: {
   children: React.ReactNode;
-  showLanguage?: boolean;
+  header?: React.ReactNode;
 }) {
-  const t = useTranslations("workshop");
+  const t = useTranslations("workshop.auth");
   return (
     <div className="entry-shell">
-      <header className="entry-header">
-        <Link href="/" aria-label={appName}>
-          <Brand />
-        </Link>
-        {showLanguage && <LanguageSwitch />}
-      </header>
-      <main className="entry-body">
-        <aside className="entry-story">
-          <p className="eyebrow">{t("auth.eyebrow")}</p>
-          <h2>
-            {t("auth.story1")}
-            <br />
-            <em>{t("auth.story2")}</em>
-          </h2>
-          <p>{t("auth.storyCopy")}</p>
-          <Image
-            className="entry-drawing"
-            src="/assets/bird.webp"
-            unoptimized
-            width={1254}
-            height={1254}
-            alt=""
-          />
-          <div className="entry-story-footer">
-            <span>{t("auth.footnote")}</span>
-            <span>{t("auth.storyFoot")}</span>
+      <EntryHeader>{header}</EntryHeader>
+      <main className="wrap entry-body">
+        <aside className="entry-story" aria-hidden="true">
+          <p className="entry-tag">{t("eyebrow")}</p>
+          <p className="entry-slogan">
+            {t("story1")}
+            <em>{t("story2")}</em>
+          </p>
+          <div className="entry-art">
+            <svg
+              viewBox="0 0 550 280"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
+              <path
+                d="M25 210 C89 224 125 218 143 185 C177 123 67 106 88 164 C112 223 236 214 270 109 Q282 68 309 63"
+                strokeDasharray="6 7"
+              />
+              <circle cx="25" cy="210" r="5" fill="#254df1" stroke="none" />
+            </svg>
+            <Image
+              src="/assets/bird.webp"
+              loading="eager"
+              width={1254}
+              height={1254}
+              unoptimized
+              alt=""
+            />
           </div>
         </aside>
-        <section className="entry-form-column">
-          <div className="entry-form">
-            <p className="eyebrow mb-4">{t("auth.formEyebrow")}</p>
-            {children}
-          </div>
-        </section>
+        <section className="entry-panel">{children}</section>
       </main>
     </div>
   );

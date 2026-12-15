@@ -47,7 +47,7 @@ test("owner invites an administrator who joins explicitly without spending seats
       })
       .toContain(auth + "/auth/invitation/");
     await guest.goto(link);
-    await guest.getByText("Bejelentkezés", { exact: true }).click();
+    await guest.getByText("Belépés a meghívóhoz", { exact: true }).click();
     await guest.locator("#email").fill(email);
     await guest
       .getByRole("button", { name: "Folytatás e-mail-címmel" })
@@ -64,7 +64,7 @@ test("owner invites an administrator who joins explicitly without spending seats
     ).json();
     expect(messages.filter((m) => m.text.includes(link))).toHaveLength(1);
     await notice.click();
-    await guest.getByRole("button", { name: "Elfogadás" }).click();
+    await guest.getByRole("button", { name: "Meghívó elfogadása" }).click();
     await expect(guest).toHaveURL(courses + "/team");
     await expect(guest.locator(".teams select").first()).toHaveValue(
       fixture.organizationId,
@@ -77,6 +77,41 @@ test("owner invites an administrator who joins explicitly without spending seats
     expect(await readAccount(guest, "auth/organization/list")).toHaveLength(2);
   } finally {
     await guest.close();
+    await request.delete(control + "/fixtures/" + fixture.id, { headers });
+  }
+});
+
+test("switching to the invited account allows a decline without joining", async ({
+  page,
+  request,
+}) => {
+  const fixture = await (
+    await request.post(control + "/fixtures", { headers })
+  ).json();
+  try {
+    await page.setExtraHTTPHeaders({ "X-Forwarded-For": "198.19.190.217" });
+    await page.goto(courses + "/library");
+    await login(page, fixture.owner.email, request);
+    const email = fixture.newcomer.email;
+    const invitation = await page.request.post(
+      courses + "/api/auth/organization/invite-member",
+      {
+        headers: { Origin: courses },
+        data: { organizationId: fixture.organizationId, email, role: "member" },
+      },
+    );
+    expect(invitation.ok()).toBe(true);
+    const link = auth + "/auth/invitation/" + (await invitation.json()).id;
+    await page.goto(link);
+    await page.getByRole("button", { name: "Belépés másik fiókkal" }).click();
+    await page.locator("#email").fill(email);
+    await page.getByRole("button", { name: "Folytatás e-mail-címmel" }).click();
+    await enterCode(page, email, request, 1);
+    await expect(page).toHaveURL(link);
+    await page.getByRole("button", { name: "Meghívó elutasítása" }).click();
+    await expect(page).toHaveURL(courses + "/library");
+    expect(await readAccount(page, "auth/organization/list")).toEqual([]);
+  } finally {
     await request.delete(control + "/fixtures/" + fixture.id, { headers });
   }
 });

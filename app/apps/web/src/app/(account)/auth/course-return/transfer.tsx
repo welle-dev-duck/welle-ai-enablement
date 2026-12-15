@@ -1,8 +1,17 @@
 "use client";
+import { ArrowRight } from "lucide-react";
 import { useT } from "@/i18n/use-t";
 import { useEffect, useRef, useState } from "react";
 import { apiRequest } from "@/lib/api-client";
-export function Transfer({ to, target }: { to: string; target: string }) {
+export function Transfer({
+  to,
+  target,
+  joined,
+}: {
+  to: string;
+  target: string;
+  joined: boolean;
+}) {
   const t = useT();
 
   const form = useRef<HTMLFormElement>(null);
@@ -32,11 +41,27 @@ export function Transfer({ to, target }: { to: string; target: string }) {
       <input type="hidden" name="token" />
       <input type="hidden" name="to" value={to} />
       {failed ? (
-        <a href={"/auth/sign-in?reauth=1&course=" + encodeURIComponent(to)}>
-          {t("courses.reauthenticate")}{" "}
-        </a>
+        <>
+          <h1>{t("authFlow.transferFailed")}</h1>
+          <p role="alert" className="entry-intro">
+            {t("authFlow.retryTransfer")}
+          </p>
+          <a
+            className="entry-primary"
+            href={"/auth/sign-in?reauth=1&course=" + encodeURIComponent(to)}
+          >
+            {t("authFlow.retryLogin")}
+            <ArrowRight />
+          </a>
+        </>
       ) : (
-        <p role="status">{t("courses.redirecting")}</p>
+        <div role="status">
+          <h1>{t(joined ? "authFlow.joined" : "authFlow.success")}</h1>
+          <p className="entry-intro">
+            {t(joined ? "authFlow.joinHint" : "authFlow.transferring")}
+          </p>
+          <div className="entry-loading" />
+        </div>
       )}
     </form>
   );

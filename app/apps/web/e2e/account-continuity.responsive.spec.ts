@@ -40,6 +40,13 @@ test("verified email replacement preserves the buyer, order and course after sig
     await page.locator("summary", { hasText: "Fiókom" }).click();
     await page.getByRole("link", { name: "Profil", exact: true }).click();
     await expect(page.locator("#first-name")).toHaveValue("Test");
+    await page.locator("#first-name").fill("Anna");
+    await page.locator("#last-name").fill("Nagy");
+    await page.getByRole("button", { name: "Mentés", exact: true }).click();
+    await expect(page.getByText("Profil mentve")).toBeVisible();
+    await page.reload();
+    await expect(page.locator("#first-name")).toHaveValue("Anna");
+    await expect(page.locator("#last-name")).toHaveValue("Nagy");
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -52,7 +59,9 @@ test("verified email replacement preserves the buyer, order and course after sig
     await page.getByRole("link", { name: "Profil", exact: true }).click();
     await page.getByRole("button", { name: "Maradok" }).click();
     await expect(page.locator("#account-email")).toHaveValue(replacement);
-    await page.getByRole("button", { name: "Másik e-mail-cím" }).click();
+    await page
+      .getByRole("button", { name: "Kód küldése a jelenlegi címre" })
+      .click();
     await enterCode(page, original, request, 1);
     await expect(page.getByText("Az új címre érkezett kód")).toBeVisible();
     await page.getByRole("link", { name: "Tanulmányaim" }).click();

@@ -49,7 +49,9 @@ export async function enterCode(
     )
     .toBe(6);
   await tab.locator('input[autocomplete="one-time-code"]').fill(otp);
-  await tab.getByRole("button", { name: "Folytatás", exact: true }).click();
+  await tab
+    .getByRole("button", { name: "Kód ellenőrzése", exact: true })
+    .click();
 }
 
 export async function readAccount(page: Page, path: string) {

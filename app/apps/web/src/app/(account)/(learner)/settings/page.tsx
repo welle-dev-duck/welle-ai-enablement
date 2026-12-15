@@ -6,6 +6,7 @@ export default async function LearnerAccount() {
   const { user } = await requireLearner("/settings");
   return (
     <AccountForm
+      learner
       email={user.email}
       reauthenticate={signInUrl("/settings") + "&reauth=1"}
     />

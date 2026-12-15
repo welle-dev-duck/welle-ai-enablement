@@ -1,18 +1,11 @@
 "use client";
-import { ErrorToast } from "@/components/ui/error-toast";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useT } from "@/i18n/use-t";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "@/features/auth/client/auth-client";
 import { OnboardingNameSchema } from "@/features/auth/shared/auth.schemas";
@@ -46,7 +39,9 @@ export function InvitationResponse({
 }) {
   const t = useT();
   const router = useRouter();
-  const { data: session } = authClient.useSession();
+  const { data: session, isPending: sessionPending } = authClient.useSession();
+  const [unavailable, setUnavailable] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [personalName, setPersonalName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<"accept" | "decline" | null>(null);
@@ -70,9 +65,9 @@ export function InvitationResponse({
       }
 
       if (loadError || !data) {
-        setError(
-          loadError?.message ?? "This invitation is invalid or has expired.",
-        );
+        if (loadError && (loadError.status >= 500 || loadError.status === 429))
+          setLoadFailed(true);
+        else setUnavailable(true);
         return;
       }
 
@@ -83,7 +78,9 @@ export function InvitationResponse({
       });
     }
 
-    void load();
+    void load().catch(() => {
+      if (!cancelled) setLoadFailed(true);
+    });
 
     return () => {
       cancelled = true;
@@ -114,8 +111,7 @@ export function InvitationResponse({
 
     if (acceptError || !data) {
       setError(
-        acceptError?.message ??
-          "app.features.organization.invitation-response.couldNotAcceptInvitation",
+        "app.features.organization.invitation-response.couldNotAcceptInvitation",
       );
       setPending(null);
       return;
@@ -130,7 +126,7 @@ export function InvitationResponse({
       return;
     }
     if (courses) {
-      router.replace("/auth/course-return?to=%2Fteam");
+      router.replace("/auth/course-return?to=%2Fteam&joined=1");
       return;
     }
     router.push("/app/onboarding");
@@ -147,8 +143,7 @@ export function InvitationResponse({
 
     if (rejectError) {
       setError(
-        rejectError.message ??
-          "app.features.organization.invitation-response.couldNotDeclineInvitation",
+        "app.features.organization.invitation-response.couldNotDeclineInvitation",
       );
       setPending(null);
       return;
@@ -158,91 +153,135 @@ export function InvitationResponse({
     router.refresh();
   }
 
+  async function respond(action: "accept" | "decline") {
+    try {
+      await (action === "accept" ? accept() : decline());
+    } catch {
+      setError(
+        action === "accept"
+          ? "app.features.organization.invitation-response.couldNotAcceptInvitation"
+          : "app.features.organization.invitation-response.couldNotDeclineInvitation",
+      );
+      setPending(null);
+    }
+  }
+  if (loadFailed)
+    return (
+      <>
+        <h1>{t("authFlow.invitationTitle")}</h1>
+        <p className="entry-warning" role="alert">
+          {t("authFlow.inviteLoadError")}
+        </p>
+        <button
+          className="entry-primary"
+          onClick={() => window.location.reload()}
+        >
+          {t("app.common.actions.retry")} <ArrowRight />
+        </button>
+      </>
+    );
+  if (unavailable || (!sessionPending && !session?.user))
+    return (
+      <>
+        <h1>{t("authFlow.otherAccount")}</h1>
+        {session?.user && (
+          <p className="entry-intro">
+            {t("authFlow.signedInAs")}
+            <br />
+            <strong>{session.user.email}</strong>
+          </p>
+        )}
+        <p className="entry-warning" role="alert">
+          {t("courses.invalidInvitation")}
+        </p>
+        <button
+          className="entry-primary"
+          onClick={async () => {
+            await authClient.signOut();
+            router.replace(
+              "/auth/sign-in?reauth=1&invitation=" +
+                encodeURIComponent(invitationId),
+            );
+          }}
+        >
+          {t("courses.inviteSwitch")}
+          <ArrowRight />
+        </button>
+        <Link
+          className="entry-link"
+          href={courses ? "/auth/course-return?to=%2Flibrary" : "/app"}
+        >
+          {t(courses ? "authFlow.switchBack" : "authFlow.cancel")}
+        </Link>
+      </>
+    );
+  if (!invitation || !session?.user)
+    return (
+      <div role="status">
+        <h1>{t("authFlow.inviteChecking")}</h1>
+        <p className="entry-intro">{t("authFlow.inviteCheckingHint")}</p>
+        <div className="entry-loading" />
+      </div>
+    );
+  const needsName = !session.user.name.trim();
   return (
-    <Card>
-      <CardHeader className="text-center">
-        <CardTitle>
-          {t(
-            "app.features.organization.invitation-response.organizationInvitation",
-          )}
-        </CardTitle>
-        <CardDescription>
-          {invitation
-            ? t("app.features.organization.invitation-response.invitedJoinAs", {
-                email: invitation.inviterEmail,
-                organization: invitation.organizationName,
-                role: t.dynamic(roleLabel(invitation.role)),
-              })
-            : t(
-                "app.features.organization.invitation-response.reviewInvitationBeforeJoin",
-              )}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        {error && courses ? (
-          <>
-            <p role="alert">{t("courses.invalidInvitation")}</p>
-            <Button
-              onClick={async () => {
-                await authClient.signOut();
-                router.replace(
-                  "/auth/sign-in?reauth=1&invitation=" + invitationId,
-                );
-              }}
-            >
-              {t("courses.inviteSwitch")}
-            </Button>
-          </>
-        ) : error ? (
-          <ErrorToast message={t.dynamic(error ?? "")} />
-        ) : null}
-        {!invitation && !error ? (
-          <div className="flex justify-center py-4">
-            <Spinner />
-          </div>
-        ) : null}
-        {invitation ? (
-          <div className="flex flex-col gap-2">
-            {!session?.user.name.trim() && (
-              <Field>
-                <FieldLabel htmlFor="invitee-name">
-                  <Required text={t("authFlow.yourName")} />
-                </FieldLabel>
-                <Input
-                  id="invitee-name"
-                  placeholder={t("quotes.placeholders.name")}
-                  autoComplete="name"
-                  value={personalName}
-                  maxLength={100}
-                  required
-                  onChange={(event) => setPersonalName(event.target.value)}
-                />
-              </Field>
-            )}
-            <Button
-              type="button"
-              disabled={pending !== null}
-              onClick={() => void accept()}
-            >
-              {pending === "accept" ? (
-                <Spinner data-icon="inline-start" />
-              ) : null}
-              {t("app.features.organization.invitation-response.accept")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={pending !== null}
-              onClick={() => void decline()}
-            >
-              {pending === "decline" ? (
-                <Spinner data-icon="inline-start" />
-              ) : null}
-              {t("app.features.organization.invitation-response.decline")}
-            </Button>
-          </div>
-        ) : null}
-      </CardContent>
-    </Card>
+    <>
+      <h1 className={needsName ? "entry-question" : undefined}>
+        {t(needsName ? "authFlow.inviteName" : "authFlow.invitationTitle")}
+      </h1>
+      <p className="entry-intro">
+        <strong>{invitation.organizationName}</strong> ·{" "}
+        {t.dynamic(roleLabel(invitation.role))}
+        <br />
+        {t("app.features.organization.invitation-response.invitedJoinAs", {
+          email: invitation.inviterEmail,
+        })}
+      </p>
+      {needsName && (
+        <Field>
+          <FieldLabel htmlFor="invitee-name">
+            <Required text={t("authFlow.yourName")} />
+          </FieldLabel>
+          <Input
+            id="invitee-name"
+            value={personalName}
+            autoComplete="name"
+            maxLength={100}
+            required
+            disabled={!!pending}
+            aria-invalid={error === "authFlow.nameRequired"}
+            aria-describedby={error ? "invite-error" : undefined}
+            onChange={(e) => {
+              setPersonalName(e.target.value);
+              setError(null);
+            }}
+          />
+        </Field>
+      )}
+      {courses && <p className="entry-note">{t("authFlow.memberAccess")}</p>}
+      {error && (
+        <p id="invite-error" role="alert" className="entry-warning">
+          {t.dynamic(error)}
+        </p>
+      )}
+      <button
+        type="button"
+        className="entry-primary"
+        disabled={!!pending}
+        onClick={() => void respond("accept")}
+      >
+        {t("app.features.organization.invitation-response.accept")}
+        {pending === "accept" ? <Spinner /> : <ArrowRight />}
+      </button>
+      <button
+        type="button"
+        className="entry-link"
+        disabled={!!pending}
+        onClick={() => void respond("decline")}
+      >
+        {pending === "decline" && <Spinner />}
+        {t("app.features.organization.invitation-response.decline")}
+      </button>
+    </>
   );
 }

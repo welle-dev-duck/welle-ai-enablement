@@ -92,6 +92,12 @@ test("Google returns to checkout and Apple returns to review without spending a 
     await page.getByRole("button", { name: "Vásárlás szimulálása" }).click();
     const link = await page.getByLabel("Aktiválási hivatkozás").inputValue();
     await learner.goto(link);
+    await authorize(learner, AuthProvider.APPLE, null);
+    await expect(
+      learner.getByText(
+        "A belépés megszakadt. Próbáld újra, vagy folytasd e-mail-címmel.",
+      ),
+    ).toBeVisible();
     await authorize(learner, AuthProvider.APPLE, fixture.apple);
     await expect(learner).toHaveURL(link);
     await expect(
@@ -183,11 +189,11 @@ test("returning Google buyer keeps their license and an invited learner can sign
       })
       .toContain(link);
     await guest.goto(link);
-    await guest.getByText("Bejelentkezés", { exact: true }).click();
+    await guest.getByText("Belépés a meghívóhoz", { exact: true }).click();
     await authorize(guest, AuthProvider.APPLE, fixture.apple);
     await expect(guest).toHaveURL(link);
     await expect(
-      guest.getByRole("button", { name: "Elfogadás" }),
+      guest.getByRole("button", { name: "Meghívó elfogadása" }),
     ).toBeVisible();
   } finally {
     await guest.close();

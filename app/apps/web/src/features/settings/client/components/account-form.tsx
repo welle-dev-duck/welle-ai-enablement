@@ -1,16 +1,15 @@
 "use client";
-import { ErrorToast } from "@/components/ui/error-toast";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigationBoundary } from "@/providers/navigation-boundary";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Required } from "@/components/ui/required";
-import { SettingsSection } from "./settings-section";
 import { authClient } from "@/features/auth/client/auth-client";
 import { EmailOtpField } from "@/features/auth/client/components/email-otp-field";
 import { useOtpCountdown } from "@/features/auth/client/use-otp-countdown";
@@ -25,9 +24,11 @@ import {
 
 export function AccountForm({
   email,
+  learner = false,
   reauthenticate = "/auth/sign-in?reauth=1&callback=/app/settings/account",
 }: {
   email: string;
+  learner?: boolean;
   reauthenticate?: string;
 }) {
   const t = useTranslations("authFlow");
@@ -129,119 +130,154 @@ export function AccountForm({
     }
   }
 
+  const Title = learner ? "h1" : "h2";
+  const current = step === EmailChangeStep.CURRENT;
+  const invalid = emailForm.formState.errors.email;
+  function cancel() {
+    emailForm.reset();
+    codeForm.reset();
+    setStep(EmailChangeStep.EMAIL);
+    setError("");
+    setSaved(false);
+  }
   return (
-    <div className="workspace-settings-content">
-      <SettingsSection title={t("email")} description={t("accountIntro")}>
-        <div className="space-y-5">
-          {error && <ErrorToast message={error} />}
-          {saved && <p role="status">{t("emailChanged")}</p>}
-          {step === EmailChangeStep.EMAIL ? (
-            <form
-              className="space-y-5"
-              noValidate
-              onSubmit={emailForm.handleSubmit(async () => {
-                if (currentCountdown.remaining > 0)
-                  setStep(EmailChangeStep.CURRENT);
-                else await sendCurrent();
-              })}
-            >
+    <div
+      className={
+        learner ? "entry-account" : "entry-panel entry-workspace entry-account"
+      }
+    >
+      {saved ? (
+        <div role="status">
+          <Title>{t("saved")}</Title>
+          <p className="entry-intro">{t("emailChanged")}</p>
+          <Link
+            className="entry-primary"
+            href={learner ? "/profile" : "/app/settings/profile"}
+          >
+            {t("profileBack")}
+            <ArrowRight />
+          </Link>
+          <button
+            className="entry-link"
+            type="button"
+            onClick={() => setSaved(false)}
+          >
+            {t("changeEmail")}
+          </button>
+        </div>
+      ) : step === EmailChangeStep.EMAIL ? (
+        <>
+          <Title>{t("newEmail")}</Title>
+          <p className="entry-intro">{t("emailChangeHint")}</p>
+          <form
+            noValidate
+            onSubmit={emailForm.handleSubmit(async () => {
+              if (currentCountdown.remaining > 0) {
+                setError("");
+                setStep(EmailChangeStep.CURRENT);
+              } else await sendCurrent();
+            })}
+          >
+            <div className="entry-fields">
+              <div>
+                <p className="entry-label">{t("currentAddress")}</p>
+                <p>{email}</p>
+              </div>
               <Field>
                 <FieldLabel htmlFor="account-email">
-                  <Required text={t("email")} />
+                  <Required text={t("newEmail")} />
                 </FieldLabel>
                 <Input
                   {...emailForm.register("email")}
                   id="account-email"
                   disabled={!emailForm.formState.isReady || pending}
-                  placeholder="name@example.com"
                   type="email"
                   autoComplete="email"
                   required
-                  aria-invalid={Boolean(emailForm.formState.errors.email)}
+                  aria-invalid={Boolean(invalid)}
+                  aria-describedby={
+                    invalid || error ? "account-feedback" : undefined
+                  }
                 />
-                {emailForm.formState.errors.email && (
-                  <FieldError>{t("invalidEmail")}</FieldError>
+                {(invalid || error) && (
+                  <FieldError id="account-feedback">
+                    {invalid ? t("invalidEmail") : error}
+                  </FieldError>
                 )}
               </Field>
-              <p className="text-xs text-muted-foreground">
-                {t("emailChangeHint")}
-              </p>
-              <Button
-                type="submit"
-                variant="outline"
-                className="w-full"
-                disabled={pending || nextEmail === email.toLowerCase()}
-              >
-                {t("changeEmail")}
-              </Button>
-            </form>
-          ) : (
-            <>
-              <p className="text-sm text-muted-foreground">
-                {t(
-                  step === EmailChangeStep.CURRENT
-                    ? "currentEmailHint"
-                    : "newEmailHint",
-                  {
-                    email: step === EmailChangeStep.CURRENT ? email : nextEmail,
-                  },
-                )}
-              </p>
-              <form
-                className="space-y-5"
-                noValidate
-                onSubmit={codeForm.handleSubmit(verify)}
-              >
-                <Controller
-                  control={codeForm.control}
-                  name="otp"
-                  render={({ field, fieldState }) => (
-                    <EmailOtpField
-                      {...field}
-                      label={t(
-                        step === EmailChangeStep.CURRENT
-                          ? "currentEmailCode"
-                          : "newEmailCode",
-                      )}
-                      error={fieldState.invalid ? t("invalidCode") : undefined}
-                      disabled={pending}
-                    />
-                  )}
-                />
-                <Button type="submit" disabled={pending}>
-                  {t("verify")}
-                </Button>
-              </form>
-              <Button
+            </div>
+            <button
+              type="submit"
+              className="entry-primary"
+              disabled={pending || nextEmail === email.toLowerCase()}
+            >
+              {t("changeStart")}
+              <ArrowRight />
+            </button>
+            {hasUnsaved && (
+              <button
                 type="button"
-                variant="outline"
-                disabled={pending || countdown.remaining > 0}
-                onClick={() => void sendCurrent()}
-              >
-                {countdown.remaining > 0
-                  ? t("resendIn", { seconds: countdown.remaining })
-                  : t(
-                      step === EmailChangeStep.NEW
-                        ? "restartVerification"
-                        : "resend",
-                    )}
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
+                className="entry-link"
                 disabled={pending}
-                onClick={() => {
-                  setStep(EmailChangeStep.EMAIL);
-                  codeForm.reset();
-                  setError("");
-                }}
+                onClick={cancel}
               >
                 {t("cancel")}
-              </Button>
-            </>
-          )}
-        </div>
-      </SettingsSection>
+              </button>
+            )}
+          </form>
+        </>
+      ) : (
+        <>
+          <Title>{t(current ? "currentAddress" : "nextAddress")}</Title>
+          <p className="entry-intro" role="status">
+            {t(current ? "currentEmailHint" : "newEmailHint")}
+            <br />
+            <strong>{current ? email : nextEmail}</strong>
+          </p>
+          <form key={step} noValidate onSubmit={codeForm.handleSubmit(verify)}>
+            <Controller
+              control={codeForm.control}
+              name="otp"
+              render={({ field, fieldState }) => (
+                <EmailOtpField
+                  {...field}
+                  label={t(current ? "currentEmailCode" : "newEmailCode")}
+                  error={
+                    fieldState.invalid ? t("invalidCode") : error || undefined
+                  }
+                  disabled={pending}
+                  onChange={(v) => {
+                    setError("");
+                    field.onChange(v);
+                  }}
+                />
+              )}
+            />
+            <button className="entry-primary" type="submit" disabled={pending}>
+              {t("verify")}
+              <ArrowRight />
+            </button>
+          </form>
+          <button
+            className="entry-link"
+            type="button"
+            disabled={pending || countdown.remaining > 0}
+            onClick={() => void sendCurrent()}
+          >
+            {countdown.remaining > 0
+              ? t("resendIn", { seconds: countdown.remaining })
+              : t(current ? "resend" : "restartVerification")}
+          </button>
+          <button
+            type="button"
+            className="entry-link"
+            disabled={pending}
+            onClick={cancel}
+          >
+            {t("cancel")}
+          </button>
+        </>
+      )}
     </div>
   );
 }

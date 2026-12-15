@@ -21,7 +21,7 @@ export function EmailOtpField({
   const id = useId();
   return (
     <Field>
-      <FieldLabel htmlFor={id}>
+      <FieldLabel htmlFor={id} className="entry-code-label">
         <Required text={label} />
       </FieldLabel>
       <InputOTP
@@ -30,6 +30,7 @@ export function EmailOtpField({
         maxLength={OtpPolicy.LENGTH}
         pattern={REGEXP_ONLY_DIGITS}
         autoComplete="one-time-code"
+        pushPasswordManagerStrategy="none"
         inputMode="numeric"
         required
         autoFocus

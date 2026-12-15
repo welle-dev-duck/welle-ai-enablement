@@ -44,6 +44,7 @@ export default async function SignInPage({
   return (
     <SignInForm
       redirectTo={next}
+      reauthenticate={reauth === "1"}
       providerInterrupted={Boolean(error)}
       invitationId={invitationPath(invitation) ? invitation : undefined}
     />
