@@ -32,6 +32,10 @@ test("review a proposed action, copy a workflow and retry the final", async ({
     const toggle = page.getByRole("button", { name: "Tartalomjegyzék" });
     if (await toggle.isVisible()) await toggle.click();
     await page.getByRole("link", { name: /Levélből választervezet/ }).click();
+    // The previous lesson also offers approval and copying while navigation is pending.
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Levélből választervezet" }),
+    ).toBeVisible();
     await page.getByRole("button", { name: "Elutasítás" }).click();
     await expect(page.locator('[data-demo="approval"]')).toContainText(
       "elutasítottad",
