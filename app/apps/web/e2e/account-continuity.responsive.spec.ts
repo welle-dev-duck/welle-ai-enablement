@@ -39,12 +39,18 @@ test("verified email replacement preserves the buyer, order and course after sig
     ]);
     const header = page.locator("header.bar");
     const account = header.locator("summary", { hasText: "Fiókom" });
-    await account.click();
-    await header.getByRole("link", { name: "Értesítések" }).click();
+    const bell = header.getByRole("link", { name: /Értesítések/ });
+    await expect(bell).toBeInViewport({ ratio: 1 });
+    await expect(bell).toHaveAttribute("data-unread", "true");
+    await expect(bell).toHaveAccessibleName(/olvasatlan/);
+    await expect(header.locator("details a[href='/inbox']")).toHaveCount(0);
+    await bell.click();
     await expect(page.locator("#inbox h1")).toHaveText("Értesítések");
     await expect(page.locator(".noticeList a")).toHaveCount(2);
     await expect(page.locator(".noticeList time").first()).toBeVisible();
-    await expect(header.locator("details")).not.toHaveAttribute("open", "");
+    await expect(bell).toHaveAttribute("data-unread", "false");
+    await page.reload();
+    await expect(bell).toHaveAttribute("data-unread", "false");
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -57,6 +63,7 @@ test("verified email replacement preserves the buyer, order and course after sig
     await page.getByRole("link", { name: "Profil", exact: true }).click();
     await expect(page.locator("#first-name")).toHaveValue("Test");
     await expect(account).toBeVisible();
+    await expect(bell).toHaveAttribute("data-unread", "false");
     await expect(header.locator("nav a")).toHaveText([
       "Kurzusok",
       "Tanulmányaim",

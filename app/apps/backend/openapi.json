@@ -1663,6 +1663,9 @@
           },
           "subject": {
             "type": "string"
+          },
+          "unread": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -1670,7 +1673,19 @@
           "subject",
           "detail",
           "href",
+          "unread",
           "createdAt"
+        ],
+        "type": "object"
+      },
+      "NoticeStatusDto": {
+        "properties": {
+          "hasUnread": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hasUnread"
         ],
         "type": "object"
       },
@@ -3428,6 +3443,26 @@
         "required": [
           "status",
           "count"
+        ],
+        "type": "object"
+      },
+      "ReadNoticesDto": {
+        "properties": {
+          "ids": {
+            "format": "uuid",
+            "items": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
         ],
         "type": "object"
       },
@@ -5397,6 +5432,51 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/InboxDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Notices"
+        ]
+      }
+    },
+    "/api/courses/notices/read": {
+      "post": {
+        "operationId": "NoticesController_markRead",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadNoticesDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Notices"
+        ]
+      }
+    },
+    "/api/courses/notices/status": {
+      "get": {
+        "operationId": "NoticesController_status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoticeStatusDto"
                 }
               }
             },

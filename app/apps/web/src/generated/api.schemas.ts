@@ -548,6 +548,7 @@ export const NoticeDtoSchema = z.object({
     )
     .uuid(),
   subject: z.string(),
+  unread: z.boolean(),
 });
 export const InboxDtoSchema = z.object({
   data: z.array(NoticeDtoSchema),
@@ -739,6 +740,7 @@ export const MoveQuoteDtoSchema = z.object({
     .uuid(),
   version: z.number().int().min(1),
 });
+export const NoticeStatusDtoSchema = z.object({ hasUnread: z.boolean() });
 export const OrderDtoSchema = z.object({
   buyerEmail: z.string().nullable(),
   course: z.string(),
@@ -1375,6 +1377,21 @@ export const QuoteQueryDtoSchema = z.object({
     .union([z.literal("active"), z.literal("archived"), z.literal("all")])
     .optional(),
   where: z.object({}).catchall(z.unknown()).optional(),
+});
+export const ReadNoticesDtoSchema = z.object({
+  ids: z
+    .array(
+      z
+        .string()
+        .regex(
+          new RegExp(
+            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+          ),
+        )
+        .uuid(),
+    )
+    .min(1)
+    .max(100),
 });
 export const ReadingDtoSchema = z.object({
   completed: z.boolean(),

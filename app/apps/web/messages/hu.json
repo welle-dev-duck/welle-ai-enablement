@@ -204,6 +204,7 @@
     "privateOffers": "Zárt katalógus",
     "pilotOnly": "A módosítás csak a zárt próba új vásárlásaira vonatkozik. A korábbi vásárlók hozzáférése megmarad.",
     "inbox": "Értesítések",
+    "inboxUnread": "Értesítések – van olvasatlan értesítésed",
     "emptyInbox": "Még nem érkezett értesítésed.",
     "switchRequest": "Kérelem megnyitása a következő csapatban: {name}",
     "unavailableRequest": "A kérelem már nem érhető el ezzel a fiókkal.",

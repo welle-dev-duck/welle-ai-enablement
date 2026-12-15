@@ -27,6 +27,7 @@ export class NoticesService implements CourseNotices {
     @Inject(CATALOG_READS)
     private readonly catalog: Pick<CatalogReads, 'content'>,
   ) {}
+
   async invitation(
     tx: AppTransaction,
     id: string,
@@ -47,9 +48,19 @@ export class NoticesService implements CourseNotices {
     )
       await this.email.stage(tx, mail);
   }
+
+  async status(id: string) {
+    return { hasUnread: await this.repo.hasUnread(id) };
+  }
+
+  markRead(id: string, ids: string[]) {
+    return this.repo.markRead(id, ids);
+  }
+
   inbox(id: string, query: CursorPaginationRequestDto) {
     return this.repo.inbox(id, query);
   }
+
   async send(tx: AppTransaction, notice: Parameters<CourseNotices['send']>[1]) {
     // Winning the inbox insert also reserves exactly one outbox event in the same transaction.
     if (!(await this.repo.insert(tx, notice))) return;
@@ -61,6 +72,7 @@ export class NoticesService implements CourseNotices {
         text: notice.detail + '\n' + courseOrigin(this.config) + notice.href,
       });
   }
+
   async activate(tx: AppTransaction, recipient: string, course: string) {
     const {
       course: { title },

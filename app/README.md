@@ -38,7 +38,7 @@ After seeding, sign in as demo@welle.local, or SEED_USER_EMAIL, using the code w
 
 ## Local course pilot
 
-Apply all checked-in migrations, through `0039_dated_certificate`. Set `WELLE_PILOT=true` in both `apps/backend/.env.local` and `apps/web/.env.local` and use the same `WEB_URL=http://localhost:3001` in both apps. Keep Next.js on the loopback interface for this private preview. From `app/`, start `pnpm --filter backend dev` and `pnpm --filter web exec next dev -H 127.0.0.1 -p 3001` in separate terminals. The pilot API binds to 127.0.0.1 and refuses course access in production mode. Leave the flag off outside local development.
+Apply all checked-in migrations, through `0040_notice_read_state`. Set `WELLE_PILOT=true` in both `apps/backend/.env.local` and `apps/web/.env.local` and use the same `WEB_URL=http://localhost:3001` in both apps. Keep Next.js on the loopback interface for this private preview. From `app/`, start `pnpm --filter backend dev` and `pnpm --filter web exec next dev -H 127.0.0.1 -p 3001` in separate terminals. The pilot API binds to 127.0.0.1 and refuses course access in production mode. Leave the flag off outside local development.
 
 Edit [the Hungarian catalog](apps/backend/src/api/catalog/courses.hu.ts) in Git. Keep course, chapter, lesson and assessment IDs when renaming or moving content. Generate new item IDs with Node's `randomUUIDv7()`. Increment the catalog version once per release and restart the pilot backend. It publishes the two courses atomically. PostgreSQL serves the highest valid version. Replaying a version leaves it immutable. Validation errors leave the last working version available and stop initial startup if no version exists. To revert content, publish it under a higher version.
 
@@ -60,7 +60,7 @@ Keep the standalone course at `../kurzus/` alongside `app/`. Check out the Git L
 
 In **Csapatom**, manage invitations, join requests and team membership separately from seat activation. Team managers can export a filtered CSV of current members. External and former members count toward consumed capacity without sharing private study activity. A stale report link requires a reload after a team switch.
 
-Use the [admin host](http://admin.localhost:3001/admin) for staff support, complimentary access, audit history, account controls and private offer settings. See [module ownership](apps/backend/docs/module-ownership.md) for initial Super Admin provisioning. Staff permissions are separate from team roles. Invitations, purchases, activations, decisions, completions and certificate issuance use the notification outbox. Signed-in learners can also open their inbox from **Fiókom**.
+Use the [admin host](http://admin.localhost:3001/admin) for staff support, complimentary access, audit history, account controls and private offer settings. See [module ownership](apps/backend/docs/module-ownership.md) for initial Super Admin provisioning. Staff permissions are separate from team roles. Invitations, purchases, activations, decisions, completions and certificate issuance use the notification outbox. Signed-in learners open their inbox from the bell beside **Fiókom**. The dot stays visible until all pages containing unread notices have been viewed. Only notices on the opened page are marked as read.
 
 ## Included
 

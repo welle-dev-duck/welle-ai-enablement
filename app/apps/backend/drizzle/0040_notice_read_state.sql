@@ -1,0 +1,2 @@
+ALTER TABLE "course_notice" ADD COLUMN "read_at" timestamp with time zone;--> statement-breakpoint
+CREATE INDEX "course_notice_unread" ON "course_notice" USING btree ("recipient") WHERE "course_notice"."read_at" is null;

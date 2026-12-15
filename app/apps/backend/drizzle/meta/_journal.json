@@ -281,6 +281,13 @@
       "when": 1797308476412,
       "tag": "0039_dated_certificate",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797363489131,
+      "tag": "0040_notice_read_state",
+      "breakpoints": true
     }
   ]
 }

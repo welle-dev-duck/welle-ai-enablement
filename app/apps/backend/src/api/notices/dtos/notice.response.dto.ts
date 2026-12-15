@@ -5,10 +5,15 @@ export class NoticeDto {
   @ApiProperty() subject!: string;
   @ApiProperty() detail!: string;
   @ApiProperty() href!: string;
+  @ApiProperty() unread!: boolean;
   @ApiProperty() createdAt!: Date;
 }
 export class InboxDto {
   @ApiProperty({ type: [NoticeDto] }) data!: NoticeDto[];
   @ApiProperty({ type: CursorPaginationMetadataResponseDto })
   pagination!: CursorPaginationMetadataResponseDto;
+}
+
+export class NoticeStatusDto {
+  @ApiProperty() hasUnread!: boolean;
 }

@@ -31,7 +31,7 @@
 .bar nav {
   gap: clamp(18px, 2vw, 38px);
 }
-.bar .account,
+.bar .accountActions,
 .bar .barLogin {
   justify-self: end;
   font-size: 15px;
@@ -50,6 +50,30 @@
 .bar :is(a, summary, button):focus-visible {
   outline: 3px solid #df771a;
   outline-offset: 3px;
+}
+.bar .accountActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+}
+.bar .noticeBell {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.bar .noticeBell[data-unread="true"]::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e33143;
+  box-shadow: 0 0 0 2px #f4f6fa;
 }
 .bar .account {
   position: relative;

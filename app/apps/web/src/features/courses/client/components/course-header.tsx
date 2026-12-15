@@ -7,6 +7,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { authClient } from "@/features/auth/client/auth-client";
 import { useT } from "@/i18n/use-t";
 import { useSignOutGuard } from "./confirmation";
+import { NoticeBell } from "./notice-bell";
 import "./course-header.css";
 
 export function CourseHeader({
@@ -55,7 +56,12 @@ export function CourseHeader({
             </>
           )}
         </nav>
-        {children || (
+        {children ? (
+          <div className="accountActions">
+            <NoticeBell key={path} inInbox={path === "/inbox"} />
+            {children}
+          </div>
+        ) : (
           <a className="barLogin" href={login}>
             {t("courses.login")} <ArrowUpRight size={17} />
           </a>
@@ -122,12 +128,6 @@ export function AccountMenu({
         }}
       >
         <strong>{email}</strong>
-        <Link
-          aria-current={path === "/inbox" ? "page" : undefined}
-          href="/inbox"
-        >
-          {t("courses.inbox")}
-        </Link>
         <Link
           aria-current={path === "/profile" ? "page" : undefined}
           href="/profile"

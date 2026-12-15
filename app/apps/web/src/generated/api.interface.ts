@@ -448,6 +448,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/courses/notices/read": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["NoticesController_markRead"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/courses/notices/status": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["NoticesController_status"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/courses/orders": {
     parameters: {
       query?: never;
@@ -1727,6 +1759,10 @@ export interface components {
       /** Format: uuid */
       id: string;
       subject: string;
+      unread: boolean;
+    };
+    NoticeStatusDto: {
+      hasUnread: boolean;
     };
     OrderDto: {
       buyerEmail: string | null;
@@ -2207,6 +2243,10 @@ export interface components {
       /** Format: uuid */
       lesson: string;
       position: number;
+    };
+    ReadNoticesDto: {
+      /** Format: uuid */
+      ids: string[];
     };
     RecipientInputDto: {
       address: string;
@@ -3498,6 +3538,46 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["InboxDto"];
+        };
+      };
+    };
+  };
+  NoticesController_markRead: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReadNoticesDto"];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  NoticesController_status: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["NoticeStatusDto"];
         };
       };
     };

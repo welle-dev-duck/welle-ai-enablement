@@ -20,7 +20,7 @@ export default async function LearnerSettings({
 }) {
   const [t, session] = await Promise.all([getT(), getSession()]);
   return (
-    <QueryCacheProvider>
+    <QueryCacheProvider key={session?.user.id}>
       <NavigationBoundary>
         <EntryShell
           header={

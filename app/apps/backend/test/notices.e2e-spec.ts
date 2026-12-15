@@ -31,11 +31,60 @@ describe('Course notifications', () => {
   });
   afterEach(async () => {
     await app.flushJobs();
+    app.emails.length = 0;
     await database.cleanup(fixture.id);
   });
   afterAll(async () => {
     await app?.close();
     await database.close();
+  });
+
+  it('keeps unread state private and only marks the opened page', async () => {
+    const owner = await login(fixture.owner.email, 163);
+    const other = await login(fixture.member.email, 164);
+    const inbox = path + '/notices';
+    const status = inbox + '/status';
+    const read = inbox + '/read';
+    await owner.get(status).expect(200, { hasUnread: false });
+    await owner
+      .post(path + '/orders/personal')
+      .send({
+        course,
+        catalogVersion: pilotCatalog.version,
+        requestId: randomUUIDv7(),
+      })
+      .expect(204);
+    const first = (await owner.get(inbox + '?limit=1').expect(200)).body
+      .data[0];
+    expect(first.unread).toBe(true);
+    await owner.get(status).expect(200, { hasUnread: true });
+    await other.get(status).expect(200, { hasUnread: false });
+    await other
+      .post(read)
+      .send({ ids: [first.id] })
+      .expect(204);
+    await owner.post(read).send({ ids: [] }).expect(400);
+    await owner
+      .post(read)
+      .send({ ids: ['invalid'] })
+      .expect(400);
+    expect((await owner.get(inbox)).body.data[0].unread).toBe(true);
+    await owner
+      .post(read)
+      .send({ ids: [first.id] })
+      .expect(204);
+    await owner
+      .post(read)
+      .send({ ids: [first.id] })
+      .expect(204);
+    await owner.get(status).expect(200, { hasUnread: true });
+    const notices = (await owner.get(inbox)).body.data;
+    expect(notices).toMatchObject([{ unread: false }, { unread: true }]);
+    await owner
+      .post(read)
+      .send({ ids: [notices[1].id] })
+      .expect(204);
+    await owner.get(status).expect(200, { hasUnread: false });
   });
 
   it('delivers private purchase and activation once across rollback, restart and retries', async () => {

@@ -8,6 +8,7 @@ import {
   ReceiptText,
   Users,
 } from "lucide-react";
+import { ReadNotices } from "@/features/courses/client/components/notice-bell";
 import "./inbox.css";
 import { getT } from "@/i18n/server";
 import { InboxDtoSchema } from "@/generated/api.schemas";
@@ -82,6 +83,11 @@ export default async function Inbox({
           <Bell size={24} aria-hidden="true" />
           {t("courses.emptyInbox")}
         </p>
+      )}
+      {inbox && (
+        <ReadNotices
+          ids={inbox.data.filter((item) => item.unread).map((item) => item.id)}
+        />
       )}
       {inbox && <Paging section="inbox" page={inbox.pagination} />}
     </section>
