@@ -2,7 +2,12 @@ import { CourseProgressDtoSchema } from "@/generated/api.schemas";
 import { getT } from "@/i18n/server";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
+  ListChecks,
+} from "lucide-react";
 import { courseRead, licensedOffers, catalog, myCourses } from "./server";
 import { forints } from "./courses.types";
 
@@ -23,7 +28,7 @@ export async function Shelf({ ownedOnly = false }: { ownedOnly?: boolean }) {
     : [];
   return (
     <>
-      <div className="courseIntro">
+      <div className={ownedOnly ? "courseIntro libraryIntro" : "courseIntro"}>
         <div>
           <p className="eyebrow">
             {ownedOnly ? t("courses.ownLibrary") : t("courses.academy")}
@@ -46,11 +51,11 @@ export async function Shelf({ ownedOnly = false }: { ownedOnly?: boolean }) {
           </Link>
         </section>
       ) : (
-        <div className="shelf">
+        <div className={ownedOnly ? "shelf libraryShelf" : "shelf"}>
           {visible.map((c, index) => {
             const owned = mine.includes(c.slug);
             const state = progress[index];
-            return (
+            const card = (
               <Link
                 prefetch={false}
                 key={c.id}
@@ -89,55 +94,83 @@ export async function Shelf({ ownedOnly = false }: { ownedOnly?: boolean }) {
                     {c.level} <i /> {c.duration}
                   </p>
                   <h2>{c.title}</h2>
-                  <p>{c.description}</p>
-                  {state && (
-                    <p className="courseProgress">
-                      {state.started
-                        ? t("courses.progress", {
-                            count: state.completed,
-                            total: state.total,
-                          })
-                        : t("courses.newCourse")}
-                    </p>
+                  {ownedOnly ? (
+                    <>
+                      {state?.completion && (
+                        <p className="courseProgress">
+                          {t("courses.completedCourse")} ·{" "}
+                          {state.completion.completedAt.slice(0, 10)}
+                        </p>
+                      )}
+                      <div className="cardFoot">
+                        {state && (
+                          <p>
+                            {state.started
+                              ? t("courses.progress", {
+                                  count: state.completed,
+                                  total: state.total,
+                                })
+                              : t("courses.newCourse")}
+                          </p>
+                        )}
+                        <span>
+                          {t("courses.study")} <ArrowUpRight />
+                        </span>
+                      </div>
+                      {state && state.total > 0 && (
+                        <progress
+                          aria-label={c.title}
+                          value={state.completed}
+                          max={state.total}
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <p>{c.description}</p>
+                      <div className="cardFoot">
+                        <b>
+                          {owned ? t("courses.owned") : forints(c.price)}
+                          {!owned && <small> {t("courses.vat")}</small>}
+                        </b>
+                        <span>
+                          {t("courses.details")} <ArrowUpRight />
+                        </span>
+                      </div>
+                    </>
                   )}
-                  {state?.completion && (
-                    <p className="courseProgress">
-                      {t("courses.completedCourse")} ·{" "}
-                      {state.completion.completedAt.slice(0, 10)}
-                    </p>
-                  )}
-                  {state && state.requirements.some((r) => !r.satisfied) && (
-                    <p className="remainingWork">
-                      {t("courses.pendingWork")} ·{" "}
-                      {state.requirements
-                        .filter((r) => !r.satisfied)
-                        .map(
-                          (r) =>
-                            (r.exercise
-                              ? t("courses.requiredPractice") + " – "
-                              : "") +
-                            r.title +
-                            (r.threshold ? " (" + r.threshold + "%)" : ""),
-                        )
-                        .join(", ")}
-                    </p>
-                  )}
-                  <div className="cardFoot">
-                    <b>
-                      {owned
-                        ? ownedOnly
-                          ? t("courses.openLesson")
-                          : t("courses.owned")
-                        : forints(c.price)}
-                      {!owned && <small> {t("courses.vat")}</small>}
-                    </b>
-                    <span>
-                      {ownedOnly ? t("courses.study") : t("courses.details")}{" "}
-                      <ArrowUpRight />
-                    </span>
-                  </div>
                 </div>
               </Link>
+            );
+            if (!ownedOnly) return card;
+            const pending =
+              state?.requirements.filter((r) => !r.satisfied) ?? [];
+            return (
+              <div className="libraryTile" key={c.id}>
+                {card}
+                {pending.length > 0 && (
+                  <details className="remainingWork">
+                    <summary>
+                      <ListChecks size={18} />
+                      {t("courses.pendingWork")} ({pending.length})
+                      <ChevronDown size={17} />
+                    </summary>
+                    <ol>
+                      {pending.map((r) => (
+                        <li key={r.id}>
+                          {r.exercise && (
+                            <strong>{t("courses.requiredPractice")} · </strong>
+                          )}
+                          {r.title}
+                          {r.threshold != null && (
+                            <strong> ({r.threshold}%)</strong>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                )}
+              </div>
             );
           })}
         </div>

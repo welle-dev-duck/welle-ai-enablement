@@ -698,7 +698,145 @@ body:has(.termDialog[open]) {overflow:hidden;}
 .requirements li {line-height:1.55;margin-top:6px;}
 .requirements li span {display:inline-block;width:24px;}
 .requirements [data-done=true]{color:#0c6151;}
-.cardBody p.remainingWork {font-size:15px;line-height:1.45;margin-top:14px;}
+
+main:has(.libraryIntro) {
+  padding-top: clamp(28px, 3.2vw, 52px);
+}
+.libraryIntro {
+  margin-bottom: 28px;
+  gap: 14px;
+}
+.libraryIntro h1 {
+  font-size: clamp(36px, 5vw, 64px);
+}
+.libraryIntro > p {
+  font-size: 16px;
+  max-width: 380px;
+  padding: 0;
+}
+.libraryShelf {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(320px, 30%)), 1fr));
+  align-items: start;
+  gap: 22px;
+}
+.libraryTile {
+  max-width: 490px;
+  background: white;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.libraryTile:has(.courseCard:hover) {
+  border-color: var(--blue);
+}
+.libraryTile .courseCard {
+  border: none;
+  border-radius: 0;
+}
+.libraryTile :is(.courseCard, summary):focus-visible {
+  outline-offset: -3px;
+}
+.libraryTile .coverArt {
+  height: clamp(132px, 10.5vw, 158px);
+}
+.libraryTile .coverArt span {
+  left: 14px;
+  top: 14px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.libraryTile .coverArt img {
+  left: 8%;
+}
+.libraryTile .cardBody {
+  padding: 18px 22px 20px;
+}
+.libraryTile .courseMeta {
+  margin-bottom: 7px;
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.libraryTile h2 {
+  font-size: clamp(23px, 1.8vw, 27px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.libraryTile .cardBody .courseProgress {
+  align-self: flex-start;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.libraryTile .cardFoot {
+  padding-top: 18px;
+  border: 0;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+.libraryTile progress {
+  appearance: none;
+  border: 0;
+  background: #e6ebf6;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 6px;
+  width: 100%;
+  margin-top: 9px;
+}
+.libraryTile progress::-webkit-progress-bar {
+  background: transparent;
+}
+.libraryTile progress::-webkit-progress-value {
+  background: var(--blue);
+}
+.libraryTile progress::-moz-progress-bar {
+  background: var(--blue);
+}
+.remainingWork {
+  border-top: 1px solid var(--stroke);
+  font-size: 14px;
+  color: var(--muted);
+}
+.remainingWork summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 22px;
+  font-weight: 630;
+  list-style: none;
+}
+.remainingWork summary::-webkit-details-marker {
+  display: none;
+}
+.remainingWork summary svg:last-child {
+  margin-left: auto;
+}
+.remainingWork[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.remainingWork[open] summary,
+.remainingWork summary:hover {
+  background: #f5f8ff;
+  color: var(--blue);
+}
+.remainingWork ol {
+  max-height: min(240px, 40dvh);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 0 22px 6px 44px;
+}
+.remainingWork li {
+  padding: 9px 0;
+}
+.remainingWork li + li {
+  border-top: 1px solid var(--stroke);
+}
+.remainingWork li::marker {
+  color: var(--blue);
+  font-weight: 600;
+}
 
 .certificates {margin-top:42px;}
 .certificates h2,.verification h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin-bottom:12px;}
