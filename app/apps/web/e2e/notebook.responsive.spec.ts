@@ -1,0 +1,115 @@
+import { test, expect } from "@playwright/test";
+import { courses, control, login, headers } from "./course-login";
+import { goToEngineeringLesson } from "./engineering-progress";
+
+test("the illustrated notebook keeps its terminal, section navigation and local exercises", async ({
+  page,
+  request,
+}, info) => {
+  test.setTimeout(80000);
+  const fixture = await (
+    await request.post(control + "/fixtures", { headers })
+  ).json();
+  try {
+    await page.setExtraHTTPHeaders({
+      "X-Forwarded-For":
+        info.project.name === "mobile-chromium"
+          ? "198.19.190.220"
+          : "198.19.190.221",
+    });
+    await page.goto(courses + "/courses/ai-engineering-crash-course");
+    await page.getByRole("link", { name: "Belépés a vásárláshoz" }).click();
+    await login(page, fixture.newcomer.email, request);
+    await page.getByRole("button", { name: "Vásárlás szimulálása" }).click();
+    const notes = page.getByRole("button", {
+      name: "Képes jegyzet",
+      exact: true,
+    });
+    await expect(page.locator(".lessonTree .macShell")).toBeVisible();
+    await page.getByRole("button", { name: "Felolvasás beállításai" }).click();
+    const settings = page.getByRole("dialog");
+    await expect(settings.getByRole("combobox")).toHaveCount(2);
+    await settings.getByRole("button", { name: "Bezárás" }).click();
+    await notes.click();
+    const book = page.locator("#notebook");
+    await expect(book.locator(".macScene").first()).toBeVisible();
+    await expect(page.locator(".narration")).toBeHidden();
+    await book.getByRole("button", { name: "to-spec", exact: true }).click();
+    await expect(book.locator(".nbExample")).toContainText("Write a spec");
+    await book.getByRole("button", { name: /Melyik agentet/ }).click();
+    await book.getByRole("button", { name: "Codex", exact: true }).click();
+    await expect(book.locator("#nbCli")).toHaveText("codex");
+    await book.getByRole("button", { name: "5 csillag" }).click();
+    await expect(book.locator(".nbVote output")).toContainText("4,67");
+    await goToEngineeringLesson(page, 3);
+    await expect(book.locator(".nbSteps")).toBeVisible();
+    await book.getByRole("button", { name: "Kellékek", exact: true }).click();
+    await expect(
+      book.locator(".nbScreen .nbStack > :not([inert])"),
+    ).toContainText("npm install");
+    await book
+      .getByRole("button", { name: "Belépés a cadence mappába" })
+      .click();
+    await book.getByRole("button", { name: "Tartalom listázása" }).click();
+    await expect(book.locator(".nbLab pre")).toContainText("package.json");
+    expect(
+      await book.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+    ).toBe(true);
+    await book
+      .getByRole("button", { name: "Teljes lecke és felolvasás" })
+      .click();
+    await expect(page.locator(".narration")).toBeVisible();
+    await expect(page.locator(".transcript .passage").nth(1)).toContainText(
+      "A munka nagy része terminálban",
+    );
+    if (info.project.name === "chromium")
+      await page.setViewportSize({ width: 2534, height: 1304 });
+    const practice = page
+      .locator(".practice")
+      .filter({ hasText: "Mit mutat a Packages installed üzenet?" });
+    const answer = practice.locator("label").first();
+    await expect(answer).toBeVisible();
+    const layout = await answer.evaluate((el) => ({
+      radio: el.querySelector("input")!.getBoundingClientRect().width,
+      text: el.querySelector("span")!.getBoundingClientRect().width,
+      width: el.clientWidth,
+      height: el.clientHeight,
+    }));
+    expect.soft(layout.radio).toBeLessThan(30);
+    expect.soft(layout.text).toBeGreaterThan(layout.width * 0.6);
+    expect.soft(layout.height).toBeLessThan(115);
+    const toggle = page.getByRole("button", {
+      name: "Tartalomjegyzék",
+      exact: true,
+    });
+    if (await toggle.isVisible()) await toggle.click();
+    await expect(page.locator("#outline section")).toHaveCount(1);
+    await expect(page.locator("#outline a")).toHaveCount(9);
+    await expect(page.locator("#outline h3")).toHaveText("Mielőtt elkezdjük");
+    const quiz = page.locator("#outline .chapterQuiz");
+    const gap = await quiz.evaluate(
+      (el) =>
+        el.getBoundingClientRect().top -
+        el.previousElementSibling!.getBoundingClientRect().bottom,
+    );
+    expect(gap).toBeLessThan(12);
+    await page.getByRole("button", { name: /Fejezetzáró kvíz/ }).click();
+    await expect(
+      page.locator('.assessment[data-assessment="quiz"][open] fieldset'),
+    ).toHaveCount(9);
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await goToEngineeringLesson(page, 4);
+    await page.reload();
+    const reference = page
+      .locator('.passage[data-kind="question"] .term')
+      .first();
+    await reference.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.getByRole("button", { name: "Vissza a leckéhez" }).click();
+    await expect(reference).toBeFocused();
+    expect(errors).toEqual([]);
+  } finally {
+    await request.delete(control + "/fixtures/" + fixture.id, { headers });
+  }
+});

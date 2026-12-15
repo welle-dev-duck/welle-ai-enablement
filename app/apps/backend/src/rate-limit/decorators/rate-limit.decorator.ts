@@ -9,9 +9,11 @@ const tooManyRequestsResponse = () =>
     description: 'Rate limit exceeded. Retry after the response delay.',
   });
 
-export function RateLimitMutation() {
+export function RateLimitMutation(
+  policy: 'MUTATION' | 'READING_AUTOSAVE' = 'MUTATION',
+) {
   return applyDecorators(
-    Throttle({ default: RateLimitPolicy.MUTATION }),
+    Throttle({ default: RateLimitPolicy[policy] }),
     tooManyRequestsResponse(),
   );
 }

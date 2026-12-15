@@ -8,6 +8,7 @@
       "@nestjs/swagger"
     ],
     "assets": [
+      { "include": "api/learning/assets/**/*", "watchAssets": true },
       {
         "include": "api/quotes/assets/**/*",
         "watchAssets": true

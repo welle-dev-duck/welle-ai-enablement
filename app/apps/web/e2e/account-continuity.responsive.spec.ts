@@ -1,0 +1,98 @@
+import { test, expect } from "@playwright/test";
+import {
+  readAccount,
+  courses,
+  control,
+  login,
+  headers,
+  enterCode,
+} from "./course-login";
+
+test("verified email replacement preserves the buyer, order and course after signing out", async ({
+  page,
+  request,
+}, info) => {
+  test.setTimeout(90000);
+  page.setDefaultTimeout(12000);
+  const seed = await request.post(control + "/fixtures", { headers });
+  expect(seed.ok()).toBe(true);
+  const fixture = await seed.json();
+  const original = fixture.newcomer.email;
+  const replacement = "changed." + fixture.id + "@example.test";
+  try {
+    await page.setExtraHTTPHeaders({
+      "X-Forwarded-For":
+        info.project.name === "mobile-chromium"
+          ? "198.19.190.31"
+          : "198.19.190.30",
+    });
+    await page.goto(courses + "/courses/llm-fundamentals");
+    await page.getByRole("link", { name: "Belépés a vásárláshoz" }).click();
+    await login(page, original, request);
+    await page.getByRole("button", { name: "Vásárlás szimulálása" }).click();
+    await expect(page.locator("h1")).toHaveText("Mit lát a nyelvi modell?");
+    const orders = await readAccount(page, "courses/orders");
+    const licenses = await readAccount(page, "courses/library");
+    expect(orders).toHaveLength(1);
+    expect(licenses).toMatchObject([
+      { licenseId: expect.any(String), course: "llm-fundamentals" },
+    ]);
+    await page.locator("summary", { hasText: "Fiókom" }).click();
+    await page.getByRole("link", { name: "Profil", exact: true }).click();
+    await expect(page.locator("#first-name")).toHaveValue("Test");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page
+      .getByRole("link", { name: "Fiókbeállítások", exact: true })
+      .click();
+    await page.locator("#account-email").fill(replacement);
+    await page.getByRole("link", { name: "Profil", exact: true }).click();
+    await page.getByRole("button", { name: "Maradok" }).click();
+    await expect(page.locator("#account-email")).toHaveValue(replacement);
+    await page.getByRole("button", { name: "Másik e-mail-cím" }).click();
+    await enterCode(page, original, request, 1);
+    await expect(page.getByText("Az új címre érkezett kód")).toBeVisible();
+    await page.getByRole("link", { name: "Tanulmányaim" }).click();
+    await page.getByRole("button", { name: "Maradok" }).click();
+    expect(
+      (await readAccount(page, "auth/get-session?disableCookieCache=true")).user
+        .email,
+    ).toBe(original);
+    await enterCode(page, replacement, request);
+    await expect(page.getByText("Az e-mail-címed megváltozott.")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.getByRole("link", { name: "Tanulmányaim" }).click();
+    await expect(page).toHaveURL(courses + "/library");
+    await page.locator("summary", { hasText: "Fiókom" }).click();
+    await expect(page.getByText(replacement)).toBeVisible();
+    await page.getByRole("button", { name: "Kilépés" }).click();
+    await expect(
+      page.getByRole("link", { name: "Belépés", exact: true }),
+    ).toBeVisible();
+    await page.goto(courses + "/orders");
+    await login(page, replacement, request, 1);
+    await expect(page).toHaveURL(courses + "/orders");
+    expect(
+      (await readAccount(page, "auth/get-session?disableCookieCache=true"))
+        .user,
+    ).toMatchObject({ id: fixture.newcomer.id, email: replacement });
+    expect(await readAccount(page, "courses/orders")).toEqual(orders);
+    expect(await readAccount(page, "courses/library")).toEqual(licenses);
+    await page.getByRole("link", { name: "Tanulmányaim" }).click();
+    await page.locator(".courseCard").click();
+    await expect(page.locator("h1")).toHaveText("Mit lát a nyelvi modell?");
+  } finally {
+    expect(
+      (
+        await request.delete(control + "/fixtures/" + fixture.id, { headers })
+      ).status(),
+    ).toBe(204);
+  }
+});

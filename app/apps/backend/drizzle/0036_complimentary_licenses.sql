@@ -1,0 +1,4 @@
+ALTER TABLE "course_license" ALTER COLUMN "order_id" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "course_license" ADD COLUMN "granted_by" text;--> statement-breakpoint
+ALTER TABLE "course_license" ADD COLUMN "grant_reason" text;--> statement-breakpoint
+ALTER TABLE "course_license" ADD CONSTRAINT "license_origin" CHECK (("course_license"."order_id" is not null and "course_license"."granted_by" is null and "course_license"."grant_reason" is null) or ("course_license"."order_id" is null and "course_license"."granted_by" is not null and "course_license"."grant_reason" is not null and length(trim("course_license"."grant_reason"))>0));

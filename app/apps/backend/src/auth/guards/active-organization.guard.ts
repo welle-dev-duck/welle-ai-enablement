@@ -35,6 +35,7 @@ export class ActiveOrganizationGuard implements CanActivate {
     const member = await this.access.membership(
       organizationId,
       session.user.id,
+      session.session.id,
     );
     if (!member)
       throw new ForbiddenException(

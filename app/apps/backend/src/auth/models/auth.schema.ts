@@ -1,6 +1,9 @@
-import { relations } from 'drizzle-orm';
+import { JoinStatus } from '../types/join.types.js';
+import { relations, sql } from 'drizzle-orm';
 import {
   boolean,
+  uuid,
+  uniqueIndex,
   index,
   integer,
   pgTable,
@@ -114,6 +117,7 @@ export const member = pgTable(
     createdAt: timestamp('created_at').notNull(),
   },
   (table) => [
+    uniqueIndex('member_team_person').on(table.organizationId, table.userId),
     index('member_organizationId_idx').on(table.organizationId),
     index('member_userId_idx').on(table.userId),
   ],
@@ -212,5 +216,43 @@ export const memberActivity = pgTable(
       t.userId,
       t.id,
     ),
+  ],
+);
+
+export const joinCode = pgTable('team_join_code', {
+  teamId: text('team_id')
+    .primaryKey()
+    .references(() => organization.id, { onDelete: 'cascade' }),
+  code: uuid('code').notNull().unique(),
+});
+export const joinRequest = pgTable(
+  'team_join_request',
+  {
+    id: uuid('id').primaryKey(),
+    teamId: text('team_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    status: text('status', {
+      enum: [JoinStatus.PENDING, JoinStatus.APPROVED, JoinStatus.DECLINED],
+    })
+      .notNull()
+      .default(JoinStatus.PENDING),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    decidedAt: timestamp('decided_at', { withTimezone: true }),
+    decidedBy: text('decided_by').references(() => user.id, {
+      onDelete: 'set null',
+    }),
+  },
+  (t) => [
+    uniqueIndex('join_pending')
+      .on(t.teamId, t.userId)
+      .where(sql`${t.status}='pending'`),
+    index('join_team').on(t.teamId, t.id),
+    index('join_user').on(t.userId, t.id),
   ],
 );

@@ -1,0 +1,126 @@
+import { test, expect } from "@playwright/test";
+import { courses, control, login, headers } from "./course-login";
+
+const home = "http://localhost:4301/";
+
+test("the course logo returns to the main site", async ({ page }) => {
+  const header = page.locator("header.bar");
+  await page.goto(courses);
+  await expect(header.locator(`nav a[href="${home}"]`)).toHaveCount(0);
+  await header.getByRole("link", { name: "Welle főoldal" }).click();
+  await expect(page).toHaveURL(home);
+  await expect(page.locator("h1")).toContainText("AI a napi");
+});
+
+test("navigate both licensed courses and return to a stable lesson address", async ({
+  page,
+  request,
+}, info) => {
+  test.setTimeout(80000);
+  const fixture = await (
+    await request.post(control + "/fixtures", { headers })
+  ).json();
+  try {
+    await page.setExtraHTTPHeaders({
+      "X-Forwarded-For":
+        info.project.name === "mobile-chromium"
+          ? "198.19.190.96"
+          : "198.19.190.95",
+    });
+    await page.goto(courses + "/courses");
+    await expect(page.locator(".courseCard .coverArt")).toHaveCount(2);
+    await expect(page.locator(".courseHero")).toHaveCount(0);
+    for (const slug of ["llm-fundamentals", "ai-engineering-crash-course"]) {
+      await page.goto(courses + "/courses/" + slug);
+      await expect(page.locator(".columns .checkout")).toBeVisible();
+      await expect(page.locator(".courseHero")).toHaveCount(0);
+      if (slug === "llm-fundamentals") {
+        await page.getByRole("link", { name: "Belépés a vásárláshoz" }).click();
+        await login(page, fixture.newcomer.email, request);
+      }
+      await page.getByRole("button", { name: "Vásárlás szimulálása" }).click();
+      const article = page.getByRole("article");
+      await expect(article.locator("figure")).toBeVisible();
+      const first = await article.locator("h1").innerText();
+      await page.getByRole("link", { name: "Összes fejezet" }).click();
+      await expect(page).toHaveURL(
+        courses + "/learn/" + slug + "?view=outline",
+      );
+      await expect(page.locator(".courseHero")).toBeVisible();
+      await expect(page.locator(".checkout")).toHaveCount(0);
+      const search = page.getByRole("searchbox", {
+        name: "Keresés a leckékben",
+      });
+      await search.fill("nincs ilyen leckecím");
+      await expect(
+        page.getByText("Nincs találat.", { exact: true }),
+      ).toBeVisible();
+      await search.fill(first);
+      await page
+        .locator(".lessonList")
+        .getByRole("link", { name: first })
+        .first()
+        .click();
+      await expect(article.locator("h1")).toHaveText(first);
+      await expect(
+        page.getByRole("checkbox", { name: "Szöveg követése" }),
+      ).toBeChecked();
+      await page.getByRole("button", { name: "Következő mondat" }).click();
+      await expect(article.locator(".passage mark")).toBeVisible();
+      await page.getByRole("button", { name: "Némítás" }).click();
+      await expect(
+        page.getByRole("button", { name: "Hang bekapcsolása" }),
+      ).toBeVisible();
+      if (await page.evaluate(() => document.fullscreenEnabled)) {
+        await page
+          .getByRole("button", { name: "Teljes képernyő", exact: true })
+          .click();
+        await expect(page.locator(".reading:fullscreen")).toBeVisible();
+        await page
+          .getByRole("button", { name: "Kilépés a teljes képernyőről" })
+          .click();
+        await expect(page.locator(".reading:fullscreen")).toHaveCount(0);
+      }
+      await article.getByText("Magyarázat", { exact: true }).click();
+      await expect(article.locator("details p").first()).toBeVisible();
+      await page.getByRole("link", { name: "Következő lecke" }).click();
+      await expect(article.locator("h1")).not.toHaveText(first);
+      const second = await article.locator("h1").innerText();
+      const deep = page.url();
+      expect(deep).toMatch(/\/learn\/[a-f0-9-]{36}\?lesson=[a-f0-9-]{36}/);
+      await page.getByRole("link", { name: "Előző lecke" }).click();
+      await expect(article.locator("h1")).toHaveText(first);
+      const outline = page.getByRole("navigation", { name: "Tartalomjegyzék" });
+      const toggle = page.getByRole("button", { name: "Tartalomjegyzék" });
+      if (await toggle.isVisible()) {
+        await article.locator(".lessonSteps").scrollIntoViewIfNeeded();
+        await toggle.click();
+      } else {
+        await page
+          .getByRole("button", { name: "Tanmenet összecsukása" })
+          .click();
+        await expect(outline).toBeHidden();
+        await page.getByRole("button", { name: "Tanmenet kinyitása" }).click();
+      }
+      await expect(outline).toBeInViewport();
+      await outline.getByRole("link", { name: second }).click();
+      await expect(page).toHaveURL(deep);
+      await page.goto(courses + "/library");
+      await page.goto(deep);
+      await expect(article.locator("h1")).toHaveText(second);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      const header = page.locator(
+        slug === "llm-fundamentals" ? "header.bar" : ".engineeringHeader",
+      );
+      await expect(header.locator(`nav a[href="${home}"]`)).toHaveCount(0);
+      await header.getByRole("link", { name: "Welle főoldal" }).click();
+      await expect(page).toHaveURL(home);
+    }
+  } finally {
+    await request.delete(control + "/fixtures/" + fixture.id, { headers });
+  }
+});

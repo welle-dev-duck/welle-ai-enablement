@@ -1,3 +1,6 @@
+import { AuthService } from '@thallesp/nestjs-better-auth';
+import { testProviders } from './support/social-providers.js';
+import { pilotCatalog } from '../src/api/catalog/courses.hu.js';
 import type * as express from 'express';
 import { TestDatabase } from './support/test-database.js';
 import { createTestApplication } from './support/test-application.js';
@@ -32,7 +35,14 @@ process.once('SIGTERM', () => {
   void close().finally(() => process.exit(0));
 });
 try {
+  Object.assign(process.env, {
+    GOOGLE_CLIENT_ID: 'test-google',
+    GOOGLE_CLIENT_SECRET: 'test-google-secret',
+    APPLE_CLIENT_ID: 'test-apple',
+    APPLE_CLIENT_SECRET: 'test-apple-secret',
+  });
   server = await createTestApplication(db);
+  const issueCode = await testProviders(server.app.get(AuthService));
   const app = server.app.getHttpAdapter().getInstance();
   // Exists only in this test entry point, never in src/ or production builds.
   app.use(
@@ -53,11 +63,25 @@ try {
   );
   app.post(
     '/__e2e/fixtures',
-    async (_req: express.Request, res: express.Response) => {
+    async (req: express.Request, res: express.Response) => {
       try {
         const fixture = await db.seed();
+        if (req.query.staff === '1') {
+          await db.pool.query(
+            "insert into staff_permission(user_id,role) values ($1,'support'),($2,'super')",
+            [fixture.newcomer.id, fixture.outsider.id],
+          );
+        }
         if (!capacity) {
-          res.json(fixture);
+          res.json(
+            req.query.social === '1'
+              ? {
+                  ...fixture,
+                  google: issueCode(fixture.owner),
+                  apple: issueCode(fixture.newcomer),
+                }
+              : fixture,
+          );
           return;
         }
         try {
@@ -76,6 +100,23 @@ try {
         console.error(error);
         res.sendStatus(500);
       }
+    },
+  );
+  app.post(
+    '/__e2e/catalog/revise',
+    async (_req: express.Request, res: express.Response) => {
+      const revision = structuredClone(pilotCatalog);
+      revision.version++;
+      const course = revision.courses[0];
+      course.slug = 'uj-alapozo';
+      course.title = 'Átdolgozott alapozó';
+      course.price = 12500;
+      course.lessons[0].title = 'Új mintalecke';
+      delete course.lessons[0].narration;
+      course.chapters.reverse();
+      revision.courses.reverse();
+      await server!.importCatalog(revision);
+      res.sendStatus(204);
     },
   );
   if (capacity) {

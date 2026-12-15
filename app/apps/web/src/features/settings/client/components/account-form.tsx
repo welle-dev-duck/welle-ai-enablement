@@ -1,6 +1,7 @@
 "use client";
 import { ErrorToast } from "@/components/ui/error-toast";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigationBoundary } from "@/providers/navigation-boundary";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, useWatch } from "react-hook-form";
@@ -22,7 +23,13 @@ import {
   OtpPurpose,
 } from "@/features/auth/shared/auth-flow.types";
 
-export function AccountForm({ email }: { email: string }) {
+export function AccountForm({
+  email,
+  reauthenticate = "/auth/sign-in?reauth=1&callback=/app/settings/account",
+}: {
+  email: string;
+  reauthenticate?: string;
+}) {
   const t = useTranslations("authFlow");
   const router = useRouter();
   const [step, setStep] = useState<EmailChangeStep>(EmailChangeStep.EMAIL);
@@ -40,6 +47,23 @@ export function AccountForm({ email }: { email: string }) {
   const nextEmail = useWatch({ control: emailForm.control, name: "email" })
     .trim()
     .toLowerCase();
+  const { register } = useNavigationBoundary();
+  const hasUnsaved =
+    emailForm.formState.isDirty || step !== EmailChangeStep.EMAIL;
+  useEffect(
+    () =>
+      register({
+        hasUnsaved,
+        recoverable: false,
+        discard: () => {
+          emailForm.reset();
+          codeForm.reset();
+          setStep(EmailChangeStep.EMAIL);
+          setError("");
+        },
+      }),
+    [register, hasUnsaved, emailForm, codeForm],
+  );
   const currentCountdown = useOtpCountdown(email, OtpPurpose.VERIFY_EMAIL);
   const nextCountdown = useOtpCountdown(nextEmail, OtpPurpose.CHANGE_EMAIL);
   const countdown =
@@ -72,39 +96,29 @@ export function AccountForm({ email }: { email: string }) {
     setPending(true);
     setError("");
     try {
-      if (step === EmailChangeStep.CURRENT) {
-        const result = await authClient.emailOtp.requestEmailChange({
-          newEmail: nextEmail,
-          otp,
-        });
-        if (result.error?.code === "SESSION_NOT_FRESH") {
-          router.push("/auth/sign-in?reauth=1&callback=/app/settings/account");
-          return;
-        }
-        if (result.error) {
-          setError(t("verifyError"));
-          return;
-        }
+      const current = step === EmailChangeStep.CURRENT;
+      const result = current
+        ? await authClient.emailOtp.requestEmailChange({
+            newEmail: nextEmail,
+            otp,
+          })
+        : await authClient.emailOtp.changeEmail({ newEmail: nextEmail, otp });
+      if (result.error?.code === "SESSION_NOT_FRESH") {
+        window.location.assign(reauthenticate);
+        return;
+      }
+      if (result.error) {
+        setError(t("verifyError"));
+        return;
+      }
+      codeForm.reset();
+      if (current) {
         nextCountdown.restart();
-        codeForm.reset();
         setStep(EmailChangeStep.NEW);
       } else {
-        const result = await authClient.emailOtp.changeEmail({
-          newEmail: nextEmail,
-          otp,
-        });
-        if (result.error?.code === "SESSION_NOT_FRESH") {
-          router.push("/auth/sign-in?reauth=1&callback=/app/settings/account");
-          return;
-        }
-        if (result.error) {
-          setError(t("verifyError"));
-          return;
-        }
+        emailForm.reset({ email: nextEmail });
         setSaved(true);
-
         setStep(EmailChangeStep.EMAIL);
-        codeForm.reset();
         authClient.$store.notify("$sessionSignal");
         router.refresh();
       }
@@ -138,6 +152,7 @@ export function AccountForm({ email }: { email: string }) {
                 <Input
                   {...emailForm.register("email")}
                   id="account-email"
+                  disabled={!emailForm.formState.isReady || pending}
                   placeholder="name@example.com"
                   type="email"
                   autoComplete="email"

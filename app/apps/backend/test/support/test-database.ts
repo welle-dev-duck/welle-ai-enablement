@@ -199,10 +199,22 @@ export class TestDatabase {
           ],
         ],
       );
+      if (
+        (await client.query("SELECT to_regclass('staff_audit') AS staff"))
+          .rows[0].staff
+      )
+        await client.query(
+          'DELETE FROM staff_audit WHERE actor=ANY($1::text[])',
+          [users],
+        );
       const pilot = await client.query(
         "SELECT to_regclass('course_order') AS orders",
       );
       if (pilot.rows[0].orders) {
+        await client.query(
+          'delete from course_license where order_id is null and learner_id=any($1::text[])',
+          [users],
+        );
         const owned =
           'SELECT id FROM course_order WHERE buyer_id=ANY($1::text[])';
         await client.query(
@@ -292,6 +304,9 @@ export class TestDatabase {
     for (const { tablename } of rows) {
       if (!/^[a-z_]+$/.test(tablename))
         throw new Error('Unexpected test table identifier');
+      // Global Git-authored data is independent of every test tenant.
+      if (tablename === 'catalog_course' || tablename === 'catalog_revision')
+        continue;
       const result = await this.pool.query(
         `SELECT count(*)::int AS remaining FROM "${tablename}"${tablename === 'installation_type' ? ' WHERE organization_id IS NOT NULL' : ''}`,
       );

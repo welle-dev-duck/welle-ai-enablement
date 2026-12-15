@@ -1,4 +1,5 @@
 "use client";
+import { developmentExamples } from "@/starter/development-examples";
 import { workspaceRoutes } from "@/starter/workspace-routes";
 import { useState } from "react";
 import type { ComponentProps } from "react";
@@ -124,11 +125,13 @@ export function AppSidebar({
           <NavUser user={user} />
         </SidebarFooter>
       </Sidebar>
-      <CalculationCreationSheet
-        open={creating}
-        onClose={() => setCreating(false)}
-        onCreated={() => setCreating(false)}
-      />
+      {developmentExamples && (
+        <CalculationCreationSheet
+          open={creating}
+          onClose={() => setCreating(false)}
+          onCreated={() => setCreating(false)}
+        />
+      )}
     </>
   );
 }

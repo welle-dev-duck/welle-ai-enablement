@@ -42,7 +42,7 @@ function setup(records: Branding[] = []) {
     storage as unknown as ConstructorParameters<typeof BrandingsService>[2],
     cache as unknown as ConstructorParameters<typeof BrandingsService>[3],
     { read: vi.fn() },
-    { lock: vi.fn(), update: vi.fn() },
+    { lock: vi.fn() },
   );
   const commitBranding = (_organizationId: string, saved: Branding) => {
     db.transaction.mockImplementationOnce(async (callback) => {

@@ -159,7 +159,7 @@ guideLabs[38]={
    ['Másik embernek vagy másik programnak adod át?', 'Átadás. Írd le a célt, a jelenlegi állapotot és a következő próbát.',1],
    ['Szükség lesz a mostani előzményre?',2,'Tiszta lap. Mentsd a kész munkát, majd új beszélgetésben kezdd a független feladatot.'],
    ['Van elég hely, és ugyanitt szeretnéd folytatni?','Folytatás. Maradj ebben a beszélgetésben, hogy a részletek kéznél legyenek.',3],
-   ['Önállóan elvégezhető a következő feladat külön is?','Alügynök. Adj pontos megbízást, és kérj rövid jelentést a végén.','Tömörítés. Rögzítsd a feltételeket, majd ellenőrizd a kivonatot, mielőtt továbblépsz.']
+   ['Önállóan elvégezhető a következő feladat külön is?','Subagent. Adj pontos megbízást, és kérj rövid jelentést a végén.','Tömörítés. Rögzítsd a feltételeket, majd ellenőrizd a kivonatot, mielőtt továbblépsz.']
   ]
   const path=[]
   const box=el.querySelector('.nbDecision')

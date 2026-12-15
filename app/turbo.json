@@ -3,7 +3,7 @@
   "ui": "tui",
   "tasks": {
     "build": {
-      "env": ["BACKEND_URL", "E2E_BUILD"],
+      "env": ["BACKEND_URL", "E2E_BUILD", "WELLE_PILOT", "WELLE_EXAMPLES"],
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"]
@@ -15,6 +15,7 @@
       "dependsOn": ["^check-types"]
     },
     "dev": {
+      "passThroughEnv": ["WELLE_PILOT", "WELLE_EXAMPLES"],
       "cache": false,
       "persistent": true
     }

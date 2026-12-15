@@ -1,17 +1,36 @@
 "use client";
+import {
+  useConfirmation,
+  useSignOutGuard,
+} from "./client/components/confirmation";
+import { Invite } from "./client/components/invite";
 import { useT } from "@/i18n/use-t";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { authClient } from "@/features/auth/client/auth-client";
-import { apiRequest } from "@/lib/api-client";
+import { hasOrgRole, OrgRole } from "@/features/auth/shared/org-role.types";
+import {
+  CheckoutDtoSchema,
+  TeamCheckoutDtoSchema,
+  RequestSeatsDtoSchema,
+  ClaimDtoSchema,
+  CourseAccessDtoSchema,
+} from "@/generated/api.schemas";
+import { apiJson, apiRequest } from "@/lib/api-client";
 import { ApiError } from "@/lib/api-error";
-import { forints, type Batch, type Course } from "./courses.types";
+import {
+  forints,
+  type Batch,
+  type Course,
+  type SimulationResult,
+} from "./courses.types";
 import { organizationSlugFromName } from "@/features/organization/client/slug";
 
 export function Account({ email }: { email: string }) {
   const t = useT();
+  const allowSignOut = useSignOutGuard();
 
   const router = useRouter();
   return (
@@ -21,9 +40,14 @@ export function Account({ email }: { email: string }) {
       </summary>
       <div>
         <strong>{email}</strong>
+        <Link href="/inbox">{t("courses.inbox")}</Link>
+        <Link href="/profile">{t("courses.profile")}</Link>
+        <Link href="/library#certificates">{t("courses.certificates")}</Link>
+        <Link href="/settings">{t("courses.settings")}</Link>
         <Link href="/orders">{t("courses.orders")}</Link>
         <button
           onClick={async () => {
+            if (!(await allowSignOut())) return;
             await authClient.signOut();
             router.replace("/courses");
             router.refresh();
@@ -149,12 +173,18 @@ function Teams({ checkout }: { checkout?: number }) {
 }
 export function Checkout({
   course,
+  seatRequestId,
+  confirmation,
+  buyerEmail,
   requestId,
   owned,
   login,
   seats,
 }: {
   seats?: string;
+  confirmation?: string;
+  buyerEmail?: string;
+  seatRequestId?: string;
   course: Course;
   requestId: string;
   owned: boolean;
@@ -162,23 +192,67 @@ export function Checkout({
 }) {
   const t = useT();
 
-  const [team, setTeam] = useState(owned || !!seats);
+  const [team, setTeam] = useState(owned || !!seats || !!seatRequestId);
+  const router = useRouter();
   const [quantity, setQuantity] = useState(seats ?? "5");
   const { data: active } = authClient.useActiveOrganization();
+  const { data: role } = authClient.useActiveMemberRole();
+  const owner = hasOrgRole(role?.role, [OrgRole.OWNER]);
+  const canRequest = !owner && hasOrgRole(role?.role, [OrgRole.ADMIN]);
   const { pending, error, run } = useAction();
   const amount = team ? Number(quantity) : 1;
   const valid = Number.isInteger(amount) && amount > 0 && amount <= 100;
-  const submit = () =>
+  const disabled = pending || !valid || (team && (!active || !owner));
+  const destination = new URLSearchParams();
+  if (team && valid) destination.set("seats", String(amount));
+  if (confirmation) destination.set("confirmation", confirmation);
+  if (seatRequestId) destination.set("request", seatRequestId);
+  const requestSeats = () =>
     run(async () => {
+      await apiRequest("/api/courses/orders/requests", {
+        method: "POST",
+        body: JSON.stringify(
+          RequestSeatsDtoSchema.parse({
+            course: course.slug,
+            requestId,
+            catalogVersion: course.version,
+            teamId: active?.id,
+            quantity: amount,
+          }),
+        ),
+      });
+      router.push("/team#requests");
+      router.refresh();
+    });
+  const submit = (outcome: SimulationResult) =>
+    run(async () => {
+      // Reload resolves this buyer-scoped request before proposing another purchase.
+      const current = new URL(window.location.href);
+      current.searchParams.set("confirmation", requestId);
+      if (team) current.searchParams.set("seats", String(amount));
+      else current.searchParams.delete("seats");
+      window.history.replaceState(window.history.state, "", current);
       await apiRequest("/api/courses/orders/" + (team ? "team" : "personal"), {
         method: "POST",
-        body: JSON.stringify({
-          course: course.slug,
-          requestId,
-          ...(team ? { teamId: active?.id, quantity: amount } : {}),
-        }),
+        body: JSON.stringify(
+          (team ? TeamCheckoutDtoSchema : CheckoutDtoSchema).parse({
+            course: course.slug,
+            catalogVersion: course.version,
+            requestId,
+            outcome,
+            ...(team
+              ? { teamId: active?.id, quantity: amount, seatRequestId }
+              : {}),
+          }),
+        ),
       });
-      window.location.assign(team ? "/team" : "/learn/" + course.slug);
+      window.location.replace(
+        outcome === "completed"
+          ? team
+            ? "/team"
+            : "/learn/" + course.slug
+          : "/orders#" + requestId,
+      );
     });
   return (
     <aside className="box checkout">
@@ -187,7 +261,7 @@ export function Checkout({
         {forints(course.price)} <small>{t("courses.vatPerPerson")}</small>
       </h2>
       <p>{t("courses.perpetual")}</p>
-      {!owned && (
+      {!owned && !seatRequestId && (
         <label className="check">
           <input
             type="checkbox"
@@ -206,12 +280,24 @@ export function Checkout({
               min={1}
               max={100}
               value={quantity}
+              readOnly={!!seatRequestId}
               onChange={(e) => setQuantity(e.target.value)}
             />
           </label>
-          {!login && <Teams checkout={valid ? amount : 5} />}
+          {!login && !seatRequestId && <Teams checkout={valid ? amount : 5} />}
           <p>{t("courses.distribution")} </p>
         </>
+      )}
+      {!login && (
+        <div className="checkoutTerms">
+          <strong>{course.title}</strong>
+          <span>{team ? active?.name : buyerEmail}</span>
+          {valid && (
+            <span>
+              {amount} × {forints(course.price)} (HUF)
+            </span>
+          )}
+        </div>
       )}
       <div className="total">
         {t("courses.netTotal")}{" "}
@@ -221,29 +307,66 @@ export function Checkout({
         <a
           className="cta"
           href={
-            team && valid
-              ? login + encodeURIComponent("?seats=" + amount)
-              : login
+            login +
+            (destination.size
+              ? encodeURIComponent("?" + destination.toString())
+              : "")
           }
         >
           {t("courses.loginToBuy")} <ArrowRight />
         </a>
+      ) : team && canRequest ? (
+        <>
+          <p>{t("courses.requestHint")}</p>
+          <button
+            className="cta"
+            disabled={pending || !valid || !active || !!seatRequestId}
+            onClick={requestSeats}
+          >
+            {t("courses.requestSeats")}
+          </button>
+        </>
+      ) : team && role && !owner ? (
+        <p>{t("courses.ownerNeeded")}</p>
       ) : (
-        <button
-          className="cta"
-          onClick={submit}
-          disabled={pending || !valid || (team && !active)}
-        >
-          {pending ? t("courses.pending") : t("courses.simulate")}{" "}
-          <ArrowRight />
-        </button>
+        <>
+          <button
+            className="cta"
+            onClick={() => submit("completed")}
+            disabled={disabled}
+          >
+            {pending ? t("courses.pending") : t("courses.simulate")}{" "}
+            <ArrowRight />
+          </button>
+          <div className="row">
+            <button
+              className="textButton"
+              disabled={disabled}
+              onClick={() => submit("canceled")}
+            >
+              {t("courses.cancelPurchase")}
+            </button>
+            <button
+              className="textButton"
+              disabled={disabled}
+              onClick={() => submit("failed")}
+            >
+              {t("courses.failPurchase")}
+            </button>
+          </div>
+        </>
       )}
       <small>{t("courses.noCharge")}</small>
+      {error && (
+        <button className="textButton" onClick={() => window.location.reload()}>
+          {t("courses.checkPurchase")}
+        </button>
+      )}
       {error && <p role="alert">{error}</p>}
     </aside>
   );
 }
-export function Claim({ link, course }: { link: string; course: string }) {
+export function Claim({ link, account }: { link: string; account: string }) {
   const t = useT();
 
   const router = useRouter();
@@ -255,11 +378,27 @@ export function Claim({ link, course }: { link: string; course: string }) {
         disabled={pending}
         onClick={() =>
           void run(async () => {
-            await apiRequest("/api/courses/claims/" + link, {
-              method: "POST",
-              body: "{}",
-            });
-            router.replace("/learn/" + course);
+            try {
+              const { course } = await apiJson(
+                "/api/courses/claims/" + link,
+                CourseAccessDtoSchema,
+                {
+                  method: "POST",
+                  body: JSON.stringify(ClaimDtoSchema.parse({ account })),
+                },
+              );
+              router.replace("/learn/" + course);
+              router.refresh();
+            } catch (e) {
+              if (
+                e instanceof ApiError &&
+                [401, 403, 404, 409, 410].includes(e.status)
+              ) {
+                window.location.reload();
+                return;
+              }
+              throw e;
+            }
           })
         }
       >
@@ -275,8 +414,9 @@ function BatchActions({ item, origin }: { item: Batch; origin: string }) {
   const link = origin + "/redeem/" + item.link;
   const { run, pending, error } = useAction();
   const [copied, setCopied] = useState(false);
-  function change(action: "replace" | "disable") {
-    if (!window.confirm(t("courses.changeConfirmation"))) return;
+  const ask = useConfirmation();
+  async function change(action: "replace" | "disable") {
+    if (!(await ask(t("courses.changeConfirmation")))) return;
     void run(async () => {
       await apiRequest("/api/courses/batches/" + item.link + "/" + action, {
         method: "POST",
@@ -345,23 +485,33 @@ export function TeamArea({
   origin: string;
 }) {
   const t = useT();
+  const { data: role } = authClient.useActiveMemberRole();
 
   return (
     <div className="columns">
       <aside className="box">
         <h2>{t("courses.switchTeam")}</h2>
         <Teams />
+        {items &&
+          role &&
+          hasOrgRole(role.role, [OrgRole.OWNER, OrgRole.ADMIN]) && (
+            <Invite owner={hasOrgRole(role.role, [OrgRole.OWNER])} />
+          )}
       </aside>
       <section>
         {items?.length ? (
           items.map((item) => (
-            <div key={item.orderId} className="box">
+            <div
+              key={item.orderId}
+              id={"batch-" + item.orderId}
+              className="box"
+            >
               <p className="eyebrow">
                 {item.disabled
                   ? t("courses.disabled")
                   : t("courses.remaining", { count: item.remaining })}
               </p>
-              <h2>{courses.find((c) => c.slug === item.course)?.title}</h2>
+              <h2>{item.title}</h2>
               <p>
                 {t("courses.claimed", {
                   count: item.quantity,
@@ -369,6 +519,16 @@ export function TeamArea({
                 })}
               </p>
               <BatchActions origin={origin} item={item} />
+              {role && courses.some((c) => c.slug === item.course) && (
+                <Link
+                  className="textButton"
+                  href={"/courses/" + item.course + "?seats=5"}
+                >
+                  {hasOrgRole(role?.role, [OrgRole.OWNER])
+                    ? t("courses.buyMore")
+                    : t("courses.requestSeats")}
+                </Link>
+              )}
             </div>
           ))
         ) : (

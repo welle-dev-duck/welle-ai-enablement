@@ -1,6 +1,7 @@
+import type { CourseLicenses } from '../interfaces/course-licenses.interface.js';
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { and, eq, count, isNotNull } from 'drizzle-orm';
+import { and, eq, count, isNotNull, inArray, sum } from 'drizzle-orm';
 import { randomUUIDv7 } from 'node:crypto';
 import type {
   AppDatabase,
@@ -11,24 +12,112 @@ import {
   courseBatch as batch,
   courseLicense as license,
 } from '../models/license.schema.js';
-import type { CourseSlug } from '../../catalog/types/course.types.js';
 
 @Injectable()
-export class LicensingRepository {
+export class LicensingRepository implements CourseLicenses {
   constructor(@InjectDrizzle() private readonly db: AppDatabase) {}
 
   library(learnerId: string) {
     return repositoryQuery(
       this.db
-        .select({ course: license.course })
+        .select({ licenseId: license.id, course: license.course })
         .from(license)
         .where(eq(license.learnerId, learnerId)),
     );
   }
 
+  async complimentary(
+    tx: AppTransaction,
+    learnerId: string,
+    course: string,
+    grantedBy: string,
+    grantReason: string,
+  ) {
+    const rows = await tx
+      .insert(license)
+      .values({ id: randomUUIDv7(), learnerId, course, grantedBy, grantReason })
+      .onConflictDoNothing({ target: [license.learnerId, license.course] })
+      .returning({ id: license.id });
+    return rows.length === 1;
+  }
+  supportClaims(userId: string) {
+    return repositoryQuery(
+      this.db
+        .select({
+          course: license.course,
+          orderId: license.orderId,
+          claimedAt: license.claimedAt,
+        })
+        .from(license)
+        .where(eq(license.learnerId, userId)),
+    );
+  }
+  async capacities(ids: string[]) {
+    if (!ids.length) return [];
+    const batches = await repositoryQuery(
+      this.db
+        .select({
+          id: batch.orderId,
+          quantity: batch.quantity,
+          disabled: batch.disabled,
+          used: count(license.id),
+        })
+        .from(batch)
+        .leftJoin(license, eq(batch.orderId, license.orderId))
+        .where(and(inArray(batch.orderId, ids), isNotNull(batch.teamId)))
+        .groupBy(batch.orderId),
+    );
+    return batches.map(({ id, disabled, quantity, used }) => ({
+      id,
+      disabled,
+      remaining: quantity - used,
+    }));
+  }
+  async replaceByOrder(tx: AppTransaction, id: string) {
+    const [row] = await tx
+      .update(batch)
+      .set({ link: randomUUIDv7(), disabled: false })
+      .where(and(eq(batch.orderId, id), isNotNull(batch.teamId)))
+      .returning({ link: batch.link });
+    return row;
+  }
+  async teamClaims(
+    tx: AppTransaction,
+    teamId: string,
+    people: string[],
+    course?: string,
+  ) {
+    const scope = and(
+      eq(batch.teamId, teamId),
+      course ? eq(batch.course, course) : undefined,
+    );
+    const [total] = await tx
+      .select({ n: sum(batch.quantity) })
+      .from(batch)
+      .where(scope);
+    const [used] = await tx
+      .select({ n: count() })
+      .from(batch)
+      .innerJoin(license, eq(batch.orderId, license.orderId))
+      .where(scope);
+    const claims = await tx
+      .select({
+        id: license.id,
+        learnerId: license.learnerId,
+        course: license.course,
+      })
+      .from(batch)
+      .innerJoin(license, eq(batch.orderId, license.orderId))
+      .where(and(scope, inArray(license.learnerId, people)));
+    const purchased = Number(total.n ?? 0);
+    return {
+      claims,
+      seats: { purchased, claimed: used.n, remaining: purchased - used.n },
+    };
+  }
   async owns(
     learnerId: string,
-    course: CourseSlug,
+    course: string,
     tx: AppTransaction | AppDatabase = this.db,
   ) {
     const [row] = await repositoryQuery(
@@ -46,11 +135,12 @@ export class LicensingRepository {
     tx: AppTransaction,
     orderId: string,
     learnerId: string,
-    course: CourseSlug,
+    course: string,
+    licenseId: string = randomUUIDv7(),
   ) {
     const rows = await tx
       .insert(license)
-      .values({ id: randomUUIDv7(), orderId, learnerId, course })
+      .values({ id: licenseId, orderId, learnerId, course })
       .onConflictDoNothing({ target: [license.learnerId, license.course] })
       .returning({ id: license.id });
     return rows.length === 1;
@@ -61,7 +151,7 @@ export class LicensingRepository {
     orderId: string,
     teamId: string,
     quantity: number,
-    course: CourseSlug,
+    course: string,
   ) {
     await tx
       .insert(batch)

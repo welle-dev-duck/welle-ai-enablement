@@ -1,0 +1,397 @@
+body:has(.lessonPlayer, .courseOverview) {
+  --sky: #dce7ff;
+  --muted: #505b70;
+  --stroke: #cfd6e2;
+  overflow-x: clip;
+}
+body:has(.courseOverview) .wrap {
+  width: min(1240px, 87%);
+}
+body:has(.lessonPlayer, .courseOverview) .account {
+  z-index: 8;
+}
+body:has(.lessonPlayer, .courseOverview) .bar nav {
+  margin-left: auto;
+  font-weight: 500;
+}
+body:has(.lessonPlayer, .courseOverview) .account {
+  margin-left: 0;
+}
+body:has(.lessonPlayer, .courseOverview) .account summary {
+  background: var(--ink);
+  color: white;
+  padding: 10px 17px;
+  border-radius: 60px;
+  min-height: 44px;
+}
+body:has(.lessonPlayer, .courseOverview) .account summary:hover {
+  background: #1533af;
+}
+.courseHero .eyebrow:before {
+  display: none;
+}
+.lessonPlayer .requirements {
+  background: var(--sky);
+  border-radius: 18px;
+  padding: 28px;
+}
+.courseHero .eyebrow {
+  font-weight: 610;
+  color: #354665;
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 0;
+}
+main:has(.courseHero) {
+  padding-top: 0;
+}
+.courseHero {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  min-height: 510px;
+  padding: 56px 0 64px;
+  isolation: isolate;
+  background: var(--paper);
+}
+.courseHero h1 {
+  font-size: clamp(72px, 8.35vw, 126px);
+  font-weight: 590;
+  line-height: 0.98;
+  letter-spacing: -0.077em;
+  margin: 19px 0 26px;
+}
+.courseHero em {
+  font:
+    italic 1.12em/0.87 Instrument,
+    serif;
+  color: var(--blue);
+  letter-spacing: -0.055em;
+}
+.courseHero p {
+  font-size: clamp(18px, 1.42vw, 22px);
+  max-width: 510px;
+  line-height: 1.46;
+  color: var(--ink);
+  margin: 14px 0;
+}
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 20px 30px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.heroActions .cta,
+.heroLink {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-weight: 620;
+  font-size: 16px;
+  text-decoration: none;
+}
+.heroActions .cta {
+  padding: 15px 26px;
+}
+.heroLink {
+  color: #193ed1;
+  gap: 8px;
+  min-height: 36px;
+}
+.heroLink svg {
+  width: 18px;
+}
+.heroLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.flightArt {
+  position: relative;
+  aspect-ratio: 1.26;
+  z-index: -1;
+  mix-blend-mode: multiply;
+}
+.flightArt svg,
+.flightArt img {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  top: 8%;
+  left: 0;
+  overflow: visible;
+}
+.flightArt svg {
+  stroke: #4867bd;
+  fill: none;
+  stroke-width: 1.6;
+}
+.flightArt path {
+  stroke-dasharray: 6 6;
+}
+.flightArt circle {
+  fill: var(--blue);
+  stroke: none;
+}
+.flightArt img {
+  width: 88%;
+  left: 10%;
+  top: -5%;
+  mix-blend-mode: multiply;
+}
+.flightArt.plane img {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flightArt img {
+    animation: fly 8s ease-in-out infinite;
+  }
+}
+@keyframes fly {
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+.coursePlan {
+  border-top: 1px solid var(--stroke);
+  padding-top: 46px;
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(320px, 1fr);
+  gap: 7%;
+  align-items: start;
+}
+
+.plan {
+  scroll-margin: 32px;
+}
+.planTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.planTop h2 {
+  font-size: clamp(31px, 3vw, 44px);
+  font-weight: 625;
+  line-height: 1.1;
+  letter-spacing: -0.051em;
+}
+.planTop span,
+.courseFacts p {
+  color: var(--muted);
+  font-size: 15px;
+}
+.plan input[type="search"] {
+  background: transparent;
+  margin: 24px 0;
+  border-radius: 60px;
+  padding: 12px 18px;
+  min-height: 48px;
+}
+.lessonList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.lessonList li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  border-top: 1px solid var(--stroke);
+  align-items: baseline;
+  gap: 20px;
+}
+.lessonList li:before {
+  content: attr(data-number);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.lessonList summary,
+.lessonList li > b {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  list-style: none;
+  padding: 23px 0;
+}
+.lessonList b {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.038em;
+  line-height: 1.2;
+}
+.lessonList summary::-webkit-details-marker {
+  display: none;
+}
+.lessonList summary small,
+.lessonList a svg {
+  margin-left: auto;
+  flex: none;
+}
+.lessonList summary svg {
+  flex: none;
+}
+.lessonList details[open] summary svg {
+  rotate: 45deg;
+}
+.lessonList a {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-size: 16px;
+  padding: 15px 4px;
+  line-height: 1.35;
+  border-top: 1px solid var(--stroke);
+  text-decoration: none;
+}
+.lessonList a span {
+  color: var(--muted);
+}
+.lessonList a:hover,
+.lessonList summary:hover,
+.lessonList a[aria-current] {
+  color: var(--blue);
+}
+.courseFacts {
+  border-top: 1px solid var(--stroke);
+  padding-top: 20px;
+}
+.courseFacts h3 {
+  margin: 0 0 10px;
+}
+:is(.courseOverview, .lessonPlayer) progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin: 18px 0 14px;
+  accent-color: var(--blue);
+  border: none;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #c3cee4;
+}
+:is(.courseOverview, .lessonPlayer) progress::-webkit-progress-bar {
+  background: #c3cee4;
+}
+:is(.courseOverview, .lessonPlayer) progress::-webkit-progress-value {
+  background: var(--blue);
+}
+
+.courseStatus summary {
+  color: #193ed1;
+}
+
+.courseStatus ul {
+  padding-left: 20px;
+  margin-top: 12px;
+  line-height: 1.55;
+}
+.courseStatus {
+  background: var(--sky);
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+  font-size: 16px;
+}
+.courseStatus div {
+  display: flex;
+  justify-content: space-between;
+}
+.courseStatus ul {
+  list-style: none;
+  padding-left: 0;
+}
+@media (max-width: 1000px) {
+  .coursePlan {
+    gap: 4%;
+  }
+  .courseHero {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .courseHero h1 {
+    font-size: 7.8vw;
+  }
+}
+@media (max-width: 850px) {
+  .coursePlan {
+    grid-template-columns: 100%;
+    gap: 30px;
+  }
+}
+@media (max-width: 740px) {
+  body:has(.courseOverview) .wrap {
+    width: 90%;
+  }
+  body:has(.lessonPlayer, .courseOverview) .account {
+    margin-left: auto;
+  }
+  body:has(.lessonPlayer, .courseOverview) .account summary {
+    min-height: 38px;
+    gap: 6px;
+    font-size: 14px;
+    padding: 8px 13px;
+  }
+  body:has(.lessonPlayer, .courseOverview) .bar nav {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .courseHero {
+    display: block;
+    min-height: 0;
+    padding: 36px 0 26px;
+    position: relative;
+  }
+  .courseHero h1 {
+    font-size: clamp(44px, 12.5vw, 76px);
+    margin: 18px 0 24px;
+  }
+  .courseHero p {
+    font-size: 17px;
+    max-width: none;
+  }
+  .flightArt {
+    position: absolute;
+    width: min(36%, 168px);
+    top: clamp(60px, 16vw, 75px);
+    right: 0;
+    transform: rotate(5deg);
+  }
+  .courseHero:not(:has(br)) .flightArt {
+    top: 28px;
+    width: 29%;
+  }
+  .courseHero:not(:has(br)) h1 {
+    margin-bottom: 36px;
+  }
+  .coursePlan {
+    padding-top: 24px;
+  }
+  .heroActions {
+    gap: 12px 18px;
+    margin-top: 22px;
+  }
+  .lessonList li {
+    gap: 12px;
+  }
+  .lessonList summary {
+    gap: 6px;
+  }
+  .lessonList b {
+    font-size: 18px;
+  }
+  .lessonList summary small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .courseHero .heroActions {
+    gap: 10px;
+  }
+  .heroActions .cta {
+    padding: 12px 16px;
+  }
+  .heroLink {
+    font-size: 14px;
+  }
+}

@@ -8,7 +8,7 @@
 
 | Vevő | Visszatérő probléma | Siker bizonyítéka |
 |---|---|---|
-| Fejlesztő vagy mérnöki vezető | Az ügynök kódot ír, de a párhuzamos működésről nincs bizonyíték. | A hallgató új próbát ír és megindokolja a javítást. |
+| Fejlesztő vagy mérnöki vezető | Az agent kódot ír, de a párhuzamos működésről nincs bizonyíték. | A hallgató új próbát ír és megindokolja a javítást. |
 | Operatív vagy értékesítési vezető | Egyetlen ember képes elkészíteni a heti riportot. | A helyettes új adatokból felismeri az eltérést és a hiányzó jogosultságot. |
 | CEO, COO vagy CFO | Egy nagy következményű döntés forrásai eltérő feltételezéseket tartalmaznak. | A vezető új eseten önállóan utasítja az AI-t, ellenőrzi a forrásokat és visszaszámolja a fordulópontot. |
 | Folyamatgazda vagy operációs vezető | Az ajánlatkérésből kézzel készül CRM-feladat, a hiányos ügyek elakadnak. | A megoldás felismeri az ismételt ügyet, jelzi a hiányt, a gazda igazolja a nettó időnyereséget. |

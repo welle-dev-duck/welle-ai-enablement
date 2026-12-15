@@ -27,7 +27,7 @@ function firstNotebook(){
   ['Kifaggatás','Ki értékelhet egy kurzust? Módosíthatja később a szavazatát?'],
   ['Specifikáció','Rögzíted, hogy egy diák kurzusonként egy értékelést adhat, egytől öt csillagig.'],
   ['Feladatbontás','Külön feladatot írsz az első értékelésre és a módosítására.'],
-  ['Megvalósítás','Az ügynök elkészíti az első változatot, majd lefuttatja a teszteket.'],
+  ['Megvalósítás','Az agent elkészíti az első változatot, majd lefuttatja a teszteket.'],
   ['Átnézés','Négy csillagról ötre váltasz. Ellenőrzöd, hogy továbbra is egy szavazatod van.']
  ]
  const parts=[
@@ -35,7 +35,7 @@ function firstNotebook(){
    <p>Egy ötletből öt lépésben jutsz el az ellenőrzött funkcióig. Nézzük meg, hogyan működik ez a Cadence csillagos értékelésénél.</p>
    <figure class="nbProcess"><ol>${steps.map(([name,detail],i)=>`<li><div><b>${name}</b><code>/${skills[i]}</code></div>${detail}</li>`).join('')}</ol></figure>`],
   ['kontextus','A munka felosztása',`
-   <p>Az ügynök egyszerre csak véges mennyiségű szöveggel dolgozhat. Ebbe a <strong>kontextusablakba</strong> kerül a beszélgetés, a beolvasott kód és a tesztek kimenete is.</p>
+   <p>Az agent egyszerre csak véges mennyiségű szöveggel dolgozhat. Ebbe a <strong>kontextusablakba</strong> kerül a beszélgetés, a beolvasott kód és a tesztek kimenete is.</p>
    <p>Ha az értékelés mentése már működik, a következő lépéshez elég lehet a mentés szabályait és a teszteredményeket átadni. A kurzusban megtanulod, mikor érdemes folytatni, tömöríteni vagy új munkamenetet indítani.</p>`],
   ['cadence','A Cadence projekt',`
    <p>A Cadence egy TypeScript és Node.js alapú oktatási alkalmazás. A diákok kurzust vásárolhatnak, leckéket nézhetnek meg és kvízeket tölthetnek ki.</p>
@@ -53,17 +53,17 @@ function firstNotebook(){
     </div>
    </figure>
    <p>A böngészős gyakorlatokban mintaadatokkal próbálod ki a csillagos értékelést, a hozzászólásokat és az oktatói statisztikákat.</p>`],
-  ['ugynok','Melyik ügynököt használd?',`
+  ['ugynok','Melyik agentet használd?',`
    <p>A bemutatókban a Claude Code-ot látod. A terminál egy ablak, ahol szöveges utasításokkal irányíthatod a számítógépet.</p>
    <p class="nbHelp">Kattints egy névre, és nézd meg, hogyan változik az indítóparancs az ablak utolsó sorában. Ez csak egy minta, semmit sem kell begépelned.</p>
    <figure class="nbAgents">
-    <div class="nbChooser" role="group" aria-label="Ügynök kiválasztása a terminálpéldához">${[['Claude Code','claude'],['Codex','codex'],['OpenCode','opencode'],['GitHub Copilot','copilot'],['Gemini CLI','gemini']].map(([label,cmd],i)=>`<button data-cli="${cmd}" aria-pressed="${i===0}">${label}</button>`).join('')}</div>
+    <div class="nbChooser" role="group" aria-label="Agent kiválasztása a terminálpéldához">${[['Claude Code','claude'],['Codex','codex'],['OpenCode','opencode'],['GitHub Copilot','copilot'],['Gemini CLI','gemini']].map(([label,cmd],i)=>`<button data-cli="${cmd}" aria-pressed="${i===0}">${label}</button>`).join('')}</div>
     <div class="macShell" lang="en"><div class="macBar"><i aria-hidden="true"></i>cadence — zsh</div>
      <div class="macBody">${prompt}cd ~/repos/cadence<br>${prompt}<span id="nbCli" aria-live="polite">claude</span><i class="nbCursor"></i></div>
     </div>
    </figure>
    <h3>Az első kérés a Claude Code-ban</h3>
-   <p>Először derítsd ki, hogyan működik a meglévő kód. Az alábbi példában azt kérjük az ügynöktől, hogy keresse meg, hol ellenőrzi a rendszer a lecke elérését.</p>
+   <p>Először derítsd ki, hogyan működik a meglévő kód. Az alábbi példában azt kérjük az agenttől, hogy keresse meg, hol ellenőrzi a rendszer a lecke elérését.</p>
    ${terminal('cadence — Claude Code',`<div class="nbClaude"><b>✳ Claude Code</b><span>~/repos/cadence</span></div>
     <div class="nbQuery">${prompt}Where does Cadence check lesson access? Show me the relevant code without editing any files.<i class="nbCursor"></i></div>
     <div class="nbMode">plan mode on</div>`)}
@@ -72,7 +72,7 @@ function firstNotebook(){
    <p><strong>Kódolvasás.</strong> Elég, ha egy rövid függvényről el tudod mondani, milyen adatot kap, és mit ad vissza.</p>
    <p><strong>Terminálhasználat.</strong> Jó, ha tudod, hogy a <code>cd</code> parancs könyvtárat vált, az <code>ls</code> pedig kilistázza a tartalmát. A helyi kurzushoz semmit sem kell telepítened.</p>`],
   ['eredmeny','Hova jutsz el?',`
-   <p>A kurzus végére önállóan is fel tudsz bontani egy funkciót kisebb feladatokra. Minden lépésnél meg tudod mondani, mire van szüksége az ügynöknek, és milyen próbával ellenőrzöd az eredményt.</p>
+   <p>A kurzus végére önállóan is fel tudsz bontani egy funkciót kisebb feladatokra. Minden lépésnél meg tudod mondani, mire van szüksége az agentnek, és milyen próbával ellenőrzöd az eredményt.</p>
    <p>Ha egy diák négy csillagról ötre vált, miből derül ki, hogy a régi értékelése módosult?</p>
    <details><summary>Válasz ellenőrzése</summary><p>A példában az átlag 4,33-ról 4,67-re nő, az értékelések száma három marad. A diákhoz és a kurzushoz továbbra is egyetlen értékelés tartozik, az értéke pedig öt.</p></details>`]
  ]
@@ -85,9 +85,9 @@ ${skills.length} directories
 ${prompt}<i class="nbCursor"></i></pre>
     <div class="nbExample" aria-live="polite">${notebookStack(skills.map((name,i)=>`<b>/${name}</b> ${skillExamples[i]}`))}</div>`)}
     <div class="nbTip">Válassz egy mappát a mintakéréshez.<button class="link" data-copy>Másolás</button></div>
-    <p>A <strong>skill</strong> egy újrahasználható munkamódszer. A hozzá tartozó <code>SKILL.md</code> fájl írja le az ügynöknek, hogyan végezze el a feladatot. A fenti öt mappa a fejlesztés öt lépését követi.</p>
+    <p>A <strong>skill</strong> egy újrahasználható munkamódszer. A hozzá tartozó <code>SKILL.md</code> fájl írja le az agentnek, hogyan végezze el a feladatot. A fenti öt mappa a fejlesztés öt lépését követi.</p>
 `
- return notebookLayout('Merre tartunk?', 'Hogyan lesz egy ötletből működő funkció? A Cadence kurzusplatform példáján kipróbálod, hogyan dolgozhatsz együtt egy kódoló ügynökkel. Ez egy AI-segítő, amely kérésedre elolvassa, módosítja és ellenőrzi a program kódját.',parts,example)
+ return notebookLayout('Merre tartunk?', 'Hogyan lesz egy ötletből működő funkció? A Cadence kurzusplatform példáján kipróbálod, hogyan dolgozhatsz együtt egy kódoló agenttel. Ez egy AI-segítő, amely kérésedre elolvassa, módosítja és ellenőrzi a program kódját.',parts,example)
 }
 
 function notebookLayout(title,intro,parts,example=''){

@@ -1,4 +1,6 @@
+import { CourseSummaryDto } from '../../catalog/dtos/course.response.dto.js';
 import {
+  Body,
   Controller,
   Get,
   Post,
@@ -16,13 +18,14 @@ import { OrgRole } from '../../../auth/types/auth-role.types.js';
 import type { OrganizationActor } from '../../../auth/types/organization-actor.types.js';
 import { RateLimitMutation } from '../../../rate-limit/decorators/rate-limit.decorator.js';
 import { PilotGuard } from '../../catalog/guards/pilot.guard.js';
-import type { CourseSlug } from '../../catalog/types/course.types.js';
 import { PilotLessonDto } from '../../catalog/dtos/course.response.dto.js';
 import {
   ClaimPreviewDto,
+  LibraryEntryDto,
   CourseAccessDto,
   BatchDto,
 } from '../dtos/claim.response.dto.js';
+import { ClaimDto } from '../dtos/claim.request.dto.js';
 import { LicensingService } from '../services/licensing.service.js';
 
 @Controller('api/courses')
@@ -31,15 +34,20 @@ import { LicensingService } from '../services/licensing.service.js';
 export class LicensingController {
   constructor(private readonly licensing: LicensingService) {}
 
+  @Get('library/offers') @ApiOkResponse({ type: [CourseSummaryDto] }) offers(
+    @Session() session: UserSession,
+  ) {
+    return this.licensing.offers(session.user.id);
+  }
   @Get('library')
-  @ApiOkResponse({ type: [CourseAccessDto] })
+  @ApiOkResponse({ type: [LibraryEntryDto] })
   library(@Session() session: UserSession) {
     return this.licensing.library(session.user.id);
   }
 
   @Get(':course/lesson')
   @ApiOkResponse({ type: PilotLessonDto })
-  lesson(@Session() session: UserSession, @Param('course') course: CourseSlug) {
+  lesson(@Session() session: UserSession, @Param('course') course: string) {
     return this.licensing.lesson(session.user.id, course);
   }
 
@@ -59,8 +67,9 @@ export class LicensingController {
   claim(
     @Session() session: UserSession,
     @Param('link', ParseUUIDPipe) link: string,
+    @Body() input: ClaimDto,
   ) {
-    return this.licensing.claim(session.user.id, link);
+    return this.licensing.claim(session.user.id, link, input.account);
   }
 }
 

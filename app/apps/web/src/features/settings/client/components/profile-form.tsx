@@ -27,7 +27,9 @@ import { authClient } from "@/features/auth/client/auth-client";
 export function ProfileForm({
   firstName,
   lastName,
+  learner = false,
 }: {
+  learner?: boolean;
   firstName: string;
   lastName: string;
 }) {
@@ -209,7 +211,7 @@ export function ProfileForm({
       >
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm">{session?.user.email}</span>
+            <span className="text-sm wrap-anywhere">{session?.user.email}</span>
             {session?.user.emailVerified && (
               <span className="text-[11px] text-amber-700 dark:text-amber-300">
                 <span aria-hidden="true">• </span>
@@ -218,14 +220,14 @@ export function ProfileForm({
             )}
           </div>
           <Link
-            href="/app/settings/account"
+            href={learner ? "/settings" : "/app/settings/account"}
             className="workspace-settings-link"
           >
             {t("app.features.settings.profile-form.changeEmailAddress")}
           </Link>
         </div>
       </SettingsSection>
-      {organization && (
+      {!learner && organization && (
         <SettingsSection
           title={copy("yourWorkspace")}
           description={copy("organization")}

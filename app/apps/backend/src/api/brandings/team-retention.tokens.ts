@@ -1,0 +1,1 @@
+export const BRANDINGS_RETENTION = Symbol('BRANDINGS_RETENTION');

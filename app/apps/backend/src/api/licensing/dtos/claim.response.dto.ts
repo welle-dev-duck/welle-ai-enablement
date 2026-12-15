@@ -1,14 +1,20 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { CourseSlug } from '../../catalog/types/course.types.js';
 
 export class CourseAccessDto {
-  @ApiProperty({ enum: Object.values(CourseSlug) }) course!: CourseSlug;
+  @ApiProperty() course!: string;
+}
+export class LibraryEntryDto extends CourseAccessDto {
+  @ApiProperty({ format: 'uuid' }) licenseId!: string;
 }
 export class ClaimPreviewDto extends CourseAccessDto {
+  @ApiProperty() title!: string;
+  @ApiProperty() disabled!: boolean;
   @ApiProperty() available!: boolean;
   @ApiProperty() owned!: boolean;
 }
 export class BatchDto extends CourseAccessDto {
+  @ApiProperty({ format: 'uuid' }) courseId!: string;
+  @ApiProperty() title!: string;
   @ApiProperty() orderId!: string;
   @ApiProperty() link!: string;
   @ApiProperty() disabled!: boolean;

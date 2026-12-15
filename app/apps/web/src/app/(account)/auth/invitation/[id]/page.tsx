@@ -1,3 +1,5 @@
+import { authOrigin } from "@/lib/course-hosts";
+import { headers } from "next/headers";
 import { getT } from "@/i18n/server";
 import Link from "next/link";
 
@@ -58,5 +60,10 @@ export default async function InvitationPage({
     );
   }
 
-  return <InvitationResponse invitationId={id} />;
+  return (
+    <InvitationResponse
+      courses={(await headers()).get("host") === new URL(authOrigin).host}
+      invitationId={id}
+    />
+  );
 }

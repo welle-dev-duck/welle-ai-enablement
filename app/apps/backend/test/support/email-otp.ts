@@ -14,7 +14,10 @@ export async function emailCode(
   await vi.waitFor(
     () => {
       code = application.emails
-        .filter((message) => message.to === email)
+        .filter(
+          (message) =>
+            message.to === email && !message.subject.startsWith('Welle · '),
+        )
         .at(-1)
         ?.text.match(/\b\d{6}\b/)?.[0];
       expect(code).toBeDefined();

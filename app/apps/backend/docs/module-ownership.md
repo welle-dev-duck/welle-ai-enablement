@@ -10,17 +10,33 @@
 
 | Module | Tables |
 | --- | --- |
-| Orders | `course_order` |
+| Staff | `staff_permission`, `staff_audit` |
+| Catalog | `catalog_course`, `catalog_revision` |
+| Orders | `course_order`, `personal_workspace`, `course_seat_request` |
+| Learning | `lesson_progress`, `study_entry`, `assessment_attempt`, `practice_attempt`, `course_completion`, `course_certificate` |
+| Notices | `course_notice` |
 | Licensing | `course_batch`, `course_license` |
 | Inquiries | `inquiry` |
 | Customers | `customer` |
 | Projects | `project`, `project_customer`, `project_audit`, `estimating_work` |
 | Quotes | `quote`, `publication` |
-| Auth | `user`, `session`, `account`, `verification`, `organization`, `member`, `invitation`, `member_activity` |
+| Auth | `user`, `session`, `account`, `verification`, `organization`, `member`, `invitation`, `member_activity`, `team_join_code`, `team_join_request` |
 | Organizations | `organization_profile` |
 | Branding | `organization_branding` |
 | Storage | `storage_upload_intent` |
 | Queue | `work_outbox` |
+
+Notices reserves one inbox item per recipient and outcome. The same transaction stages email through Notifications and its durable outbox. Only the authenticated recipient can page through the inbox.
+
+Staff roles are assigned separately from Better Auth users and organization roles. Provision the initial Super Admin on a private installation by inserting its verified user ID and the role `super` into `staff_permission` under operator control. No role is granted by signing up. The admin host then handles audited permission changes. Suspensions revoke sessions and leave ownership, learning data and purchases intact. Investigations use an exact email lookup. Only Licensing rotates order links. Staff records the actor and order ID in the same transaction, excluding the secret.
+
+Team Reporting owns no tables. It combines current membership, funded claims, and course-specific Learning summaries under one active team lock. External and former claims affect only capacity. The 100-member organization limit bounds the individual rows for each course.
+
+Learning authorizes every protected lesson against Licensing’s learner and course pair, then projects the selected lesson and outline from one Catalog revision. Team selection is independent of this access check. Learning retains the first catalog revision seen, a reading position and a completion timestamp per learner, course and lesson. Deleting the Auth user cascades to private progress. Deleting a team has no effect on it.
+
+Physical deletion of an Auth user also removes their personal workspace, join requests, private notes and bookmarks, practice and assessment attempts, completions, staff permissions and inbox entries. Certificates cascade through the completion so that verification stops exposing a deleted learner. Orders, licenses and seat requests retain their history with a null user reference. Leaving a team or removing a member does not delete the Auth user and therefore preserves learner records. The pilot migration test checks the cascade paths after upgrading existing purchases.
+
+Catalog owns permanent course identities. Orders and Licensing reference them with non-cascading foreign keys. A new catalog revision cannot remove a purchased course or rewrite its orders. See `test/catalog-migration.e2e-spec.ts` for the pilot upgrade.
 
 Inquiries accepts anonymous, rate-limited submissions from the public website. These records have no organization membership and no public read API.
 
@@ -32,17 +48,21 @@ When another module's data affects matching, sorting, or totals, have the table 
 
 ## Foreign keys and deletion
 
+Orders keeps seat requests within a single Auth organization. Deleting the requester clears the actor reference. Deleting the organization removes the requests and detaches receipts. A successful order uniquely references the request it filled. The course tests exercise tenant isolation, duplicate confirmations and organization cleanup.
+
+Orders creates a private workspace keyed by the Auth user's UUIDv7 at personal checkout. It never writes an organization or membership. Deleting the user removes the workspace and clears the order's buyer and workspace references while retaining the receipt. The pilot upgrade test covers this lifecycle.
+
 Cross-module foreign keys are lifecycle agreements. Record the affected owners, what a parent deletion does to dependent records, and a test for that behavior. Preserve the existing relationships and tenant boundaries. For example, customer deletion clears a live quote recipient link while preserving the printed recipient snapshot.
 
 Use the owning module's transaction-aware operation for workflow effects such as removing queued work. Replace the runtime project and quote deletion triggers that write to `work_outbox` with a Queue-owned operation in a forward migration. Preserve historical migration files.
 
 Projects coordinates individual and bulk project deletion. In one transaction it locks and checks the project versions, reads the affected quotes and publication counts through a Quotes-owned read capability, asks Queue to remove linked work, records the audit, and deletes the project rows. Wire the Quote read capability independently of the full Quotes module, since quote moves call Projects.
 
-Keep public organization deletion disabled. Design an organization purge as its own workflow with decisions for attached files, queued work, audit retention, and membership.
+Keep public organization deletion disabled. The pilot closure operation requires the active owner and a matching team name. Under a team lock it refuses closure when Customers, Projects, Quotes or Branding still hold records. This leaves attached files and queued work to their normal cleanup paths. Project audit records remain independent. Auth clears active selections and removes memberships, invitations and join records. Historical orders and licenses survive with the team detached. Detached batches can no longer be redeemed.
 
 ## Organization settings
 
-Use the versioned organization profile operation for both the General and Business settings forms. Each form submits the profile ID and version it loaded. Organizations compares both against the row selected by the guard-provided actor. Auth updates name, slug, country, and default VAT on its organization row through an owner operation in the same transaction. Preserve the General form's ability to clear default VAT. Use Better Auth's native operations for organization creation and membership management.
+Use the versioned organization profile operation for both the General and Business settings forms. Each form submits the profile ID and version it loaded. Organizations compares both against the row selected by the guard-provided actor. Auth updates name, slug, country, and default VAT on its organization row through an owner operation in the same transaction. Preserve the General form's ability to clear default VAT. Use Better Auth for organization creation and invitations. Auth serializes join decisions and membership grants under the same team lock. A team has at most one membership and one pending request per account.
 
 ## Branding logo replacement
 

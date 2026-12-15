@@ -37,7 +37,13 @@ function roleLabel(role: string | null | undefined) {
     .join(", ");
 }
 
-export function InvitationResponse({ invitationId }: { invitationId: string }) {
+export function InvitationResponse({
+  invitationId,
+  courses,
+}: {
+  invitationId: string;
+  courses?: boolean;
+}) {
   const t = useT();
   const router = useRouter();
   const { data: session } = authClient.useSession();
@@ -115,9 +121,18 @@ export function InvitationResponse({ invitationId }: { invitationId: string }) {
       return;
     }
 
-    await authClient.organization.setActive({
+    const active = await authClient.organization.setActive({
       organizationId: data.invitation.organizationId,
     });
+    if (active.error) {
+      setError("courses.invalidInvitation");
+      setPending(null);
+      return;
+    }
+    if (courses) {
+      router.replace("/auth/course-return?to=%2Fteam");
+      return;
+    }
     router.push("/app/onboarding");
     router.refresh();
   }
@@ -139,7 +154,7 @@ export function InvitationResponse({ invitationId }: { invitationId: string }) {
       return;
     }
 
-    router.push("/app");
+    router.push(courses ? "/auth/course-return?to=%2Flibrary" : "/app");
     router.refresh();
   }
 
@@ -164,7 +179,23 @@ export function InvitationResponse({ invitationId }: { invitationId: string }) {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        {error ? <ErrorToast message={t.dynamic(error ?? "")} /> : null}
+        {error && courses ? (
+          <>
+            <p role="alert">{t("courses.invalidInvitation")}</p>
+            <Button
+              onClick={async () => {
+                await authClient.signOut();
+                router.replace(
+                  "/auth/sign-in?reauth=1&invitation=" + invitationId,
+                );
+              }}
+            >
+              {t("courses.inviteSwitch")}
+            </Button>
+          </>
+        ) : error ? (
+          <ErrorToast message={t.dynamic(error ?? "")} />
+        ) : null}
         {!invitation && !error ? (
           <div className="flex justify-center py-4">
             <Spinner />

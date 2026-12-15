@@ -1,3 +1,4 @@
+import { developmentExamples } from "@/starter/development-examples";
 import { redirect } from "next/navigation";
 import { invitationPath } from "@/features/organization/shared/invitation";
 import { WorkspaceDashboard } from "@/features/dashboard/client/workspace-dashboard";
@@ -11,5 +12,6 @@ export default async function AppPage({
   const path =
     typeof invitation === "string" ? invitationPath(invitation) : undefined;
   if (path) redirect(path);
+  if (!developmentExamples) redirect("/app/team");
   return <WorkspaceDashboard />;
 }

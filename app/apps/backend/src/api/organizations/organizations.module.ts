@@ -1,3 +1,5 @@
+import { ConditionalModule } from '@nestjs/config';
+import { developmentExamples } from '../../config/development-examples.js';
 import { MemberActivityRepository } from './repositories/member-activity.repository.js';
 import { DatabaseModule } from '../../database/database.module.js';
 import { OrganizationProfilesRepository } from './repositories/organization-profiles.repository.js';
@@ -12,7 +14,14 @@ import {
 import { MemberActivityService } from './services/member-activity.service.js';
 import { OrganizationProfileService } from './services/organization-profile.service.js';
 @Module({
-  imports: [DatabaseModule, AuthModule, ProjectsPersistenceModule],
+  imports: [
+    DatabaseModule,
+    AuthModule,
+    ConditionalModule.registerWhen(
+      ProjectsPersistenceModule,
+      developmentExamples,
+    ),
+  ],
   controllers: [OrganizationsController],
   providers: [
     MemberActivityRepository,

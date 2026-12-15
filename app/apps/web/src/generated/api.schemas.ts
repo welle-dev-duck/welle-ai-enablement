@@ -23,6 +23,110 @@ export const ArchiveDtoSchema = z.object({
   archived: z.boolean(),
   version: z.number().int().min(1),
 });
+export const AssessmentQuestionDtoSchema = z.object({
+  milestone: z.boolean(),
+  options: z.array(z.string()),
+  prompt: z.string(),
+});
+export const AssessmentDtoSchema = z.object({
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  kind: z.union([
+    z.literal("diagnostic"),
+    z.literal("quiz"),
+    z.literal("final"),
+  ]),
+  questions: z.array(AssessmentQuestionDtoSchema),
+  requestId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  threshold: z.number().int().nullable(),
+  title: z.string(),
+});
+export const AssessmentResultDtoSchema = z.object({
+  answers: z.array(z.number()),
+  createdAt: z.string().datetime({ offset: true }),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  passed: z.boolean().nullable(),
+  score: z.number().int(),
+  version: z.number().int(),
+});
+export const CursorPaginationMetadataResponseDtoSchema = z.object({
+  has_next_page: z.boolean(),
+  next_cursor: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .nullable(),
+  page_size: z.number(),
+  previous_cursor: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .nullable(),
+  total_count: z.number(),
+});
+export const AssessmentHistoryDtoSchema = z.object({
+  data: z.array(AssessmentResultDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
+export const AssessmentInputDtoSchema = z.object({
+  answers: z.array(z.number().min(0)).min(1).max(500),
+  requestId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  version: z.number().int().min(1),
+});
+export const AuditDtoSchema = z.object({
+  action: z.string(),
+  actor: z.string(),
+  createdAt: z.string().datetime({ offset: true }),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  outcome: z.string(),
+  target: z.string(),
+});
+export const AuditPageDtoSchema = z.object({
+  data: z.array(AuditDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
 export const QuoteLineDtoSchema = z.object({
   confirmed: z.boolean(),
   description: z.string().max(2000),
@@ -50,15 +154,21 @@ export const BasisEvidenceResponseDtoSchema = z.object({
   version: z.number(),
 });
 export const BatchDtoSchema = z.object({
-  course: z.union([
-    z.literal("llm-fundamentals"),
-    z.literal("ai-engineering-crash-course"),
-  ]),
+  course: z.string(),
+  courseId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
   disabled: z.boolean(),
   link: z.string(),
   orderId: z.string(),
   quantity: z.number(),
   remaining: z.number(),
+  title: z.string(),
 });
 export const BrandingLogoUploadDtoSchema = z.object({
   content_type: z.union([
@@ -163,11 +273,72 @@ export const CaptureIntentResponseDtoSchema = z.object({
     .uuid(),
   language: z.union([z.literal("de"), z.literal("en")]),
 });
+export const CertificateDtoSchema = z.object({
+  course: z.string(),
+  date: z.string(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  name: z.string(),
+  ready: z.boolean(),
+  valid: z.boolean(),
+  version: z.number().int(),
+});
+export const CertificatePageDtoSchema = z.object({
+  data: z.array(CertificateDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
+export const CertificateQueryDtoSchema = z.object({
+  before: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  credential: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  cursor: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  limit: z.number().min(1).max(100).optional(),
+});
+export const CertificateVerificationDtoSchema = z.object({
+  course: z.string(),
+  date: z.string(),
+  name: z.string(),
+  valid: z.boolean(),
+});
+export const CheckResultDtoSchema = z.object({
+  label: z.string(),
+  passed: z.boolean(),
+});
 export const CheckoutDtoSchema = z.object({
-  course: z.union([
-    z.literal("llm-fundamentals"),
-    z.literal("ai-engineering-crash-course"),
-  ]),
+  catalogVersion: z.number().int().min(1),
+  course: z.string().regex(new RegExp("^[a-z0-9]+(?:-[a-z0-9]+)*$")),
+  outcome: z
+    .union([z.literal("completed"), z.literal("failed"), z.literal("canceled")])
+    .optional(),
   requestId: z
     .string()
     .regex(
@@ -177,13 +348,34 @@ export const CheckoutDtoSchema = z.object({
     )
     .uuid(),
 });
+export const ClaimDtoSchema = z.object({
+  account: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+});
 export const ClaimPreviewDtoSchema = z.object({
   available: z.boolean(),
-  course: z.union([
-    z.literal("llm-fundamentals"),
-    z.literal("ai-engineering-crash-course"),
-  ]),
+  course: z.string(),
+  disabled: z.boolean(),
   owned: z.boolean(),
+  title: z.string(),
+});
+export const CloseTeamDtoSchema = z.object({
+  name: z.string().min(1).max(100),
+  teamId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
 });
 export const CommercialLineResponseDtoSchema = z.object({
   description: z.string(),
@@ -193,22 +385,65 @@ export const CommercialLineResponseDtoSchema = z.object({
   unitPrice: z.number().nullable(),
   vatRate: z.number(),
 });
-export const CourseAccessDtoSchema = z.object({
-  course: z.union([
-    z.literal("llm-fundamentals"),
-    z.literal("ai-engineering-crash-course"),
-  ]),
+export const CompletionDtoSchema = z.object({
+  completedAt: z.string().datetime({ offset: true }),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  version: z.number().int(),
+});
+export const CourseAccessDtoSchema = z.object({ course: z.string() });
+export const RequirementDtoSchema = z.object({
+  exercise: z.boolean(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  satisfied: z.boolean(),
+  threshold: z.number().int().optional(),
+  title: z.string(),
+});
+export const CourseProgressDtoSchema = z.object({
+  completed: z.number().int(),
+  completion: CompletionDtoSchema.nullable(),
+  requirements: z.array(RequirementDtoSchema),
+  started: z.boolean(),
+  total: z.number().int(),
+  version: z.number().int(),
 });
 export const CourseSummaryDtoSchema = z.object({
   chapters: z.array(z.string()),
+  contentVersion: z.number(),
+  cover: z.union([z.literal("bird"), z.literal("plane")]),
   description: z.string(),
+  duration: z.string(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  label: z.string(),
+  language: z.string(),
+  lessonCount: z.number(),
   level: z.string(),
+  listed: z.boolean(),
+  prerequisite: z.string(),
   price: z.number(),
-  slug: z.union([
-    z.literal("llm-fundamentals"),
-    z.literal("ai-engineering-crash-course"),
-  ]),
+  slug: z.string(),
   title: z.string(),
+  version: z.number(),
 });
 export const CreateInquiryDtoSchema = z.object({
   email: z.string().max(254).email(),
@@ -235,29 +470,6 @@ export const CreateQuoteDtoSchema = z.object({
     .optional(),
   description: z.string().max(20000).optional(),
   title: z.string().max(200).optional(),
-});
-export const CursorPaginationMetadataResponseDtoSchema = z.object({
-  has_next_page: z.boolean(),
-  next_cursor: z
-    .string()
-    .regex(
-      new RegExp(
-        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
-      ),
-    )
-    .uuid()
-    .nullable(),
-  page_size: z.number(),
-  previous_cursor: z
-    .string()
-    .regex(
-      new RegExp(
-        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
-      ),
-    )
-    .uuid()
-    .nullable(),
-  total_count: z.number(),
 });
 export const CustomerInputDtoSchema = z.object({
   address: z.string().max(2000).optional(),
@@ -303,6 +515,207 @@ export const DocumentBrandingResponseDtoSchema = z.object({
   terms: z.string(),
   textColor: z.string(),
 });
+export const GrantDtoSchema = z.object({
+  courseId: z.union([
+    z.literal("01a2771e-2811-78af-a430-f3b95550aeeb"),
+    z.literal("01a2771e-2811-7b07-a168-81136ee59e88"),
+  ]),
+  reason: z.string().max(500).regex(new RegExp("\\S")),
+  userId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const GuideFrameDtoSchema = z.object({
+  explanation: z.string(),
+  percent: z.number().optional(),
+  screen: z.string(),
+});
+export const NoticeDtoSchema = z.object({
+  createdAt: z.string().datetime({ offset: true }),
+  detail: z.string(),
+  href: z.string(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  subject: z.string(),
+});
+export const InboxDtoSchema = z.object({
+  data: z.array(NoticeDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
+export const JoinCodeDtoSchema = z.object({
+  code: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const JoinDecisionDtoSchema = z.object({ approve: z.boolean() });
+export const JoinDtoSchema = z.object({
+  createdAt: z.string().datetime({ offset: true }),
+  email: z.string(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  status: z.union([
+    z.literal("pending"),
+    z.literal("approved"),
+    z.literal("declined"),
+  ]),
+  team: z.string(),
+});
+export const JoinInputDtoSchema = z.object({
+  code: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const JoinPageDtoSchema = z.object({
+  data: z.array(JoinDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
+export const PracticeResultDtoSchema = z.object({
+  answer: z.string(),
+  choice: z.number().int(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  passed: z.boolean(),
+  solution: z.string(),
+  tests: z.array(CheckResultDtoSchema),
+});
+export const PracticeDtoSchema = z.object({
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  latest: PracticeResultDtoSchema.optional(),
+  mode: z.union([z.literal("sequence"), z.literal("spec")]).optional(),
+  options: z.array(z.string()),
+  version: z.number().int(),
+});
+export const TermDtoSchema = z.object({
+  definition: z.string(),
+  term: z.string(),
+});
+export const LessonBlockDtoSchema = z.object({
+  emphasis: z.string().optional(),
+  filename: z.string().optional(),
+  frames: z.array(GuideFrameDtoSchema).optional(),
+  kind: z.union([
+    z.literal("heading"),
+    z.literal("solution"),
+    z.literal("tokens"),
+    z.literal("context"),
+    z.literal("approval"),
+    z.literal("exercise"),
+    z.literal("scenario"),
+    z.literal("code"),
+    z.literal("video"),
+    z.literal("prompt"),
+    z.literal("download"),
+    z.literal("paragraph"),
+    z.literal("example"),
+    z.literal("diagram"),
+    z.literal("question"),
+    z.literal("explanation"),
+  ]),
+  practice: PracticeDtoSchema.optional(),
+  steps: z.array(z.string()).optional(),
+  terms: z.array(TermDtoSchema).optional(),
+  text: z.string(),
+  url: z.string().optional(),
+});
+export const LessonOutlineDtoSchema = z.object({
+  added: z.boolean(),
+  chapter: z.string(),
+  chapterId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  completed: z.boolean(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  title: z.string(),
+});
+export const LibraryEntryDtoSchema = z.object({
+  course: z.string(),
+  licenseId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const LookupDtoSchema = z.object({
+  before: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  cursor: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  email: z.string().max(254).email(),
+  limit: z.number().min(1).max(100).optional(),
+});
+export const MaterialQueryDtoSchema = z.object({
+  expires: z.string().regex(new RegExp("^\\d{13}$")),
+  signature: z.string().regex(new RegExp("^[a-zA-Z0-9_-]{1,128}$")),
+});
 export const MemberActivityResponseDtoSchema = z.object({
   action: z.string(),
   createdAt: z.string(),
@@ -327,14 +740,46 @@ export const MoveQuoteDtoSchema = z.object({
   version: z.number().int().min(1),
 });
 export const OrderDtoSchema = z.object({
-  course: z.union([
-    z.literal("llm-fundamentals"),
-    z.literal("ai-engineering-crash-course"),
-  ]),
+  buyerEmail: z.string().nullable(),
+  course: z.string(),
+  courseTitle: z.string().nullable(),
   createdAt: z.string().datetime({ offset: true }),
   currency: z.string(),
+  fulfillmentId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .nullable(),
   id: z.string(),
+  personalWorkspaceId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .nullable(),
   quantity: z.number(),
+  requestId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  status: z.union([
+    z.literal("completed"),
+    z.literal("failed"),
+    z.literal("canceled"),
+  ]),
+  teamName: z.string().nullable(),
+  total: z.number(),
   unitPrice: z.number(),
 });
 export const OrganizationProfileInputDtoSchema = z.object({
@@ -457,10 +902,96 @@ export const PatchRecipientDtoSchema = z.object({
 });
 export const PilotLessonDtoSchema = z.object({
   answer: z.string(),
+  chapterId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
   example: z.string(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
   introduction: z.string(),
   question: z.string(),
   title: z.string(),
+});
+export const PlaybackDtoSchema = z.object({
+  lesson: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  offset: z.number().int(),
+  rate: z.number(),
+  voice: z.string(),
+});
+export const RecordingDtoSchema = z.object({
+  label: z.string(),
+  times: z.array(z.number()),
+  url: z.string(),
+  voice: z.string(),
+});
+export const RequirementsDtoSchema = z.object({
+  completion: CompletionDtoSchema.nullable(),
+  requirements: z.array(RequirementDtoSchema),
+  version: z.number().int(),
+});
+export const PlayerDtoSchema = z.object({
+  added: z.boolean(),
+  assessments: z.array(AssessmentDtoSchema),
+  blocks: z.array(LessonBlockDtoSchema),
+  chapter: z.string(),
+  chapterId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  completed: z.boolean(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  outline: z.array(LessonOutlineDtoSchema),
+  playback: PlaybackDtoSchema.nullable(),
+  position: z.number().int(),
+  recordings: z.array(RecordingDtoSchema),
+  sentences: z.array(z.string()),
+  status: RequirementsDtoSchema,
+  title: z.string(),
+  version: z.number().int(),
+});
+export const PlayerQueryDtoSchema = z.object({
+  lesson: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+});
+export const PracticeInputDtoSchema = z.object({
+  choice: z.number().int().min(0),
+  version: z.number().int().min(1),
 });
 export const PrepareQuoteDtoSchema = z.object({
   newProjectName: z.string().min(1).max(200).optional(),
@@ -688,6 +1219,15 @@ export const PublicOfferUnavailableResponseDtoSchema = z.object({
 export const PublicationCredentialDtoSchema = z.object({
   credential: z.string().regex(new RegExp("^[a-f0-9]{64}$")),
 });
+export const PublicationDtoSchema = z.object({
+  courseId: z.union([
+    z.literal("01a2771e-2811-78af-a430-f3b95550aeeb"),
+    z.literal("01a2771e-2811-7b07-a168-81136ee59e88"),
+  ]),
+  listed: z.boolean(),
+  price: z.number().min(1).max(10000000),
+  version: z.number().min(1),
+});
 export const PublicationResponseDtoSchema = z.object({
   createdAt: z.string(),
   decision: PublicationDecisionResponseDtoSchema.nullable(),
@@ -836,6 +1376,121 @@ export const QuoteQueryDtoSchema = z.object({
     .optional(),
   where: z.object({}).catchall(z.unknown()).optional(),
 });
+export const ReadingDtoSchema = z.object({
+  completed: z.boolean(),
+  lesson: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  position: z.number().int(),
+});
+export const ReplacedDtoSchema = z.object({
+  link: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const ReportRowDtoSchema = z.object({
+  completedAt: z.string().datetime({ offset: true }).nullable(),
+  course: z.string(),
+  email: z.string(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  lastActivity: z.string().datetime({ offset: true }).nullable(),
+  progress: z.number(),
+  status: z.union([
+    z.literal("new"),
+    z.literal("started"),
+    z.literal("completed"),
+  ]),
+});
+export const SeatTotalsDtoSchema = z.object({
+  claimed: z.number(),
+  purchased: z.number(),
+  remaining: z.number(),
+});
+export const ReportPageDtoSchema = z.object({
+  data: z.array(ReportRowDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+  seats: SeatTotalsDtoSchema,
+});
+export const ReportQueryDtoSchema = z.object({
+  before: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  course: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  cursor: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  expectedTeam: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  limit: z.number().min(1).max(100).optional(),
+  status: z
+    .union([z.literal("new"), z.literal("started"), z.literal("completed")])
+    .optional(),
+});
+export const RequestSeatsDtoSchema = z.object({
+  catalogVersion: z.number().int().min(1),
+  course: z.string().regex(new RegExp("^[a-z0-9]+(?:-[a-z0-9]+)*$")),
+  quantity: z.number().int().min(1).max(100),
+  requestId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  teamId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
 export const SaveBrandingDtoSchema = z.object({
   accent_color: z.string().regex(new RegExp("^#[0-9a-fA-F]{6}$")),
   company_details: z.string().max(2000),
@@ -888,6 +1543,19 @@ export const SaveOfferAssociationDtoSchema = z.object({
     .optional(),
   version: z.number().int().min(1),
 });
+export const SavePlaybackDtoSchema = z.object({
+  lesson: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  offset: z.number().int().min(0),
+  rate: z.number().min(0.8).max(2),
+  voice: z.string().max(64),
+});
 export const SaveQuoteDtoSchema = z.object({
   description: z.string().max(20000),
   language: z.union([z.literal("de"), z.literal("en")]),
@@ -899,13 +1567,189 @@ export const SaveQuoteDtoSchema = z.object({
   title: z.string().max(200),
   version: z.number().int().min(1),
 });
-export const TeamCheckoutDtoSchema = z.object({
-  course: z.union([
-    z.literal("llm-fundamentals"),
-    z.literal("ai-engineering-crash-course"),
+export const SaveReadingDtoSchema = z.object({
+  complete: z.boolean().optional(),
+  lesson: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  position: z.number().int().min(0),
+});
+export const SeatRequestDtoSchema = z.object({
+  course: z.string(),
+  createdAt: z.string().datetime({ offset: true }),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  quantity: z.number(),
+});
+export const SeatRequestsPageDtoSchema = z.object({
+  data: z.array(SeatRequestDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
+export const StaffAccessDtoSchema = z.object({
+  action: z.union([
+    z.literal("support"),
+    z.literal("super"),
+    z.literal("revoke"),
+    z.literal("suspend"),
+    z.literal("restore"),
   ]),
-  quantity: z.number().min(1).max(100),
+  userId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const StaffDtoSchema = z.object({
+  role: z.union([z.literal("support"), z.literal("super")]),
+});
+export const StudyEntryDtoSchema = z.object({
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  kind: z.union([z.literal("note"), z.literal("bookmark")]),
+  position: z.number().int(),
+  text: z.string(),
+});
+export const StudyLocationDtoSchema = z.object({
+  course: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  lesson: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const StudyPageDtoSchema = z.object({
+  data: z.array(StudyEntryDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
+export const StudyTargetDtoSchema = z.object({
+  course: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  id: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  lesson: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const SupportClaimDtoSchema = z.object({
+  claimedAt: z.string().datetime({ offset: true }),
+  course: z.string(),
+  orderId: z.string().nullable(),
+});
+export const SupportOrderDtoSchema = z.object({
+  course: z.string(),
+  createdAt: z.string().datetime({ offset: true }),
+  disabled: z.boolean(),
+  id: z.string(),
+  quantity: z.number(),
+  remaining: z.number().nullable(),
+  status: z.string(),
+  team: z.string().nullable(),
+  total: z.number(),
+});
+export const SupportOrdersDtoSchema = z.object({
+  data: z.array(SupportOrderDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
+export const SupportTeamDtoSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  role: z.string(),
+});
+export const SupportAccountDtoSchema = z.object({
+  claims: z.array(SupportClaimDtoSchema),
+  email: z.string(),
+  id: z.string(),
+  orders: SupportOrdersDtoSchema,
+  role: z.string().nullable(),
+  suspended: z.boolean(),
+  teams: z.array(SupportTeamDtoSchema),
+});
+export const TeamCheckoutDtoSchema = z.object({
+  catalogVersion: z.number().int().min(1),
+  course: z.string().regex(new RegExp("^[a-z0-9]+(?:-[a-z0-9]+)*$")),
+  outcome: z
+    .union([z.literal("completed"), z.literal("failed"), z.literal("canceled")])
+    .optional(),
+  quantity: z.number().int().min(1).max(100),
   requestId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+  seatRequestId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid()
+    .optional(),
+  teamId: z
+    .string()
+    .regex(
+      new RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      ),
+    )
+    .uuid(),
+});
+export const TeamOrdersPageDtoSchema = z.object({
+  data: z.array(OrderDtoSchema),
+  pagination: CursorPaginationMetadataResponseDtoSchema,
+});
+export const TransferDtoSchema = z.object({
+  memberId: z
     .string()
     .regex(
       new RegExp(
@@ -974,3 +1818,8 @@ export const UploadTargetResponseDtoSchema = z.object({
   url: z.string(),
 });
 export const VersionDtoSchema = z.object({ version: z.number().int().min(1) });
+export const WriteStudyDtoSchema = z.object({
+  kind: z.union([z.literal("note"), z.literal("bookmark")]),
+  position: z.number().int().min(0),
+  text: z.string().max(10000),
+});

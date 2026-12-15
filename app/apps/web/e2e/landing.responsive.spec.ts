@@ -63,6 +63,8 @@ test("department navigation, demos, course download and ROI controls", async ({
   );
   await page.locator("#showOffers").click();
   await expect(page.locator("#tananyag details")).toHaveCount(6);
+  await expect(page.locator('#menu a[href="/"]')).toHaveCount(0);
+  await expect(page.locator("header .brand")).toHaveAttribute("href", "/");
   const download = page.waitForEvent("download");
   await page.locator("[download]").click();
   expect((await download).suggestedFilename()).toBe("Engineering-skills.zip");

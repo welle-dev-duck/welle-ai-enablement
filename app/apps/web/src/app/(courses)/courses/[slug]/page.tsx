@@ -1,9 +1,11 @@
+import { z } from "zod";
 import { getT } from "@/i18n/server";
 import { randomUUIDv7 } from "node:crypto";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { bySlug, myCourses } from "@/features/courses/server";
-import { art } from "@/features/courses/courses.types";
+import { bySlug, myCourses, courseRead } from "@/features/courses/server";
+import { redirect } from "next/navigation";
+import { OrderDtoSchema } from "@/generated/api.schemas";
 import { getSession } from "@/features/auth/server/get-session";
 import { Checkout } from "@/features/courses/actions";
 import { signInUrl } from "@/lib/course-hosts";
@@ -12,19 +14,33 @@ export default async function Details({
   params,
   searchParams,
 }: {
-  searchParams: Promise<{ seats?: string }>;
+  searchParams: Promise<{
+    seats?: string;
+    confirmation?: string;
+    request?: string;
+  }>;
   params: Promise<{ slug: string }>;
 }) {
   const t = await getT();
 
   const { slug } = await params;
-  const [c, mine, session] = await Promise.all([
-    bySlug(slug),
-    myCourses(),
-    getSession(),
-  ]);
+  const { seats, confirmation, request } = await searchParams;
+  const seatRequest = z.uuidv7().safeParse(request);
+  const session = await getSession();
+  const pending = z.uuidv7().safeParse(confirmation);
+  if (session && pending.success) {
+    const receipt = await courseRead(
+      "/orders/receipt/" + pending.data,
+      OrderDtoSchema,
+      "empty",
+    );
+    if (receipt)
+      redirect(
+        "/orders?receipt=" + receipt.requestId + "#" + receipt.requestId,
+      );
+  }
+  const [c, mine] = await Promise.all([bySlug(slug), myCourses()]);
   const owned = mine.includes(c.slug);
-  const { seats } = await searchParams;
   return (
     <>
       <Link className="back" href="/courses">
@@ -33,18 +49,20 @@ export default async function Details({
       <div className="columns">
         <article>
           <p className="eyebrow">
-            {art[c.slug].label} · {c.level}
+            {c.label} · {c.level}
           </p>
           <h1>{c.title}</h1>
           <p className="lead">{c.description}</p>
           <p>
-            {art[c.slug].duration} {t("courses.language")}
+            {c.duration} {t("courses.language", { language: c.language })}
           </p>
-          <p>{art[c.slug].prerequisite}</p>
-          <p className="pilot">{t("courses.pilot")} </p>
+          <p>{c.prerequisite}</p>
+          <p className="pilot">
+            {t("courses.lessonCount", { count: c.lessonCount })}{" "}
+          </p>
           {owned && (
             <Link className="cta" href={"/learn/" + c.slug}>
-              {t("courses.openLesson")} <ArrowRight />
+              {t("courses.resume")} <ArrowRight />
             </Link>
           )}
           <h2>{t("courses.syllabus")}</h2>
@@ -61,7 +79,10 @@ export default async function Details({
               : undefined
           }
           course={c}
-          requestId={randomUUIDv7()}
+          requestId={pending.success ? pending.data : randomUUIDv7()}
+          confirmation={pending.success ? pending.data : undefined}
+          buyerEmail={session?.user.email}
+          seatRequestId={seatRequest.success ? seatRequest.data : undefined}
           owned={owned}
           login={session ? null : signInUrl("/courses/" + c.slug)}
         />

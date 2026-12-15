@@ -36,15 +36,19 @@ import { EmailOtpField } from "./email-otp-field";
 export function SignInForm({
   redirectTo = "/app",
   invitationId,
+  providerInterrupted = false,
 }: {
   redirectTo?: string;
   invitationId?: string;
+  providerInterrupted?: boolean;
 }) {
   const t = useTranslations("authFlow");
   const router = useRouter();
   const [step, setStep] = useState<AuthStep>(AuthStep.EMAIL);
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(
+    providerInterrupted ? t("providerInterrupted") : "",
+  );
   const emailForm = useForm({
     resolver: zodResolver(AuthEmailSchema),
     defaultValues: { email: "" },
@@ -102,7 +106,14 @@ export function SignInForm({
     setPending(true);
     setError("");
     try {
+      const retry = new URL("/auth/sign-in", window.location.origin);
+      const params = new URLSearchParams(window.location.search);
+      for (const key of ["course", "invitation", "callback", "reauth"]) {
+        const value = params.get(key);
+        if (value) retry.searchParams.set(key, value);
+      }
       const result = await authClient.signIn.social({
+        errorCallbackURL: retry.href,
         provider,
         callbackURL: new URL(redirectTo, window.location.origin).href,
       });
@@ -180,7 +191,7 @@ export function SignInForm({
                       required
                       placeholder="name@example.com"
                       aria-invalid={Boolean(emailForm.formState.errors.email)}
-                      disabled={pending}
+                      disabled={!emailForm.formState.isReady || pending}
                     />
                     {emailForm.formState.errors.email && (
                       <FieldError>{t("invalidEmail")}</FieldError>

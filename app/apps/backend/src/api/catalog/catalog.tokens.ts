@@ -1,0 +1,2 @@
+export const CATALOG_READS = Symbol('CATALOG_READS');
+export const CATALOG_PUBLICATION = Symbol('CATALOG_PUBLICATION');

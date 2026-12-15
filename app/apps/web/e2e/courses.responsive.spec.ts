@@ -1,46 +1,26 @@
-import { test, expect, type Page } from "@playwright/test";
-
-const courses = "http://courses.localhost:4301";
-const control = "http://127.0.0.1:4300/__e2e";
-const auth = "http://auth.localhost:4301";
+import { test, expect } from "@playwright/test";
+import { courses, control, login, headers } from "./course-login";
 test("team checkout, external claim and personal course across hosts", async ({
   page,
   browser,
   request,
 }, info) => {
   test.setTimeout(95000);
-  const headers = { authorization: "Bearer " + process.env.E2E_CONTROL_TOKEN };
   const seed = await request.post(control + "/fixtures", { headers });
   expect(seed.ok()).toBe(true);
   const fixture = await seed.json();
   const learner = await browser.newPage({
     viewport: info.project.use.viewport,
   });
-  async function login(tab: Page, email: string) {
-    await expect(tab).toHaveURL(new RegExp("^" + auth + "/auth/sign-in"));
-    await tab.locator("#email").fill(email);
-    await tab.getByRole("button", { name: "Folytatás e-mail-címmel" }).click();
-    let otp = "";
-    await expect
-      .poll(
-        async () => {
-          const mail = await request.get(
-            control + "/mail?to=" + encodeURIComponent(email),
-            { headers },
-          );
-          otp = (await mail.json()).at(-1)?.text.match(/\b\d{6}\b/)?.[0] ?? "";
-          return otp.length;
-        },
-        { timeout: 15000 },
-      )
-      .toBe(6);
-    await tab.locator('input[autocomplete="one-time-code"]').fill(otp);
-    await tab.getByRole("button", { name: "Folytatás", exact: true }).click();
-    await expect(tab).toHaveURL(
-      new RegExp("^" + courses + "/(courses|redeem)/"),
-    );
-  }
   try {
+    // Keep the two devices in independent test client buckets.
+    const client = info.project.name === "mobile-chromium" ? 22 : 20;
+    await page.setExtraHTTPHeaders({
+      "X-Forwarded-For": "198.19.190." + client,
+    });
+    await learner.setExtraHTTPHeaders({
+      "X-Forwarded-For": "198.19.190." + (client + 1),
+    });
     await page.goto(courses);
     await expect(page.locator("h1")).toHaveText("Kurzusok.");
     expect(
@@ -50,7 +30,7 @@ test("team checkout, external claim and personal course across hosts", async ({
     await page.getByRole("checkbox").check();
     await page.getByRole("spinbutton").fill("7");
     await page.getByRole("link", { name: "Belépés a vásárláshoz" }).click();
-    await login(page, fixture.owner.email);
+    await login(page, fixture.owner.email, request);
     await expect(page.getByRole("checkbox")).toBeChecked();
     await expect(page.getByRole("spinbutton")).toHaveValue("7");
     await page.getByRole("spinbutton").fill("5");
@@ -59,7 +39,7 @@ test("team checkout, external claim and personal course across hosts", async ({
     const url = await page.getByLabel("Aktiválási hivatkozás").inputValue();
     expect(url.startsWith(courses + "/redeem/")).toBe(true);
     await learner.goto(url);
-    await login(learner, fixture.newcomer.email);
+    await login(learner, fixture.newcomer.email, request);
     await page.reload();
     await expect(page.getByText("5 szabad hely")).toBeVisible();
     await learner.getByRole("button", { name: /Kurzus aktiválása/ }).click();
@@ -71,7 +51,7 @@ test("team checkout, external claim and personal course across hosts", async ({
     await learner.goto(courses + "/courses/ai-engineering-crash-course");
     await learner.getByRole("button", { name: "Vásárlás szimulálása" }).click();
     await expect(
-      learner.getByRole("heading", { name: "Mikor kész egy hibajavítás?" }),
+      learner.getByRole("heading", { name: "Merre tartunk" }),
     ).toBeVisible();
     await learner.goto(courses + "/library");
     await expect(learner.locator(".courseCard")).toHaveCount(2);

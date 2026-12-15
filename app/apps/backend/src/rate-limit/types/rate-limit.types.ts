@@ -11,6 +11,8 @@ export const RateLimitPolicy = {
     limit: 120,
     ttl: 60_000,
   },
+  // Scrolling can save every 650 ms, plus navigation and manual completion.
+  READING_AUTOSAVE: { limit: 120, ttl: 60_000 },
   MUTATION: {
     limit: 30,
     ttl: 60_000,
@@ -29,6 +31,9 @@ export const BetterAuthRateLimitPolicy = {
   // Validated session reads are shared by SSR users behind one frontend IP.
   // Keep sign-in, email and credential mutations independently throttled.
   SESSION_READ: false,
+  // Session handoffs share the frontend address. Better Auth extends the
+  // inactivity window on every accepted request, even for different learners.
+  SESSION_TRANSFER: { max: 10, window: 6 },
   DEFAULT: {
     max: 100,
     window: 60,

@@ -23,9 +23,10 @@ export default async function SignInPage({
     callback?: string;
     invitation?: string;
     reauth?: string;
+    error?: string;
   }>;
 }) {
-  const { course, callback, invitation, reauth } = await searchParams;
+  const { course, callback, invitation, reauth, error } = await searchParams;
   const courseLogin =
     (await headers()).get("host") === new URL(authOrigin).host &&
     !invitation &&
@@ -43,6 +44,7 @@ export default async function SignInPage({
   return (
     <SignInForm
       redirectTo={next}
+      providerInterrupted={Boolean(error)}
       invitationId={invitationPath(invitation) ? invitation : undefined}
     />
   );
