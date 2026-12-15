@@ -109,9 +109,34 @@ test("the illustrated notebook keeps its terminal, section navigation and local 
     const currentQuiz = page.locator('[data-assessment="quiz"]');
     await expect(currentQuiz).toHaveCount(1);
     await expect(page.locator('[data-assessment="final"]')).toHaveCount(0);
-    await expect(
-      page.locator('.assessment[data-assessment="quiz"][open] fieldset'),
-    ).toHaveCount(9);
+    const questions = currentQuiz.locator("fieldset");
+    const expectQuizStart = async () => {
+      await expect(questions).toHaveCount(9);
+      await expect
+        .poll(() =>
+          questions
+            .first()
+            .evaluate((el) =>
+              Math.abs(
+                el.getBoundingClientRect().top -
+                  parseFloat(getComputedStyle(el).scrollMarginTop),
+              ),
+            ),
+        )
+        .toBeLessThan(2);
+      await expect(questions.first().locator("legend")).toBeInViewport({
+        ratio: 1,
+      });
+    };
+    await expectQuizStart();
+    await questions.last().scrollIntoViewIfNeeded();
+    if (await toggle.isVisible()) await toggle.click();
+    await quiz.click();
+    await expectQuizStart();
+    await currentQuiz.locator("summary").click();
+    await expect(questions).toHaveCount(0);
+    await currentQuiz.locator("summary").click();
+    await expectQuizStart();
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await goToEngineeringLesson(page, 4);

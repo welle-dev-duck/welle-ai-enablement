@@ -262,7 +262,7 @@ article,.reader .side{min-width:0;overflow-wrap:anywhere}
 /* A felolvasott szöveg és a technikai példák egyazon méretben maradnak. */
 .presenting .lessonPlayer:not(.expanded){overflow:clip;width:min(100%,max(640px,calc((100dvh - 86px) * 16 / 9)));margin-inline:auto;grid-template-rows:auto auto}
 .presenting .lessonPlayer:not(.expanded) #transcript{width:100%;aspect-ratio:16/9;min-height:0;max-height:max(135px,calc(100dvh - var(--lesson-tools-height,76px) - var(--dock-height,68px) - 12px))}
-.reader.presenting .lessonPlayer #transcript{font-size:var(--slide-font,22px);line-height:1.53}
+.reader.presenting .lessonPlayer #transcript{font-size:var(--slide-font,18px);line-height:1.53}
 .presenting #transcript *{font-size:inherit;line-height:inherit;letter-spacing:inherit}
 .presenting #transcript :is(.study,.task,p){background:none;border:0;padding:0;color:inherit;margin:.64em 0}
 .presenting #transcript :is(.eyebrow,input),.presenting #playHint{display:none}

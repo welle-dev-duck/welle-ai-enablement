@@ -10,6 +10,11 @@ import {
 } from "@/generated/api.schemas";
 import type { ApiSchema } from "@/lib/api.types";
 
+// The questions mount after the native details toggle, once the quiz has its full height.
+function showFirstQuestion(question: HTMLFieldSetElement | null) {
+  question?.scrollIntoView({ block: "start" });
+}
+
 export function Assessment({
   refresh,
   course,
@@ -80,7 +85,13 @@ export function Assessment({
       )}
       {open &&
         item.questions.map(({ prompt, options, milestone }, i) => (
-          <fieldset key={i} disabled={busy}>
+          <fieldset
+            key={i}
+            ref={
+              item.kind === "quiz" && i === 0 ? showFirstQuestion : undefined
+            }
+            disabled={busy}
+          >
             <legend>
               {milestone ? t("courses.milestoneQuestion") + " · " : ""}
               {i + 1}. {prompt}

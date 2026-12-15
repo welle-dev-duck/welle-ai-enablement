@@ -31,7 +31,7 @@ Az [1. leckében](index.html#lesson/1/notes) válassz agentet, és figyeld meg a
 
 A **Tananyag** nézetben a teljes lecke egy oldalon olvasható a példákkal és gyakorlatokkal. A **Prezentáció** nézetben a lejátszó alatt egy 16:9 arányú szövegablakban, egységes betűmérettel követheted a leckét. A hosszú szöveg görgethető. A Gyakorlatok gomb visszavisz a feladatokhoz. A nézetváltás közben a felolvasás folytatódik.
 
-A Prezentáció nézetben az **A−** és **A+** gombokkal 14 és 48 képpont között állíthatod a betűméretet. A böngésző megjegyzi a választásodat. A két gomb közötti számra kattintva visszaállíthatod a képernyőhöz igazodó alapméretet. Bekapcsolt szövegkövetésnél a szöveg csak mondatváltáskor gördül. Az elején a lecke teteje látszik, közben a kiemelt mondat középre kerül, a végén pedig az utolsó sorig gördül az ablak. Ha a teljes lecke elfér, a szöveg végig a helyén marad.
+A Prezentáció nézetben az **A−** és **A+** gombokkal 14 és 48 képpont között állíthatod a betűméretet. A böngésző megjegyzi a választásodat. A két gomb közötti számra kattintva visszaállíthatod a 18 képpontos alapméretet. Bekapcsolt szövegkövetésnél a szöveg csak mondatváltáskor gördül. Az elején a lecke teteje látszik, közben a kiemelt mondat középre kerül, a végén pedig az utolsó sorig gördül az ablak. Ha a teljes lecke elfér, a szöveg végig a helyén marad.
 
 A nézetválasztó melletti **Tanmenet** gombbal elrejtheted és újra megnyithatod a leckelistát. A böngésző megjegyzi a választott nézetet és az asztali oldalsáv állapotát. Telefonon a lista alapból zárva van.
 

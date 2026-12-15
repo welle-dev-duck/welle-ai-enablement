@@ -415,11 +415,11 @@
 }
 .nbSite .macShell {
   border-color: #fff;
-  background: #0d1832;
+  background: #eef1f7;
   font-family: Albert, Arial, sans-serif;
 }
 .nbSite .macBar {
-  background: #eef1f7;
+  background: transparent;
 }
 .nbSite .macBar span {
   width: 49%;

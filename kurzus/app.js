@@ -121,8 +121,7 @@ function connectPlayer(f){
  follow.checked=state.follow!==false
  const smaller=$('#fontDown'),larger=$('#fontUp'),resetSize=$('#fontSize')
  function applySize(){
-  const normal=Math.max(18,Math.min(28,2*Math.round(innerWidth*.0165/2)))
-  const size=Number.isInteger(state.slideFont)?Math.max(14,Math.min(48,state.slideFont)):normal
+  const size=Number.isInteger(state.slideFont)?Math.max(14,Math.min(48,state.slideFont)):18
   pane.style.setProperty('--slide-font',size+'px')
   resetSize.textContent=size+' px'
   resetSize.setAttribute('aria-label','Betűméret '+size+' képpont. Alapméret visszaállítása')
@@ -271,7 +270,6 @@ function connectPlayer(f){
   if(!pane.isConnected)return
   measureBars()
   if(!presenting())return
-  applySize()
   if(old>=0&&follow.checked)sync(true)
  })
  for(const el of [toolbar,dock,pane])playerResize.observe(el,{box:'border-box'})

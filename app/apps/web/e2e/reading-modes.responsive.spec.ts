@@ -54,15 +54,15 @@ test("a term returns focus to the same passage in all three views of each course
         ).toBeVisible();
         const size = () =>
           pane.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-        const initial = await size();
+        await expect.poll(size).toBe(18);
         await article
           .getByRole("button", { name: "Betűméret növelése" })
           .click();
-        await expect.poll(size).toBe(initial + 2);
+        await expect.poll(size).toBe(20);
         await article
           .getByRole("button", { name: "Alapméret visszaállítása" })
           .click();
-        await expect.poll(size).toBe(initial);
+        await expect.poll(size).toBe(18);
         expect(
           await pane.evaluate(
             (el) =>

@@ -6,17 +6,8 @@ import { ArrowUp } from "lucide-react";
 
 const sizeKey = "welle.presentation.fontSize";
 
-function defaultFont() {
-  if (typeof window === "undefined") return 22;
-  return Math.max(
-    18,
-    Math.min(28, 2 * Math.round((window.innerWidth * 0.0165) / 2)),
-  );
-}
-
 export function FontTools() {
   const t = useT();
-  const [normal, setNormal] = useState(defaultFont);
   const [chosen, setChosen] = useState<number | undefined>(() => {
     try {
       const saved = Number(localStorage.getItem(sizeKey));
@@ -26,14 +17,7 @@ export function FontTools() {
     }
     return undefined;
   });
-  const size = chosen ?? normal;
-  useEffect(() => {
-    function resize() {
-      setNormal(defaultFont());
-    }
-    window.addEventListener("resize", resize);
-    return () => window.removeEventListener("resize", resize);
-  }, []);
+  const size = chosen ?? 18;
   useEffect(() => {
     const pane = document.querySelector<HTMLElement>(".lecture .transcript");
     pane?.style.setProperty("--slide-font", size + "px");

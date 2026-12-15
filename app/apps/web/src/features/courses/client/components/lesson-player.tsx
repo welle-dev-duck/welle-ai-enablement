@@ -122,9 +122,10 @@ export function LessonPlayer({
         "assessment-" + id,
       ) as HTMLDetailsElement | null;
       if (!panel) return;
-      panel.open = true;
       panel.querySelector("summary")?.focus({ preventScroll: true });
-      panel.scrollIntoView({ block: "start" });
+      if (panel.open)
+        panel.querySelector("fieldset")?.scrollIntoView({ block: "start" });
+      else panel.open = true;
     });
   }
   const required = new Set(status.requirements.map((item) => item.id));
