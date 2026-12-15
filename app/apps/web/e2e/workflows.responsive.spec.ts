@@ -37,6 +37,9 @@ test("review a proposed action, copy a workflow and retry the final", async ({
       "elutasítottad",
     );
     await page.getByRole("button", { name: "Prompt másolása" }).click();
+    await expect(
+      page.getByRole("button", { name: "Kimásolva", exact: true }),
+    ).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
       "választervezet",
     );

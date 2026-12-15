@@ -31,6 +31,9 @@ test("play private media, copy a multiline prompt and download a worksheet", asy
       .getByRole("button", { name: "Prompt másolása" })
       .first()
       .click();
+    await expect(
+      article.getByRole("button", { name: "Kimásolva", exact: true }),
+    ).toBeVisible();
     const prompt = await article.locator("pre").first().innerText();
     expect(prompt).toContain("\n");
     const clipboard = await page.evaluate(() => navigator.clipboard.readText());
