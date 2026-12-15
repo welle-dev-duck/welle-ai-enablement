@@ -58,23 +58,29 @@ test("qualify under different rules for two courses", async ({
       if (engineering) await finishEngineeringMilestones(page);
       const progress = page.locator(".requirements");
       await expect(progress).toContainText("Záróvizsga");
-      await take(
-        page,
-        "final",
-        engineering ? engineeringAnswers : [1, 0, 1, 1, 0],
-      );
-      await page.getByRole("button", { name: "Lecke befejezése" }).click();
+      if (!engineering) {
+        await take(page, "final", [1, 0, 1, 1, 0]);
+        await page.getByRole("button", { name: "Lecke befejezése" }).click();
+      }
       await expect(progress).toContainText(
         engineering ? "Gyakorlat" : "Fejezetzáró kvíz",
       );
       await expect(progress).not.toContainText("Kurzus teljesítve");
       if (engineering) {
+        const final = page.locator('[data-assessment="final"]');
+        await expect(final).toHaveCount(0);
         await take(
           page,
           "quiz",
           [0, 3, 0, 1, 0, 0, 1, 3, 2, 0, 0, 0, 1, 0, 3, 1, 1, 2, 1, 2, 0, 0, 0],
-          5,
         );
+        await expect(final).toBeVisible();
+        await take(page, "final", engineeringAnswers);
+        await expect(progress).toContainText("Kurzus teljesítve");
+        await page.reload();
+        await final.locator("summary").click();
+        await expect(final.locator("fieldset")).toHaveCount(20);
+        await expect(final.locator(".attempt").first()).toContainText("100%");
       } else {
         await take(page, "quiz", [1]);
         await expect(progress).not.toContainText("Kurzus teljesítve");

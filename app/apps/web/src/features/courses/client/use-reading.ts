@@ -11,16 +11,17 @@ import type { ApiSchema } from "@/lib/api.types";
 export function useReading(
   course: string,
   lesson: ApiSchema<"PlayerDto">,
+  startPosition: number,
   illustrated = false,
   startNotes = false,
 ) {
   const [completed, setCompleted] = useState(lesson.completed);
   const [failed, setFailed] = useState(false);
-  const position = useRef(lesson.position);
+  const position = useRef(startPosition);
   const [mode, setMode] = useState<ReadingMode>(
     startNotes ? "notes" : "reading",
   );
-  const [active, setActive] = useState(lesson.position);
+  const [active, setActive] = useState(startPosition);
   const presenting = useRef(illustrated && startNotes);
   const pendingCompletion = useRef(false);
   const save = useCallback(
@@ -55,11 +56,11 @@ export function useReading(
     const dock = reading?.querySelector(".narration");
     const passages = reading?.getElementsByClassName("passage");
     const mounted = requestAnimationFrame(() => {
-      if (lesson.position > 0 && !presenting.current)
+      if (startPosition === 0 || presenting.current)
+        window.scrollTo({ top: 0, behavior: "instant" });
+      else
         document
-          .querySelector<HTMLElement>(
-            '[data-passage="' + lesson.position + '"]',
-          )
+          .querySelector<HTMLElement>('[data-passage="' + startPosition + '"]')
           ?.scrollIntoView({ block: "start" });
       void save();
     });
@@ -96,7 +97,7 @@ export function useReading(
       window.removeEventListener("pagehide", flush);
       flush();
     };
-  }, [lesson.position, save]);
+  }, [startPosition, save]);
   function changeMode(view: ReadingMode, current = position.current) {
     const notebook = illustrated && view === "notes";
     presenting.current = view === "slides" || notebook;

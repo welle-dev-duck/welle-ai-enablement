@@ -21,8 +21,8 @@ function labText(el,variants){
 guideLabs[3]={
  title:'Keresd meg a projekt fájlját',
  html:`<p>Most a saját mappádban állsz. A cél, hogy a képernyőn megjelenjen a <code>package.json</code> fájl neve. Válassz az ablak alatti gombok közül.</p>
- <div class="macShell"><div class="macBar"><i aria-hidden="true"></i>Terminal</div>
- <div class="macBody"><div class="nbPrompt"></div><pre></pre></div></div>
+ <figure class="macScene"><div class="macShell"><div class="macBar"><i aria-hidden="true"></i>Terminal</div>
+ <div class="macBody"><div class="nbPrompt"></div><pre></pre></div></div></figure>
  <div class="nbCommands"><button data-cmd="ls">Tartalom listázása</button>
  <button data-cmd="cd cadence">Belépés a cadence mappába</button>
  <button data-cmd="cd ..">Vissza egy szintet</button></div><output></output>`,

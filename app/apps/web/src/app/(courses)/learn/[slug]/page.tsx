@@ -48,6 +48,7 @@ export default async function Lesson({
       homeUrl={homeUrl}
       notebook={notebookFor(player)}
       quizId={chapterQuizzes[player.chapterId]}
+      startAtTop={lesson !== undefined}
       startNotes={notes}
       course={course.id}
       slug={course.slug}

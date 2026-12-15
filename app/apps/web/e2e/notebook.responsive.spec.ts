@@ -43,6 +43,8 @@ test("the illustrated notebook keeps its terminal, section navigation and local 
     await expect(book.locator(".nbVote output")).toContainText("4,67");
     await goToEngineeringLesson(page, 3);
     await expect(book.locator(".nbSteps")).toBeVisible();
+    const header = page.locator(".engineeringHeader");
+    await expect(header).toBeInViewport({ ratio: 1 });
     await book.getByRole("button", { name: "Kellékek", exact: true }).click();
     await expect(
       book.locator(".nbScreen .nbStack > :not([inert])"),
@@ -52,6 +54,10 @@ test("the illustrated notebook keeps its terminal, section navigation and local 
       .click();
     await book.getByRole("button", { name: "Tartalom listázása" }).click();
     await expect(book.locator(".nbLab pre")).toContainText("package.json");
+    await expect(book.locator(".nbLab .macScene")).toHaveCSS(
+      "background-image",
+      /notebook-wallpaper\.webp/,
+    );
     expect(
       await book.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
     ).toBe(true);
@@ -69,6 +75,12 @@ test("the illustrated notebook keeps its terminal, section navigation and local 
       .filter({ hasText: "Mit mutat a Packages installed üzenet?" });
     const answer = practice.locator("label").first();
     await expect(answer).toBeVisible();
+    await answer.scrollIntoViewIfNeeded();
+    await goToEngineeringLesson(page, 2);
+    await expect(header).toBeInViewport({ ratio: 1 });
+    await goToEngineeringLesson(page, 3);
+    await expect(header).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".transcript .passage").first()).toBeInViewport();
     const layout = await answer.evaluate((el) => ({
       radio: el.querySelector("input")!.getBoundingClientRect().width,
       text: el.querySelector("span")!.getBoundingClientRect().width,
@@ -94,6 +106,9 @@ test("the illustrated notebook keeps its terminal, section navigation and local 
     );
     expect(gap).toBeLessThan(12);
     await page.getByRole("button", { name: /Fejezetzáró kvíz/ }).click();
+    const currentQuiz = page.locator('[data-assessment="quiz"]');
+    await expect(currentQuiz).toHaveCount(1);
+    await expect(page.locator('[data-assessment="final"]')).toHaveCount(0);
     await expect(
       page.locator('.assessment[data-assessment="quiz"][open] fieldset'),
     ).toHaveCount(9);

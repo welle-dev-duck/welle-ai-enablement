@@ -1,12 +1,8 @@
-import {
-  take,
-  engineeringAnswers,
-  goToEngineeringLesson,
-} from "./engineering-progress";
+import { goToEngineeringLesson } from "./engineering-progress";
 import { test, expect } from "@playwright/test";
 import { courses, control, login, headers } from "./course-login";
 
-test("retry the last project and submit the original post-assessment", async ({
+test("the last project alone does not unlock the final assessment", async ({
   page,
 
   request,
@@ -40,12 +36,11 @@ test("retry the last project and submit the original post-assessment", async ({
         i === 0 ? "Próbáld újra!" : "Minden ellenőrzés sikerült.",
       );
     }
-    await take(page, "final", engineeringAnswers);
     await page.reload();
-    const panel = page.locator('[data-assessment="final"]');
-    await panel.locator("summary").click();
-    await expect(panel.locator("fieldset")).toHaveCount(20);
-    await expect(panel.locator(".attempt").first()).toContainText("100%");
+    await expect(page.locator('[data-assessment="quiz"] summary')).toHaveText(
+      "Megvalósítás és átadás · Kvíz",
+    );
+    await expect(page.locator('[data-assessment="final"]')).toHaveCount(0);
   } finally {
     await request.delete(control + "/fixtures/" + fixture.id, { headers });
   }

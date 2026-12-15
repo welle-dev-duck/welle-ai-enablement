@@ -64,6 +64,19 @@ test("listen, seek, change voice within a sentence and resume on a second device
     await next.getByRole("link", { name: "Következő lecke" }).click();
     await expect(next.locator("audio")).toHaveCount(1);
     await expect(next.locator("blockquote")).toBeVisible();
+    await next.getByRole("link", { name: "Előző lecke" }).click();
+    await expect(next.locator(".transcript h1")).toHaveText("Merre tartunk");
+    await expect
+      .poll(() =>
+        next.locator("audio").evaluate((a: HTMLAudioElement) => a.currentTime),
+      )
+      .toBeGreaterThan(2);
+    await expect(next.locator(".engineeringHeader")).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(next.locator(".transcript mark")).toHaveCount(0);
+    await next.getByRole("button", { name: "Felolvasás indítása" }).click();
+    await expect(next.locator(".transcript mark")).toBeVisible();
   } finally {
     await next.close();
     await request.delete(control + "/fixtures/" + fixture.id, { headers });

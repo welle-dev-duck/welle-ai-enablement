@@ -37,6 +37,7 @@ export function LessonPlayer({
   slug,
   notebook,
   quizId,
+  startAtTop,
   startNotes,
   lesson,
 }: {
@@ -45,6 +46,7 @@ export function LessonPlayer({
   slug: string;
   notebook?: NotebookData;
   quizId?: string;
+  startAtTop: boolean;
   startNotes: boolean;
   lesson: ApiSchema<"PlayerDto">;
 }) {
@@ -89,7 +91,13 @@ export function LessonPlayer({
     }
   }, [open, folded]);
   const { completed, failed, save, mode, changeMode, active, showPassage } =
-    useReading(course, lesson, !!notebook, startNotes);
+    useReading(
+      course,
+      lesson,
+      startAtTop ? 0 : lesson.position,
+      !!notebook,
+      startNotes,
+    );
   const inNotebook = mode === "notes" && !!notebook;
   const { outline } = lesson;
   const index = outline.findIndex((item) => item.id === lesson.id);
@@ -98,6 +106,14 @@ export function LessonPlayer({
   const chapters = [...new Set(outline.map((item) => item.chapterId))];
   const chapterIndex = chapters.indexOf(lesson.chapterId);
   const quiz = lesson.assessments.find((item) => item.id === quizId);
+  const assessments = lesson.assessments.filter((item) => {
+    if (!notebook) return true;
+    if (item.kind === "quiz") return item.id === quizId;
+    if (item.kind === "diagnostic") return index === 0;
+    return status.requirements.every(
+      (requirement) => requirement.id === item.id || requirement.satisfied,
+    );
+  });
   function openQuiz(id: string) {
     setOpen(false);
     if (mode !== "reading") changeMode("reading");
@@ -440,6 +456,7 @@ export function LessonPlayer({
                   key={lesson.id}
                   course={course}
                   lesson={lesson}
+                  startAtTop={startAtTop}
                   onSentence={setSpoken}
                   follow={follow}
                   onFollow={setFollow}
@@ -549,7 +566,7 @@ export function LessonPlayer({
                 </p>
               )}
             </div>
-            {lesson.assessments.map((item) => (
+            {assessments.map((item) => (
               <Assessment
                 refresh={refresh}
                 key={item.id}

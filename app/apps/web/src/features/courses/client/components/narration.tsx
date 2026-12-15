@@ -42,6 +42,7 @@ function display(ms: number) {
 export function Narration({
   course,
   lesson,
+  startAtTop,
   onSentence,
   follow,
   onFollow,
@@ -49,6 +50,7 @@ export function Narration({
   settings,
   closeSettings,
 }: {
+  startAtTop: boolean;
   onSentence: (index: number) => void;
   follow: boolean;
   lecture?: boolean;
@@ -68,6 +70,7 @@ export function Narration({
     recordings.find((r) => r.voice === playback?.voice) ?? recordings[0],
   );
   const [playing, setPlaying] = useState(false);
+  const [trackSentence, setTrackSentence] = useState(!startAtTop);
   const [offset, setOffset] = useState(playback?.offset ?? 0);
   const [rate, setRate] = useState(playback?.rate ?? 1);
   const [failed, setFailed] = useState(false);
@@ -85,14 +88,15 @@ export function Narration({
   const sentence = sentenceAt(track.times, offset);
 
   useEffect(() => {
-    onSentence(offset > 0 || playing ? sentence : -1);
-  }, [onSentence, offset, playing, sentence]);
+    onSentence(trackSentence && (offset > 0 || playing) ? sentence : -1);
+  }, [onSentence, offset, playing, sentence, trackSentence]);
   useEffect(() => {
     const change = () => setExpanded(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", change);
     return () => document.removeEventListener("fullscreenchange", change);
   }, []);
   function seek(ms: number) {
+    setTrackSentence(true);
     setOffset(ms);
     if (audio.current) audio.current.currentTime = ms / 1000;
   }
@@ -241,6 +245,7 @@ export function Narration({
           }
         }}
         onPlay={() => {
+          setTrackSentence(true);
           setPlaying(true);
           setError(false);
           lastSave.current = Date.now();

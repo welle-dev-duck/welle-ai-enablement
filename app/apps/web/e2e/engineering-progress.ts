@@ -2,13 +2,11 @@ import { expect, type Page } from "@playwright/test";
 
 export async function goToEngineeringLesson(page: Page, number: number) {
   const numberText = String(number).padStart(2, "0");
-  const inChapter = page
-    .locator("#outline a")
-    .filter({
-      has: page
-        .locator("span")
-        .filter({ hasText: new RegExp("^" + numberText + "$") }),
-    });
+  const inChapter = page.locator("#outline a").filter({
+    has: page
+      .locator("span")
+      .filter({ hasText: new RegExp("^" + numberText + "$") }),
+  });
   const local = (await inChapter.count()) > 0;
   if (local) {
     const toggle = page.getByRole("button", {
@@ -25,13 +23,11 @@ export async function goToEngineeringLesson(page: Page, number: number) {
     ? inChapter
     : page.locator(".lessonList a").nth(number - 1);
   if (!local) {
-    const section = page
-      .locator(".lessonList details")
-      .filter({
-        has: page
-          .locator("a span")
-          .filter({ hasText: new RegExp("^" + numberText + "$") }),
-      });
+    const section = page.locator(".lessonList details").filter({
+      has: page
+        .locator("a span")
+        .filter({ hasText: new RegExp("^" + numberText + "$") }),
+    });
     if ((await section.getAttribute("open")) === null)
       await section.locator("summary").click();
   }
@@ -99,19 +95,19 @@ export async function finishEngineeringMilestones(page: Page) {
       page.getByText("Lecke teljesítve", { exact: true }),
     ).toBeVisible();
   }
-  await goToEngineeringLesson(page, 1);
+  await goToEngineeringLesson(page, 28);
   await take(
     page,
     "quiz",
     [2, 1, 2, 0, 1, 0, 2, 2, 2, 1, 2, 3, 3, 3, 3, 0, 1, 2, 3, 0, 1],
-    3,
   );
+  await goToEngineeringLesson(page, 40);
   await take(
     page,
     "quiz",
     [1, 0, 2, 2, 2, 0, 1, 2, 2, 2, 2, 2, 1, 2, 1, 0, 2, 0, 0, 0],
-    4,
   );
+  await goToEngineeringLesson(page, 49);
 }
 
 export const engineeringAnswers = [

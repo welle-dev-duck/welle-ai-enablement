@@ -27,12 +27,14 @@ function FolderLab() {
         <code>package.json</code> fájl neve. Válassz az ablak alatti gombok
         közül.
       </p>
-      <MacWindow title="Terminal">
-        <div className="nbPrompt">
-          Aktuális mappa · Saját{inside ? " / cadence" : ""}
-        </div>
-        <pre>{lines[step]}</pre>
-      </MacWindow>
+      <figure className="macScene">
+        <MacWindow title="Terminal">
+          <div className="nbPrompt">
+            Aktuális mappa · Saját{inside ? " / cadence" : ""}
+          </div>
+          <pre>{lines[step]}</pre>
+        </MacWindow>
+      </figure>
       <div className="nbCommands">
         <button onClick={() => setStep(inside ? 3 : 1)}>
           Tartalom listázása
