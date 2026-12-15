@@ -3,6 +3,9 @@ import { staffLogin } from "./staff-login";
 import { test, expect } from "@playwright/test";
 import { courses, control, login, headers } from "./course-login";
 
+// Both tests publish to the same catalog. A revision invalidates open price forms.
+test.describe.configure({ mode: "default" });
+
 test("a revised catalog preserves the buyer's library, unused link and historical amounts", async ({
   page,
   browser,
