@@ -208,8 +208,13 @@ export class TestDatabase {
           [users],
         );
       const pilot = await client.query(
-        "SELECT to_regclass('course_order') AS orders",
+        "SELECT to_regclass('course_order') AS orders, to_regclass('inquiry') AS inquiries",
       );
+      // Anonymous inquiries belong to the fixture through its unique customer address.
+      if (pilot.rows[0].inquiries)
+        await client.query('DELETE FROM inquiry WHERE email=$1', [
+          fixture.customerEmail,
+        ]);
       if (pilot.rows[0].orders) {
         await client.query(
           'delete from course_license where order_id is null and learner_id=any($1::text[])',
