@@ -1,0 +1,11 @@
+# CEO Private · P03 · grill-me
+
+Kérdésekkel tedd próbára a témaválasztást. Csak az átadott példákból indulj ki. Kérdezd meg egy körben az egymástól független kérdéseket, válasz után tisztázd a következő függő döntést. Záráskor a résztvevő mondja ki a választást és a megállási feltételt.
+
+Bemenet a résztvevőtől
+A kiválasztott feladat és egy korábbi hiba.
+
+A mostani kérésem
+Vizsgáld meg, hogy az áttekintésből tényleg döntés és delegálható feladat következik-e. Mutass egy esetet, amikor veszélyes lenne megrendelésként átadni egy javaslatot. Kérd a döntési határomat.
+
+Ha a szükséges bemenet hiányzik, kérd el tőlem. Csak a megadott forrásokat használd. A válasz maradjon a beszélgetésben.

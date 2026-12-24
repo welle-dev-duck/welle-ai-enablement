@@ -4,6 +4,8 @@
 
 Az élő programokhoz először a forgatókönyvet nyisd meg. A résztvevőnek kizárólag a saját sorában lévő ZIP-et küldd. A `kiadas` mappát, a megoldókulcsot és az oktatói forgatókönyvet külön tartsd. Az iratokat az órarend szerint add oda. A kártyák számozása programonként újraindul. Az órarend mondja meg, mikor kell egy korábbi kártyához visszatérni. A P02 és P03 csak nyitott témánál szükséges.
 
+**CEO Private · Irányított skillműhely.** A [24 lépéses változatban](ceo-private/README.md) a vezető a Welle és Matt Pocock skilljeivel dolgozik. Az oktató a [percre bontott forgatókönyvet](ceo-private/workshop/CEO-workshop.md) és a [teljes oktatói csomagot](ceo-private/csomagok/Welle-CEO-Private-oktatoi-csomag.zip) használja. Ehhez a változathoz a [skillműhely résztvevői ZIP-jét](ceo-private/workshop/Resztvevoi-indulocsomag.zip) küldd el.
+
 | Program | Időkeret | Kártyák | Munka | Oktatói megoldás | Résztvevő |
 |---|---|---|---|---|---|
 | [AI for Managers](ai-for-managers.md) | 1 nap · 09:00–16:30 · 2–6 fő · 14. nap 30 perc kontroll | [10 prompt](ai-for-managers-anyagok/promptok.md) | [Lap](ai-for-managers-anyagok/munkalap.md) | [Kulcs](ai-for-managers-anyagok/oktatoi-kulcs.md) | [ZIP](ai-for-managers-anyagok/resztvevoi-indulocsomag.zip) |

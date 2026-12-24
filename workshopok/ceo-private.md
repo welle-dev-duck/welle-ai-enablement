@@ -1,5 +1,7 @@
 # CEO Private
 
+**[Irányított változat a Welle és Matt Pocock skilljeivel](ceo-private/README.md)** · A 24 lépéses műhelyhez itt találod a [22 diás PowerPointot](ceo-private/workshop/Welle-CEO-Private.pptx), a [részletes forgatókönyvet](ceo-private/workshop/CEO-workshop.md) és a [demót is tartalmazó ZIP-et](ceo-private/csomagok/Welle-CEO-Private.zip). Az alábbi órarend a korábbi, 27 promptkártyás változatot követi.
+
 **Welle Executive Framework · 30 nap · egy vezető · 45 + 120 + 90 + 45 perc személyes munka**  
 **Nettó programdíj · 2 490 000 Ft** · a teljes egyéni programra
 
