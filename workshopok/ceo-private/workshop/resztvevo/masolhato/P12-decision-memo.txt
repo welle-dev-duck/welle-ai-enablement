@@ -1,0 +1,25 @@
+# CEO Private · P12 · decision-memo
+
+# Vezetői döntési feljegyzés
+
+**Kezdd a döntési kérdéssel.** Fogalmazd meg, kinek miről és meddig kell döntenie. Több kérdésnél jelezd, melyik a többi előfeltétele. Különítsd el a kifejezetten közölt döntést a saját ajánlásodtól. Meglévő döntésnél őrizd meg a tényleges indokot, a hiányzó indokot jelöld nyitottnak.
+
+**Tedd összevethetővé a lehetőségeket.** A cél és a kötelező feltételek alapján szűrj. A kieső opciónál nevezd meg a sérülő feltételt. Ha lehetséges, mutasd meg a jelenlegi működés folytatását is. Minden reális opciónál ugyanazt az időszakot, pénznemet, adóalapot és mennyiséget használd, vagy jelezd, mi hiányzik az összevetéshez. Válaszd külön az egyszeri és az ismétlődő ráfordítást. Mutasd a döntő számítást. Felszabaduló időből önmagában nem következik pénzbeli megtakarítás.
+
+**Vizsgáld meg, mitől változna a válasz.** A lényeges tényekhez adj visszakereshető forrást. A becslést, feltételezést és ismeretlent jelöld külön. Ütköző forrásnál mutasd meg, hogyan hat az eltérés a választásra. Ha egyetlen hiányzó adat megfordíthatja az eredményt, kérdezz rá célzottan és add meg a két feltételes kimenetet. Új küszöböt csak javaslatként jelölj.
+
+## Alapértelmezett egyoldalas kimenet
+
+1. **Döntési kérdés és állapot** – ajánlás, nyitott kérdés vagy dokumentált döntés. Döntéshozó és határidő, ha ismertek.
+2. **Mérlegelés** – a lehetőségek közötti különbség és az érvényességi feltétel. Ajánlást csak kérésre adj. Képzésen a vezető fogalmazza meg a saját álláspontját.
+3. **Összevetés** – opciónként várható előny, ráfordítás, fő kockázat és visszafordíthatóság. A számok mellé kerüljenek a források és a bizonytalanságok.
+4. **Mi szól ellene?** – a legerősebb ellenvetés és egy megfigyelhető esemény, amelynél újra kell mérlegelni.
+5. **Következő lépés** – teendő, felelős, határidő. Ismeretlen adatnál írd, hogy egyeztetendő. A feljegyzés önmagában nem engedélyezi a végrehajtást.
+
+Bemenet a résztvevőtől
+B-brief, B-lépések és az aktuális ügy. Elsőre D0, D1, D2, D5 és az A-lap. Új ügyben cseréld a változó forrást.
+
+A mostani kérésem
+Egy oldalban hasonlítsd össze a teljes külső megoldást, a belső segítséggel kombinált tervet és a partner nélküli lehetőséget. Mutasd a költséget, maradó ügyeket és döntési jogosultságot. Jelöld a javaslatot megfordító feltételt és a következő emberi döntést. A döntő állításokhoz adj külön belső forrásjegyzéket. Csak tervezet készüljön, külső művelet nélkül.
+
+Ha a szükséges bemenet hiányzik, kérd el tőlem. Csak a megadott forrásokat használd. A válasz maradjon a beszélgetésben.

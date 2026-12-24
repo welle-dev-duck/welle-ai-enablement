@@ -1,0 +1,23 @@
+# CEO Private · P17 · to-tasks
+
+# Feladatlista a briefből
+
+A cél egy másik kollégának is átadható sorrend. Egyetlen rövid feladatnál elég egy sor. Külön sort ott nyiss, ahol az eredményt önállóan lehet ellenőrizni, más szereplő veszi át a munkát vagy döntésre kell várni.
+
+| Azonosító és előfeltétel | Ki végzi? | Bemenet és teendő | Átadott eredmény | Ellenőrzés és megállás |
+|---|---|---|---|---|
+| T1 · indulhat | szerep | forrás és művelet | ellenőrizhető kimenet | feltételazonosító és kivétel |
+
+1. Rendezd a sorokat végrehajtási sorrendbe. Minden átvételnél nevezd meg az előző sorból szükséges eredményt. Különítsd el az AI előkészítését, az emberi ellenőrzést és a jóváhagyást.
+2. Minden elfogadási feltételhez legyen ellenőrzés. A nyitott döntéstől függő sorokat jelöld várakozónak. Ha a brief még tervezet, a lista csak tervezésre használható.
+3. Mutasd meg az első elvégezhető feladatot és a hozzá szükséges bemenetet. Külső feladatkezelőbe ne írj. Határidőt és személynevet csak forrás alapján adj meg.
+
+**Kis példa.** T1-ben azonosítsd az ügyfél kérését és az alkalmazható csomagot. T2-ben a kiválasztott csomagból számolj díjat, vagy jelöld, mely adat hiányzik. T3-ban a gazda ellenőrzi a vállalásokat az árlistából.
+
+Bemenet a résztvevőtől
+Az elfogadott C-brief.
+
+A mostani kérésem
+Bontsd ezt a feladatleírást legfeljebb öt lépésre. Minden lépéshez rendelj bemenetet, felelőst, átadott eredményt és egy ellenőrzést. A következő kivételnél pontosan jelöld, mely munkát kell megállítani. Egy név csupán javaslatként hangzott el. Az utolsó sor legyen az emberi döntés.
+
+Ha a szükséges bemenet hiányzik, kérd el tőlem. Csak a megadott forrásokat használd. A válasz maradjon a beszélgetésben.

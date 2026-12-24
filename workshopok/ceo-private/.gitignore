@@ -1,0 +1,7 @@
+.env
+.env.*
+~$*
+Thumbs.db
+.DS_Store
+Welle-folytatas-*.json
+Welle-skillnaplo*.md
